@@ -1,5 +1,17 @@
 [
     {
+        "id": 65822,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Type-check the asynchronous password-strength loader.\n\nGuard against missing loader settings or an unavailable insertion point. Use the Core version for the `zxcvbn-async` script URL.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16302\n\nProps shailu25.\nSee #66751.\n",
+        "date": "2026-11-29T18:10:58.428475Z",
+        "files": [
+            "/trunk/src/js/_enqueues/lib/zxcvbn-async.js",
+            "/trunk/src/wp-includes/script-loader.php",
+            "/trunk/tsconfig.json",
+            "/trunk/typings/browser-globals/index.d.ts"
+        ]
+    },
+    {
         "id": 65821,
         "author": "lancewillett",
         "message": "Tests: Avoid retrying expected HTTP redirect errors.\n\nCall `wp_remote_request()` directly in the two redirect-limit tests and check the error message returned by both transports.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16316\n\nFollow-up to r65320, r65333.\n\nProps shailu25.\nFixes #66866.\n",
