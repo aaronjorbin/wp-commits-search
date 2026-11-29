@@ -1,5 +1,14 @@
 [
     {
+        "id": 65820,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `wp_rel_callback()`.\n\nVerify:\n- Adding a `rel` attribute to an anchor that does not have one.\n- Merging a new `rel` value with an existing `rel` attribute without duplicating existing terms.\n- Stripping `nofollow` when the destination URL is an internal link.\n- Retaining other `rel` terms (such as `ugc`) for internal links.\n- Handling valueless HTML attributes (such as `download`) on the anchor element.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15788.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66610.",
+        "date": "2026-11-28T23:39:34.641262Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/formatting/wpRelCallback.php"
+        ]
+    },
+    {
         "id": 65819,
         "author": "lancewillett",
         "message": "Tests: Add opt-in checks for core abilities with live AI providers.\n\nExercise each core ability separately and together across the three providers. Keep the suite outside ordinary PHPUnit discovery so contributors can run it explicitly with their own credentials. Surface rejected schemas and failed ability calls.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16029\n\nProps jorgefilipecosta.\nFixes #66707.\n",
