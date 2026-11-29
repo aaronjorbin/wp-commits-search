@@ -1,5 +1,14 @@
 [
     {
+        "id": 65821,
+        "author": "lancewillett",
+        "message": "Tests: Avoid retrying expected HTTP redirect errors.\n\nCall `wp_remote_request()` directly in the two redirect-limit tests and check the error message returned by both transports.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16316\n\nFollow-up to r65320, r65333.\n\nProps shailu25.\nFixes #66866.\n",
+        "date": "2026-11-29T17:37:08.869169Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/http/base.php"
+        ]
+    },
+    {
         "id": 65820,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover `wp_rel_callback()`.\n\nVerify:\n- Adding a `rel` attribute to an anchor that does not have one.\n- Merging a new `rel` value with an existing `rel` attribute without duplicating existing terms.\n- Stripping `nofollow` when the destination URL is an internal link.\n- Retaining other `rel` terms (such as `ugc`) for internal links.\n- Handling valueless HTML attributes (such as `download`) on the anchor element.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15788.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66610.",
