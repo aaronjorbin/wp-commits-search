@@ -1,5 +1,14 @@
 [
     {
+        "id": 65836,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `wp_dependencies_unique_hosts()`.\n\nVerify:\n- Returning an empty array when no external dependencies are queued.\n- Extracting external hostnames from queued scripts and styles.\n- Deduplicating hostnames when multiple scripts or styles share the same host.\n- Excluding hostnames matching the local site (`$_SERVER['SERVER_NAME']`).\n- Ignoring relative dependency URLs without a host.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15790.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66613.",
+        "date": "2026-11-30T22:26:53.124443Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/general/wpDependenciesUniqueHosts.php"
+        ]
+    },
+    {
         "id": 65835,
         "author": "westonruter",
         "message": "Tests: Fix stale `$wp_query` reference in shortlink test.\n\nIn r65831 the `global $wp_query` declaration was placed before `go_to()`, which unsets and replaces that global. The test therefore modified a discarded `WP_Query` instance, so `wp_get_shortlink()` still saw the real post and returned its shortlink. The declaration now follows `go_to()`.\n\nFollow-up to r65831.\n\nProps jorbin.\nSee #66348.\n",
