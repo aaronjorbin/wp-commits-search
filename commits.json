@@ -1,5 +1,45 @@
 [
     {
+        "id": 65834,
+        "author": "lancewillett",
+        "message": "Tests: Remove redundant taxonomy cleanup from `wp_insert_term()` tests.\n\nThe base test class resets custom taxonomies before each test. Remove fourteen manual cleanup calls and retain the term cache assertions.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16343\n\nProps shailu25, mukesh27.\nSee #66755.\n",
+        "date": "2026-11-30T20:47:05.963615Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/term/wpInsertTerm.php"
+        ]
+    },
+    {
+        "id": 65833,
+        "author": "lancewillett",
+        "message": "Tests: Make the REST settings controller data providers static.\n\nAllow PHPUnit 11 to discover the eight existing settings validation cases.\n\nFollow-up to [65828].\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16351\n\nProps mukesh27, shailu25.\nSee #66804.\n",
+        "date": "2026-11-30T20:45:25.367211Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/rest-api/rest-settings-controller.php"
+        ]
+    },
+    {
+        "id": 65832,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Enable TypeScript checking for `api-request.js`.\n\nRequire a REST root for path-based requests so they do not resolve against the current admin URL. Continue to support explicit URLs when `wpApiSettings` is absent.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16331\n\nProps shailu25, mukesh27.\nSee #66751.\n",
+        "date": "2026-11-30T20:44:06.017478Z",
+        "files": [
+            "/trunk/src/js/_enqueues/wp/api-request.js",
+            "/trunk/tests/qunit/wp-includes/js/api-request.js",
+            "/trunk/tsconfig.json",
+            "/trunk/typings/browser-globals/index.d.ts"
+        ]
+    },
+    {
+        "id": 65831,
+        "author": "westonruter",
+        "message": "Permalinks: Fix shortlink warning when the post is missing.\n\nIn the `query` context, `wp_get_shortlink()` took the post ID from `get_queried_object_id()` and then looked the post up with `get_post()`. When the queried object ID was non-zero but did not resolve to a post, the shortlink logic still ran and read `post_type` on `null`, emitting a warning from `wp_shortlink_header()` and `wp_shortlink_wp_head()`. The queried object is now used directly, and only when it is a `WP_Post`, which matches how the `post` context already only sets the ID from a resolved post. This also resolves two PHPStan errors for property access on a possibly-null post.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/14543.\nFollow-up to r25030, r34445.\n\nProps bor0, westonruter, laweens, softglaze.\nSee #51376.\nFixes #66348.\n",
+        "date": "2026-11-30T20:18:06.055436Z",
+        "files": [
+            "/trunk/src/wp-includes/link-template.php",
+            "/trunk/tests/phpunit/tests/link.php"
+        ]
+    },
+    {
         "id": 65830,
         "author": "westonruter",
         "message": "Code Quality: Resolve the `property.defaultValue` PHPStan errors.\n\nIn each case the default value is intended, so the documented type is corrected to include it, as was done in r65218. This empties the baseline, so it is removed, along with the `empty.property` errors that the previous `callable` type of `$active_callback` caused.\n\nThe exception is `WP_Term::$term_group`, whose empty string default was a mistake, and which now defaults to `0`. This only affects a `WP_Term` constructed from an object without a `term_group`, since terms from the database always provide one.\n\nThe corrected types expose existing level 10 errors where a `$meta_query` is read before the query runs, and where an `$active_callback` is called. These are left for a follow-up.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16263.\nFollow-up to r13802, r29051, r34997, r63022, r65218.\n\nProps mukesh27, westonruter.\nSee #66739.\n",
