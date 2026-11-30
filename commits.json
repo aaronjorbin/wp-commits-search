@@ -1,5 +1,14 @@
 [
     {
+        "id": 65823,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `translate_smiley()`.\n\nVerify:\n- Handling empty match arrays returning an empty string.\n- Converting image-based smilies into an `<img>` element with proper attributes (`class=\"wp-smiley\"`, `alt`, `style`, and `src`).\n- Smilies that map to Unicode characters (emoji) returning the unmodified character string.\n- Filtering the generated image URL with the `smilies_src` filter.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15789.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66611.",
+        "date": "2026-11-29T23:43:51.122264Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/formatting/translateSmiley.php"
+        ]
+    },
+    {
         "id": 65822,
         "author": "lancewillett",
         "message": "Build/Test Tools: Type-check the asynchronous password-strength loader.\n\nGuard against missing loader settings or an unavailable insertion point. Use the Core version for the `zxcvbn-async` script URL.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16302\n\nProps shailu25.\nSee #66751.\n",
