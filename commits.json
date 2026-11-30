@@ -1,5 +1,37 @@
 [
     {
+        "id": 65828,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Limit the `show_on_front` and `start_of_week` settings to the values they accept.\n\nAdds an `enum` with `posts` and `page` to the schema of the `show_on_front` setting, and a `minimum` of 0 and a `maximum` of 6 to the schema of the `start_of_week` setting. A value outside them now fails with `rest_invalid_param` and nothing is saved. Before, the request succeeded: `show_on_front` was saved as `posts` and `start_of_week` was saved as sent.\nA stored value outside them is returned as `null` by the settings route, like any stored value that does not match its schema. The schema is shared with the settings abilities, which get the same limits.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16207.\n\nProps jorgefilipecosta, westonruter, abhishekfdd.\nFixes #66804.",
+        "date": "2026-11-30T14:59:40.326323Z",
+        "files": [
+            "/trunk/src/wp-includes/option.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-settings-controller.php",
+            "/trunk/tests/qunit/fixtures/wp-api-generated.js"
+        ]
+    },
+    {
+        "id": 65827,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Return `core/content-query` dates at the Unix epoch.\n\nThe `core/content-query` ability returned `null` for a `date` or `modified` value at exactly the Unix epoch (`1970-01-01 00:00:00` GMT). `rest_parse_date()` returns `0` for that date, and the check treated it as a date that could not be parsed. The check now compares the result against `false`, the same way `core/users-query` does, so the Unix epoch is returned like any other date.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16219.\n\nFollow-up to r64388.\n\nReviewed by gziolo.\n\nProps jorgefilipecosta, gziolo.\nFixes #66812.",
+        "date": "2026-11-30T14:12:25.949252Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/branches/7.2/tests/phpunit/tests/abilities-api/wpRegisterCoreContentAbility.php"
+        ]
+    },
+    {
+        "id": 65826,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Add TypeScript checking for `password-toggle.js`.\n\nGuard against missing form elements before changing password visibility.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16332\n\nProps shailu25.\nSee #66751.\n",
+        "date": "2026-11-30T14:10:21.341747Z",
+        "files": [
+            "/trunk/src/js/_enqueues/admin/password-toggle.js",
+            "/trunk/tsconfig.json"
+        ]
+    },
+    {
         "id": 65825,
         "author": "lancewillett",
         "message": "Tests: Make the note and reaction data providers static.\n\nAllow PHPUnit 11 to discover the ten existing AJAX and REST test cases.\n\nFollow-up to [65750].\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16336\n\nProps harshalwp, mukesh27.\nSee #62004, #66211.\n",
