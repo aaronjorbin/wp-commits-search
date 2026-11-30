@@ -1,5 +1,14 @@
 [
     {
+        "id": 65835,
+        "author": "westonruter",
+        "message": "Tests: Fix stale `$wp_query` reference in shortlink test.\n\nIn r65831 the `global $wp_query` declaration was placed before `go_to()`, which unsets and replaces that global. The test therefore modified a discarded `WP_Query` instance, so `wp_get_shortlink()` still saw the real post and returned its shortlink. The declaration now follows `go_to()`.\n\nFollow-up to r65831.\n\nProps jorbin.\nSee #66348.\n",
+        "date": "2026-11-30T21:19:07.115288Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/link.php"
+        ]
+    },
+    {
         "id": 65834,
         "author": "lancewillett",
         "message": "Tests: Remove redundant taxonomy cleanup from `wp_insert_term()` tests.\n\nThe base test class resets custom taxonomies before each test. Remove fourteen manual cleanup calls and retain the term cache assertions.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16343\n\nProps shailu25, mukesh27.\nSee #66755.\n",
