@@ -1,5 +1,14 @@
 [
     {
+        "id": 65829,
+        "author": "johnjamesjacoby",
+        "message": "Networks and Sites: Correctly close the site attributes fieldset.\n\nReplace a duplicate opening fieldset tag with the closing tag on the Edit Site Info screen. This restores valid markup around the attribute checkboxes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16335\n\nProps mukesh27, realloc, krupalpanchal.\nFixes #66875.\n",
+        "date": "2026-11-30T16:11:38.334179Z",
+        "files": [
+            "/trunk/src/wp-admin/network/site-info.php"
+        ]
+    },
+    {
         "id": 65828,
         "author": "jorgefilipecosta",
         "message": "REST API: Limit the `show_on_front` and `start_of_week` settings to the values they accept.\n\nAdds an `enum` with `posts` and `page` to the schema of the `show_on_front` setting, and a `minimum` of 0 and a `maximum` of 6 to the schema of the `start_of_week` setting. A value outside them now fails with `rest_invalid_param` and nothing is saved. Before, the request succeeded: `show_on_front` was saved as `posts` and `start_of_week` was saved as sent.\nA stored value outside them is returned as `null` by the settings route, like any stored value that does not match its schema. The schema is shared with the settings abilities, which get the same limits.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16207.\n\nProps jorgefilipecosta, westonruter, abhishekfdd.\nFixes #66804.",
