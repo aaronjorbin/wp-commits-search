@@ -1,5 +1,29 @@
 [
     {
+        "id": 65830,
+        "author": "westonruter",
+        "message": "Code Quality: Resolve the `property.defaultValue` PHPStan errors.\n\nIn each case the default value is intended, so the documented type is corrected to include it, as was done in r65218. This empties the baseline, so it is removed, along with the `empty.property` errors that the previous `callable` type of `$active_callback` caused.\n\nThe exception is `WP_Term::$term_group`, whose empty string default was a mistake, and which now defaults to `0`. This only affects a `WP_Term` constructed from an object without a `term_group`, since terms from the database always provide one.\n\nThe corrected types expose existing level 10 errors where a `$meta_query` is read before the query runs, and where an `$active_callback` is called. These are left for a follow-up.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16263.\nFollow-up to r13802, r29051, r34997, r63022, r65218.\n\nProps mukesh27, westonruter.\nSee #66739.\n",
+        "date": "2026-11-30T18:43:01.216154Z",
+        "files": [
+            "/trunk/src/wp-includes/class-walker-nav-menu.php",
+            "/trunk/src/wp-includes/class-wp-block.php",
+            "/trunk/src/wp-includes/class-wp-comment-query.php",
+            "/trunk/src/wp-includes/class-wp-customize-control.php",
+            "/trunk/src/wp-includes/class-wp-customize-panel.php",
+            "/trunk/src/wp-includes/class-wp-customize-section.php",
+            "/trunk/src/wp-includes/class-wp-customize-setting.php",
+            "/trunk/src/wp-includes/class-wp-query.php",
+            "/trunk/src/wp-includes/class-wp-site-query.php",
+            "/trunk/src/wp-includes/class-wp-term-query.php",
+            "/trunk/src/wp-includes/class-wp-term.php",
+            "/trunk/src/wp-includes/class-wp-user-query.php",
+            "/trunk/src/wp-includes/class-wp-walker.php",
+            "/trunk/tests/phpstan/baselines/empty.property.neon",
+            "/trunk/tests/phpstan/baselines/property.defaultValue.neon",
+            "/trunk/tests/phpunit/tests/term/wpTerm.php"
+        ]
+    },
+    {
         "id": 65829,
         "author": "johnjamesjacoby",
         "message": "Networks and Sites: Correctly close the site attributes fieldset.\n\nReplace a duplicate opening fieldset tag with the closing tag on the Edit Site Info screen. This restores valid markup around the attribute checkboxes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16335\n\nProps mukesh27, realloc, krupalpanchal.\nFixes #66875.\n",
