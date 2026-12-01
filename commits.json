@@ -1,5 +1,55 @@
 [
     {
+        "id": 65857,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Test saving Reading Settings and discouraging search indexing.\n\nCheck the saved post and feed limits and the front-end robots directive. Restore the site's original options after each test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16350\n\nProps shailu25.\nSee #52895.\n",
+        "date": "2026-12-01T21:25:13.377875Z",
+        "files": [
+            "/trunk/tests/e2e/fixtures/site.js",
+            "/trunk/tests/e2e/specs/reading-settings.test.js",
+            "/trunk/tests/e2e/utils/locks.js"
+        ]
+    },
+    {
+        "id": 65856,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Type-check the featured image AJAX handler.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16349\n\nProps shailu25, mukesh27.\nSee #66751.\n",
+        "date": "2026-12-01T21:23:06.057546Z",
+        "files": [
+            "/trunk/src/js/_enqueues/admin/set-post-thumbnail.js",
+            "/trunk/tsconfig.json",
+            "/trunk/typings/browser-globals/index.d.ts"
+        ]
+    },
+    {
+        "id": 65855,
+        "author": "lancewillett",
+        "message": "Tests: Rename three admin test classes for the methods they cover.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/11795, https://github.com/WordPress/wordpress-develop/pull/11822, https://github.com/WordPress/wordpress-develop/pull/11831\n\nProps abcd95, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-01T21:22:16.172712Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/admin/Admin_WpTermsListTable_HandleRowActions_Test.php",
+            "/trunk/tests/phpunit/tests/admin/Admin_WpThemeInstallListTable_GetViews_Test.php",
+            "/trunk/tests/phpunit/tests/admin/Admin_WpUserSearch_Construct_Test.php",
+            "/trunk/tests/phpunit/tests/admin/wpTermsListTable.php",
+            "/trunk/tests/phpunit/tests/admin/wpThemeInstallListTable.php",
+            "/trunk/tests/phpunit/tests/admin/wpUserSearch.php"
+        ]
+    },
+    {
+        "id": 65854,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Run installation and upgrade smoke checks on multisite.\n\nKeep the installed site URL and route HTTP requests to the local server. On multisite, also check that a logged-in user can load the network admin. Run the smoke check from the workflow revision so changes to the action are tested before landing.\n\nFollow-up to [63517], [63518].\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16355\n\nProps adrianmoldovanwp, mukesh27.\nSee #66754, #66036.\n",
+        "date": "2026-12-01T21:19:49.642778Z",
+        "files": [
+            "/trunk/.github/actions/smoke-check/action.yml",
+            "/trunk/.github/actions/smoke-check/smoke-check.sh",
+            "/trunk/.github/workflows/install-testing.yml",
+            "/trunk/.github/workflows/reusable-upgrade-testing.yml",
+            "/trunk/.github/workflows/upgrade-develop-testing.yml",
+            "/trunk/.github/workflows/upgrade-testing.yml"
+        ]
+    },
+    {
         "id": 65853,
         "author": "audrasjb",
         "message": "Post WordPress 7.2 RC 4 version bump.\n",
