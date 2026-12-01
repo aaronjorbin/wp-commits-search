@@ -1,5 +1,49 @@
 [
     {
+        "id": 65847,
+        "author": "audrasjb",
+        "message": "I18N: Add context to the Filter button in list tables.\n\nThe \"Filter\" submit button on admin list tables now uses the existing \"Filter\" string with the \"verb\" context. The block editor recently added a \"Filter\" string meant as a noun, so the button's string needs context to keep being translated as an action.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16216\n\nReviewed by audrasjb.\nMerges [65807] to the 7.2 branch.\nProps timse201, wildworks.\nFixes #66810.\n",
+        "date": "2026-12-01T12:53:04.968202Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-admin/includes/class-wp-comments-list-table.php",
+            "/branches/7.2/src/wp-admin/includes/class-wp-links-list-table.php",
+            "/branches/7.2/src/wp-admin/includes/class-wp-media-list-table.php",
+            "/branches/7.2/src/wp-admin/includes/class-wp-ms-sites-list-table.php",
+            "/branches/7.2/src/wp-admin/includes/class-wp-posts-list-table.php"
+        ]
+    },
+    {
+        "id": 65846,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Remove the `translation_updates` query arg after the notice shows.\n\nThis changeset adds `translation_updates` to the `wp_removable_query_args()` list, so the arg stays in the URL. The notice then shows again every time the page reloads.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16064.\n\nFollow-up to [65226].\n\nProps mukesh27, Jyria, lancewillett.\nFixes #42281.\n\n",
+        "date": "2026-12-01T12:39:55.385485Z",
+        "files": [
+            "/trunk/src/wp-includes/functions.php",
+            "/trunk/tests/phpunit/tests/functions/wpRemovableQueryArgs.php"
+        ]
+    },
+    {
+        "id": 65845,
+        "author": "gziolo",
+        "message": "Tests: Cover private field visibility in `core/users-query`\n\nExtend two existing tests to check that every private user field is returned only to the user and to callers who can edit them. Until now, only `email` and `roles` were checked for each role.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16246.\n\nFollow-up to r64346.\n\nProps hmbashar, lancewillett.\nSee #66549.\n\n\n",
+        "date": "2026-12-01T12:31:08.927706Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreUsersAbility.php"
+        ]
+    },
+    {
+        "id": 65844,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Keep the translation update selection after asking for credentials.\n\nWhen WordPress needs FTP or SSH credentials, the \"Connection Information\" form posts back to `update-core.php?action=do-translation-upgrade` without `translations[]` and `checked[]`. Since [65226], `wp_process_translation_update_selection()` returns `false` for that request and the Updates screen reloads, so the selected translations were never installed.\n\nThis changeset:\n- Carries the selected update IDs in the upgrader URL (`&translations=<id>,<id>`), the same way plugin and theme updates do. The request after the credentials form reads them from there. Deferrals made by the first request are kept.\n- Builds the plugin names in `wp_get_translation_update_plugin_names()` from the least to the most reliable key: main file names, then plugin files and directories, then slugs from the plugin update data. Before, a plugin whose main file was named after another plugin's slug showed that plugin's name.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15909.\n\nFollow-up to [65226].\n\nProps aryanjasala, audrasjb, mayankmajeji.\nFixes #66663.\nSee #42281.\n\n",
+        "date": "2026-12-01T12:28:35.745780Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/update.php",
+            "/trunk/src/wp-admin/update-core.php",
+            "/trunk/tests/phpunit/tests/admin/includesUpdate.php"
+        ]
+    },
+    {
         "id": 65843,
         "author": "Mamaduka",
         "message": "General: Bump the pinned hash for Gutenberg to 423bdf3.\n\nThis updates the pinned commit hash of the Gutenberg repository from `c5bdc7f4898ec98114cdccbe1cacec7a979b85cc` to `423bdf39aaa34a710acc338d3e89eac5b920fe6d` (head of the `wp/7.2` branch).\n\nA full list of changes included in this commit can be found on GitHub: WordPress/gutenberg@c5bdc7f...423bdf3.\n\n- Rich Text: Mark undo levels from the change handler (WordPress/gutenberg#86007) (WordPress/gutenberg#87386)\n- Editor: Make plugin icons in the Options menu follow the text color (WordPress/gutenberg#87399) (WordPress/gutenberg#87405)\n- Entity Fields: Track wp_entity_fields_api_init firing internally in the registry (WordPress/gutenberg#87387) (WordPress/gutenberg#87450)\n- Block Editor: Count every rendered inspector group when showing the Styles tab (WordPress/gutenberg#87403) (WordPress/gutenberg#87475)\n- iOS: Put the caret back when iOS clears it after a tap (WordPress/gutenberg#87569)\n- Abilities: Accept non-ASCII URLs in the `uri` schema format (WordPress/gutenberg#86844)\n- Writing flow: Keep shift+arrow selection inside a block edited as HTML (WordPress/gutenberg#84135)\n\nDeveloped in: #16361\n\nReviewed by Mamaduka. Merges r65840 to the 7.2 branch.\n\nProps peterwilsoncc, isabel_brison, ramonopoly.\nSee #66340.",
