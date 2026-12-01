@@ -1,5 +1,60 @@
 [
     {
+        "id": 65843,
+        "author": "Mamaduka",
+        "message": "General: Bump the pinned hash for Gutenberg to 423bdf3.\n\nThis updates the pinned commit hash of the Gutenberg repository from `c5bdc7f4898ec98114cdccbe1cacec7a979b85cc` to `423bdf39aaa34a710acc338d3e89eac5b920fe6d` (head of the `wp/7.2` branch).\n\nA full list of changes included in this commit can be found on GitHub: WordPress/gutenberg@c5bdc7f...423bdf3.\n\n- Rich Text: Mark undo levels from the change handler (WordPress/gutenberg#86007) (WordPress/gutenberg#87386)\n- Editor: Make plugin icons in the Options menu follow the text color (WordPress/gutenberg#87399) (WordPress/gutenberg#87405)\n- Entity Fields: Track wp_entity_fields_api_init firing internally in the registry (WordPress/gutenberg#87387) (WordPress/gutenberg#87450)\n- Block Editor: Count every rendered inspector group when showing the Styles tab (WordPress/gutenberg#87403) (WordPress/gutenberg#87475)\n- iOS: Put the caret back when iOS clears it after a tap (WordPress/gutenberg#87569)\n- Abilities: Accept non-ASCII URLs in the `uri` schema format (WordPress/gutenberg#86844)\n- Writing flow: Keep shift+arrow selection inside a block edited as HTML (WordPress/gutenberg#84135)\n\nDeveloped in: #16361\n\nReviewed by Mamaduka. Merges r65840 to the 7.2 branch.\n\nProps peterwilsoncc, isabel_brison, ramonopoly.\nSee #66340.",
+        "date": "2026-12-01T05:41:41.369781Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/package.json",
+            "/branches/7.2/src/wp-includes/assets/script-loader-packages.php",
+            "/branches/7.2/src/wp-includes/assets/script-modules-packages.php"
+        ]
+    },
+    {
+        "id": 65842,
+        "author": "Mamaduka",
+        "message": "Help/About: Update the 7.2 About page feature image cache busting strings.\n\nUpdates the `ver` query string on the four feature images on the 7.2 About page following the replacement of two of the images on s.w.org.\n\nThe random content and emoji reaction feature images have been updated, the others are unchanged. The query string is bumped on all four for consistency.\n\nDeveloped in: #16360\n\nFollow-up to r65753.\n\nReviewed by Mamaduka. Merges r65839 to the 7.2 branch.\n\nProps peterwilsoncc, markoserb, obenland.\nSee #66202.",
+        "date": "2026-12-01T05:37:55.224149Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-admin/about.php"
+        ]
+    },
+    {
+        "id": 65841,
+        "author": "Mamaduka",
+        "message": "Bundled Themes: Update Ipsum for 7.2 RC 4.\n\nThis updates Ipsum from `d26734ecc1ba178d9c120178ce9d2c48825fc108` to `e68cd9f7ece6ee9e222cef7f19c4e100c05229d4` on its `trunk` branch.\n\nA full list of changes included in this commit can be found on GitHub: WordPress/ipsum@d26734e...e68cd9f\n\n- Use the bottom margin for the space below featured images (WordPress/ipsum#253)\n- Keep the outline Search button the same size on hover (WordPress/ipsum#251)\n- Note the expected transparent text notice for Contrast (WordPress/ipsum#249)\n- Rename the 2-x-large font size slug to xx-large (WordPress/ipsum#258)\n- fix(a11y): add the accessibility statement (WordPress/ipsum#256)\n- Align left-justified layouts to the start edge in RTL (WordPress/ipsum#263)\n\nThe dotted border fix for the Format Link pattern (WordPress/ipsum#260) appears in the compare above but is not included here. It introduces a block style variation with a new title, so it waits until after the hard string freeze.\n\nDeveloped in: #16230\n\nFollow-up to r65549.\n\nReviewed by Mamaduka. Merges r65838 to the 7.2 branch.\n\nProps peterwilsoncc, khushalsains, wildworks, shahjehanwpbrigade, onemaggie, faisalahammad, iamarinoh, mehtadev, awetz583, juanfra, poena, goudarz, joedolson, ashishjii.\nFixes #66817. See #66352.",
+        "date": "2026-12-01T05:33:04.673748Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-content/themes/ipsum/DESIGN.md",
+            "/branches/7.2/src/wp-content/themes/ipsum/accessibility.txt",
+            "/branches/7.2/src/wp-content/themes/ipsum/functions.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/archive-compact.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/archive-full.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/archive-lead.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/archive-standard.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/cta-membership.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/cta-search.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hero-colophon.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-archive-sidebar.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-index-sidebar.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-index.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-page-sidebar.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-page.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-search.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-single-sidebar.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/hidden-single.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/navigation-overlay.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/overlay-contents.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/page-blog-home.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/page-soon.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/patterns/text-statement-wide.php",
+            "/branches/7.2/src/wp-content/themes/ipsum/theme.json"
+        ]
+    },
+    {
         "id": 65840,
         "author": "peterwilsoncc",
         "message": "General: Bump the pinned hash for Gutenberg to `423bdf3`.\n\nThis updates the pinned commit hash of the Gutenberg repository from `c5bdc7f4898ec98114cdccbe1cacec7a979b85cc` to `423bdf39aaa34a710acc338d3e89eac5b920fe6d` (head of the `wp/7.2` branch).\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/gutenberg/compare/c5bdc7f4898ec98114cdccbe1cacec7a979b85cc...423bdf39aaa34a710acc338d3e89eac5b920fe6d.\n\n- Rich Text: Mark undo levels from the change handler (https://github.com/WordPress/gutenberg/pull/86007) (https://github.com/WordPress/gutenberg/pull/87386)\n- Editor: Make plugin icons in the Options menu follow the text color (https://github.com/WordPress/gutenberg/pull/87399) (https://github.com/WordPress/gutenberg/pull/87405)\n- Entity Fields: Track wp_entity_fields_api_init firing internally in the registry (https://github.com/WordPress/gutenberg/pull/87387) (https://github.com/WordPress/gutenberg/pull/87450)\n- Block Editor: Count every rendered inspector group when showing the Styles tab (https://github.com/WordPress/gutenberg/pull/87403) (https://github.com/WordPress/gutenberg/pull/87475)\n- iOS: Put the caret back when iOS clears it after a tap (https://github.com/WordPress/gutenberg/pull/87569)\n- Abilities: Accept non-ASCII URLs in the `uri` schema format (https://github.com/WordPress/gutenberg/pull/86844)\n- Writing flow: Keep shift+arrow selection inside a block edited as HTML (https://github.com/WordPress/gutenberg/pull/84135)\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16361\n\nProps isabel_brison, ramonopoly.\nSee #66340.\n\n",
