@@ -1,5 +1,16 @@
 [
     {
+        "id": 65840,
+        "author": "peterwilsoncc",
+        "message": "General: Bump the pinned hash for Gutenberg to `423bdf3`.\n\nThis updates the pinned commit hash of the Gutenberg repository from `c5bdc7f4898ec98114cdccbe1cacec7a979b85cc` to `423bdf39aaa34a710acc338d3e89eac5b920fe6d` (head of the `wp/7.2` branch).\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/gutenberg/compare/c5bdc7f4898ec98114cdccbe1cacec7a979b85cc...423bdf39aaa34a710acc338d3e89eac5b920fe6d.\n\n- Rich Text: Mark undo levels from the change handler (https://github.com/WordPress/gutenberg/pull/86007) (https://github.com/WordPress/gutenberg/pull/87386)\n- Editor: Make plugin icons in the Options menu follow the text color (https://github.com/WordPress/gutenberg/pull/87399) (https://github.com/WordPress/gutenberg/pull/87405)\n- Entity Fields: Track wp_entity_fields_api_init firing internally in the registry (https://github.com/WordPress/gutenberg/pull/87387) (https://github.com/WordPress/gutenberg/pull/87450)\n- Block Editor: Count every rendered inspector group when showing the Styles tab (https://github.com/WordPress/gutenberg/pull/87403) (https://github.com/WordPress/gutenberg/pull/87475)\n- iOS: Put the caret back when iOS clears it after a tap (https://github.com/WordPress/gutenberg/pull/87569)\n- Abilities: Accept non-ASCII URLs in the `uri` schema format (https://github.com/WordPress/gutenberg/pull/86844)\n- Writing flow: Keep shift+arrow selection inside a block edited as HTML (https://github.com/WordPress/gutenberg/pull/84135)\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16361\n\nProps isabel_brison, ramonopoly.\nSee #66340.\n\n",
+        "date": "2026-12-01T04:33:07.143711Z",
+        "files": [
+            "/trunk/package.json",
+            "/trunk/src/wp-includes/assets/script-loader-packages.php",
+            "/trunk/src/wp-includes/assets/script-modules-packages.php"
+        ]
+    },
+    {
         "id": 65839,
         "author": "peterwilsoncc",
         "message": "Help/About: Update the 7.2 About page feature image cache busting strings.\n\nUpdates the `ver` query string on the four feature images on the 7.2 About page following the replacement of two of the images on s.w.org.\n\nThe random content and emoji reaction feature images have been updated, the others are unchanged. The query string is bumped on all four for consistency.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16360\n\nFollow-up to r65753.\n\nProps markoserb, obenland.\nSee #66202.\n\n",
