@@ -1,5 +1,14 @@
 [
     {
+        "id": 65852,
+        "author": "audrasjb",
+        "message": "WordPress 7.2 RC 4.\n\n",
+        "date": "2026-12-01T15:09:18.045405Z",
+        "files": [
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
         "id": 65851,
         "author": "audrasjb",
         "message": "Upgrade/Install: Count each translation update in the update counts.\n\nThe Updates badge in the admin menu and the admin bar always counted translation updates as \"1\", even when there were more. Since 7.2, the Updates screen lists each translation update and shows the real number in the heading, for example \"Translations (3)\", so the badge and the screen no longer match.\n\nThis changeset ensures each available translation update is taken into account, the same way plugin and theme updates are counted.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16210.\n\nFollow-up to [65850].\n\nReviewed by mamaduka, audrasjb.\nMerges [65850] to the 7.2 branch.\nProps sainathpoojary, wildworks, krupalpanchal, audrasjb, sebastienserre, mayankmajeji.\nFixes #66806.\nSee #42281.\n",
