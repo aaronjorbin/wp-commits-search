@@ -1,5 +1,14 @@
 [
     {
+        "id": 65853,
+        "author": "audrasjb",
+        "message": "Post WordPress 7.2 RC 4 version bump.\n",
+        "date": "2026-12-01T15:28:30.562802Z",
+        "files": [
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
         "id": 65852,
         "author": "audrasjb",
         "message": "WordPress 7.2 RC 4.\n\n",
