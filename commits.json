@@ -1,5 +1,58 @@
 [
     {
+        "id": 65839,
+        "author": "peterwilsoncc",
+        "message": "Help/About: Update the 7.2 About page feature image cache busting strings.\n\nUpdates the `ver` query string on the four feature images on the 7.2 About page following the replacement of two of the images on s.w.org.\n\nThe random content and emoji reaction feature images have been updated, the others are unchanged. The query string is bumped on all four for consistency.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16360\n\nFollow-up to r65753.\n\nProps markoserb, obenland.\nSee #66202.\n\n",
+        "date": "2026-12-01T02:54:08.870377Z",
+        "files": [
+            "/trunk/src/wp-admin/about.php"
+        ]
+    },
+    {
+        "id": 65838,
+        "author": "peterwilsoncc",
+        "message": "Bundled Themes: Update Ipsum for 7.2 RC 4.\n\nThis updates Ipsum from `d26734ecc1ba178d9c120178ce9d2c48825fc108` to `e68cd9f7ece6ee9e222cef7f19c4e100c05229d4` on its `trunk` branch.\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/ipsum/compare/d26734ecc1ba178d9c120178ce9d2c48825fc108...e68cd9f7ece6ee9e222cef7f19c4e100c05229d4\n\n- Use the bottom margin for the space below featured images (https://github.com/WordPress/ipsum/pull/253)\n- Keep the outline Search button the same size on hover (https://github.com/WordPress/ipsum/pull/251)\n- Note the expected transparent text notice for Contrast (https://github.com/WordPress/ipsum/pull/249)\n- Rename the 2-x-large font size slug to xx-large (https://github.com/WordPress/ipsum/pull/258)\n- fix(a11y): add the accessibility statement (https://github.com/WordPress/ipsum/pull/256)\n- Align left-justified layouts to the start edge in RTL (https://github.com/WordPress/ipsum/pull/263)\n\nThe dotted border fix for the Format Link pattern (https://github.com/WordPress/ipsum/pull/260) appears in the compare above but is not included here. It introduces a block style variation with a new title, so it waits until after the hard string freeze.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16230\n\nFollow-up to r65549.\n\nProps khushalsains, wildworks, shahjehanwpbrigade, onemaggie, faisalahammad, iamarinoh, mehtadev, awetz583, juanfra, poena, goudarz, joedolson, ashishjii.\nFixes #66817. See #66352.\n\n",
+        "date": "2026-12-01T02:52:21.210080Z",
+        "files": [
+            "/trunk/src/wp-content/themes/ipsum/DESIGN.md",
+            "/trunk/src/wp-content/themes/ipsum/accessibility.txt",
+            "/trunk/src/wp-content/themes/ipsum/functions.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/archive-compact.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/archive-full.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/archive-lead.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/archive-standard.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/cta-membership.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/cta-search.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hero-colophon.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-archive-sidebar.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-index-sidebar.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-index.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-page-sidebar.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-page.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-search.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-single-sidebar.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/hidden-single.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/navigation-overlay.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/overlay-contents.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/page-blog-home.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/page-soon.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/text-statement-wide.php",
+            "/trunk/src/wp-content/themes/ipsum/theme.json"
+        ]
+    },
+    {
+        "id": 65837,
+        "author": "westonruter",
+        "message": "Code Quality: Resolve the `method.unused` PHPStan errors.\n\nThe three private methods in the baseline are unused in core on purpose, so they are kept and ignored inline with a reason rather than left in a baseline, which would invite contributors to remove them. This empties the baseline, so it is removed.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16254.\nFollow-up to r42766, r44787, r60999, r63023, r65773.\n\nProps huzaifaalmesbah, mukesh27.\nSee #66739.\n",
+        "date": "2026-12-01T02:34:51.499133Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-wp-internal-pointers.php",
+            "/trunk/src/wp-includes/class-wp-http.php",
+            "/trunk/src/wp-includes/class-wp-script-modules.php",
+            "/trunk/tests/phpstan/baselines/method.unused.neon"
+        ]
+    },
+    {
         "id": 65836,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover `wp_dependencies_unique_hosts()`.\n\nVerify:\n- Returning an empty array when no external dependencies are queued.\n- Extracting external hostnames from queued scripts and styles.\n- Deduplicating hostnames when multiple scripts or styles share the same host.\n- Excluding hostnames matching the local site (`$_SERVER['SERVER_NAME']`).\n- Ignoring relative dependency URLs without a host.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15790.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66613.",
