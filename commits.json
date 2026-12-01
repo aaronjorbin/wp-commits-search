@@ -1,5 +1,49 @@
 [
     {
+        "id": 65851,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Count each translation update in the update counts.\n\nThe Updates badge in the admin menu and the admin bar always counted translation updates as \"1\", even when there were more. Since 7.2, the Updates screen lists each translation update and shows the real number in the heading, for example \"Translations (3)\", so the badge and the screen no longer match.\n\nThis changeset ensures each available translation update is taken into account, the same way plugin and theme updates are counted.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16210.\n\nFollow-up to [65850].\n\nReviewed by mamaduka, audrasjb.\nMerges [65850] to the 7.2 branch.\nProps sainathpoojary, wildworks, krupalpanchal, audrasjb, sebastienserre, mayankmajeji.\nFixes #66806.\nSee #42281.\n",
+        "date": "2026-12-01T13:50:22.432155Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-includes/update.php",
+            "/branches/7.2/tests/phpunit/tests/functions/wpGetUpdateData.php"
+        ]
+    },
+    {
+        "id": 65850,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Count each translation update in the update counts.\n\nThe Updates badge in the admin menu and the admin bar always counted translation updates as \"1\", even when there were more. Since 7.2, the Updates screen lists each translation update and shows the real number in the heading, for example \"Translations (3)\", so the badge and the screen no longer match.\n\nThis changeset ensures each available translation update is taken into account, the same way plugin and theme updates are counted.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16210.\n\nFollow-up to [65226].\n\nProps sainathpoojary, wildworks, krupalpanchal, audrasjb.\nFixes #66806.\nSee #42281.\n\n",
+        "date": "2026-12-01T13:38:01.234112Z",
+        "files": [
+            "/trunk/src/wp-includes/update.php",
+            "/trunk/tests/phpunit/tests/functions/wpGetUpdateData.php"
+        ]
+    },
+    {
+        "id": 65849,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Keep the translation update selection after asking for credentials.\n\nWhen WordPress needs FTP or SSH credentials, the \"Connection Information\" form posts back to `update-core.php?action=do-translation-upgrade` without `translations[]` and `checked[]`. Since [65226], `wp_process_translation_update_selection()` returns `false` for that request and the Updates screen reloads, so the selected translations were never installed.\n\nThis changeset:\n- Carries the selected update IDs in the upgrader URL (`&translations=<id>,<id>`), the same way plugin and theme updates do. The request after the credentials form reads them from there. Deferrals made by the first request are kept.\n- Builds the plugin names in `wp_get_translation_update_plugin_names()` from the least to the most reliable key: main file names, then plugin files and directories, then slugs from the plugin update data. Before, a plugin whose main file was named after another plugin's slug showed that plugin's name.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15909.\n\nFollow-up to [65226].\n\nReviewed by mamaduka, audrasjb.\nMerges [65844] to the 7.2 branch.\nProps aryanjasala, audrasjb, mayankmajeji.\nFixes #66663.\nSee #42281.\n",
+        "date": "2026-12-01T13:21:01.018321Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-admin/includes/update.php",
+            "/branches/7.2/src/wp-admin/update-core.php",
+            "/branches/7.2/tests/phpunit/tests/admin/includesUpdate.php"
+        ]
+    },
+    {
+        "id": 65848,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Remove the `translation_updates` query arg after the notice shows.\n\nThis changeset adds `translation_updates` to the `wp_removable_query_args()` list, so the arg stays in the URL. The notice then shows again every time the page reloads.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16064.\n\nFollow-up to [65226].\n\nReviewed by mamaduka, audrasjb.\nMerges [65846] to the 7.2 branch.\nProps mukesh27, Jyria, lancewillett.\nFixes #42281.\n\n",
+        "date": "2026-12-01T13:17:50.646748Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-includes/functions.php",
+            "/branches/7.2/tests/phpunit/tests/functions/wpRemovableQueryArgs.php"
+        ]
+    },
+    {
         "id": 65847,
         "author": "audrasjb",
         "message": "I18N: Add context to the Filter button in list tables.\n\nThe \"Filter\" submit button on admin list tables now uses the existing \"Filter\" string with the \"verb\" context. The block editor recently added a \"Filter\" string meant as a noun, so the button's string needs context to keep being translated as an action.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16216\n\nReviewed by audrasjb.\nMerges [65807] to the 7.2 branch.\nProps timse201, wildworks.\nFixes #66810.\n",
