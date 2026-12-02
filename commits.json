@@ -1,5 +1,28 @@
 [
     {
+        "id": 65861,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Add the `core/settings-update` ability.\n\nAdd a `core/settings-update` ability that updates the settings registered with `show_in_abilities`, named as in `core/settings-get`, and returns their saved values. A `null` value resets a setting to its default. Values are validated before anything is saved, and the ability requires the `manage_options` capability.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/10892.\n\nProps jorgefilipecosta, gziolo, westonruter, justlevine.\nSee #64616.",
+        "date": "2026-12-02T16:09:30.875435Z",
+        "files": [
+            "/trunk/phpstan-strict.neon.dist",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-settings.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/src/wp-includes/option.php",
+            "/trunk/tests/phpstan/baselines-strict/argument.type.neon",
+            "/trunk/tests/phpstan/baselines-strict/cast.double.neon",
+            "/trunk/tests/phpstan/baselines-strict/cast.int.neon",
+            "/trunk/tests/phpstan/baselines-strict/cast.string.neon",
+            "/trunk/tests/phpstan/baselines-strict/foreach.nonIterable.neon",
+            "/trunk/tests/phpstan/baselines-strict/offsetAccess.nonOffsetAccessible.neon",
+            "/trunk/tests/phpstan/baselines-strict/return.type.neon",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-settings-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreSettingsGetAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreSettingsUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesSettingsController.php"
+        ]
+    },
+    {
         "id": 65860,
         "author": "cbravobernal",
         "message": "Administration: Make crowded list tables scroll horizontally.\n\nWhen plugins add columns, list tables can squeeze columns like the post title into a very narrow state that is hard to scan. Above the mobile breakpoint, tables now use automatic layout with minimum widths for selected core columns, and scroll horizontally inside a wrapper when they run out of room. Fades on the edges show when content is hidden, and the wrapper becomes keyboard focusable while it scrolls.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13866\n\nProps mattmiklic, mciampini, westonruter, joen, adamsilverstein, jameskoster, pascoedj, sabernhardt, mrfoxtalbot, costdev, lospeso, sabbirshouvo, audrasjb, ltrihan, sylvainnascimento, praful2111, joedolson, d-signed.\nFixes #52151.Administration: Make crowded list tables scroll horizontally.\n\nWhen plugins add columns, list tables can squeeze columns like the post title into a very narrow state that is hard to scan. Above the mobile breakpoint, tables now use automatic layout with minimum widths for selected core columns, and scroll horizontally inside a wrapper when they run out of room. Fades on the edges show when content is hidden, and the wrapper becomes keyboard focusable while it scrolls.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13866\n\nProps mattmiklic, mciampini, westonruter, joen, adamsilverstein, jameskoster, pascoedj, sabernhardt, mrfoxtalbot, costdev, lospeso, sabbirshouvo, audrasjb, ltrihan, sylvainnascimento, praful2111, joedolson, d-signed.\nFixes #52151.\n",
