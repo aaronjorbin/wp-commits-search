@@ -1,5 +1,15 @@
 [
     {
+        "id": 65865,
+        "author": "westonruter",
+        "message": "Code Quality: Resolve the strict cast.int PHPStan error.\n\nIn `WP_Post::get_instance()` the post row fetched from the database was cached under `(int) $_post->ID`, which PHPStan reports as a cast of mixed at level 10, since `$wpdb->get_row()` returns a plain object. The row is now cached under `$post_id`, the requested ID by which it was queried, as `WP_Term`, `WP_Site`, and `WP_Network` already do. Behavior is unchanged, since `$post_id` has already been cast to an integer and checked to be positive, so it always equals the row's `ID`. This empties the strict cast.int baseline, so it is removed.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16366.\nFollow-up to r62648, r63354, r65668.\n\nProps hmbashar, lancewillett, mukesh27.\nSee #66739.\n",
+        "date": "2026-12-02T19:50:03.213335Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-post.php",
+            "/trunk/tests/phpstan/baselines-strict/cast.int.neon"
+        ]
+    },
+    {
         "id": 65864,
         "author": "jorgefilipecosta",
         "message": "Abilities API: Resolve the PHPStan strict baseline errors in the core abilities.\n\nNarrows the types in the content, settings and users abilities so `src/wp-includes/abilities` passes the strict PHPStan configuration without baseline entries. Removes the 20 entries and the `cast.double`, `cast.string` and `foreach.nonIterable` baselines they emptied.\nDocuments the types that `rest_is_boolean()` and `rest_is_integer()` accept and assert, and checks post type capabilities through a helper that requires them to be strings. The content query also checks that the page size is an integer, and it primes caches for and formats only the `WP_Post` results. Settings exposure names are cast to a string only when they are scalar.\n\nProps jorgefilipecosta.\nFixes #66912.",
