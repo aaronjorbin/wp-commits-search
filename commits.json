@@ -1,5 +1,49 @@
 [
     {
+        "id": 65869,
+        "author": "lancewillett",
+        "message": "Tests: Rename the test classes and files for `_get_cron_array()` and `_set_cron_array()`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16395\n\nProps shailu25, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-02T22:59:22.503879Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/cron/Cron_GetCronArray_Test.php",
+            "/trunk/tests/phpunit/tests/cron/Cron_SetCronArray_Test.php",
+            "/trunk/tests/phpunit/tests/cron/getCronArray.php",
+            "/trunk/tests/phpunit/tests/cron/setCronArray.php"
+        ]
+    },
+    {
+        "id": 65868,
+        "author": "lancewillett",
+        "message": "Tests: Rename the admin image, media state, and miscellaneous function test classes and files.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16387, https://github.com/WordPress/wordpress-develop/pull/16391, https://github.com/WordPress/wordpress-develop/pull/16394\n\nProps shailu25, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-02T22:58:13.781107Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/admin/includes/image/Admin_Includes_Image_WpExifDate2ts_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/image/wpExifDate2ts.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_AdminColorSchemePicker_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_GotModRewrite_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_GotUrlRewrite_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_Iis7AddRewriteRule_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_Iis7RewriteRuleExists_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_Iis7SaveUrlRewriteRules_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_SetScreenOptions_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_WpColorSchemeSettings_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_WpMakePluginFileTree_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/Admin_Includes_Misc_WpResetVars_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/adminColorSchemePicker.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/gotModRewrite.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/gotUrlRewrite.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/iis7AddRewriteRule.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/iis7RewriteRuleExists.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/iis7SaveUrlRewriteRules.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/setScreenOptions.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/wpColorSchemeSettings.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/wpMakePluginFileTree.php",
+            "/trunk/tests/phpunit/tests/admin/includes/misc/wpResetVars.php",
+            "/trunk/tests/phpunit/tests/admin/includes/template/Admin_Includes_Template_GetMediaStates_Test.php",
+            "/trunk/tests/phpunit/tests/admin/includes/template/getMediaStates.php"
+        ]
+    },
+    {
         "id": 65867,
         "author": "jorbin",
         "message": "Rewrite Rules: Use cached max post ID from all object caches.\n\nSome persistent object cache drop-ins return integers as numeric strings, so the strict `is_int()` check in `wp_get_random_content_sample_ids()` never matched the cached value. This caused the query for the highest post ID to run on every random content request. The cached value is now accepted when it is numeric.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16372\n\nFollow-up to r65542.\n\nProps peterwilsoncc, jorbin.\nFixes #66894. See #66654, #64498.\n",
