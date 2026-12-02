@@ -1,5 +1,38 @@
 [
     {
+        "id": 65863,
+        "author": "lancewillett",
+        "message": "Tests: Rename the required-field, string compatibility, and hook tests for the functions and methods they cover.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16377, https://github.com/WordPress/wordpress-develop/pull/16378, https://github.com/WordPress/wordpress-develop/pull/16379\n\nProps abcd95, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-02T17:48:32.578808Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/compat/Compat_StrContains_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_StrEndsWith_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_StrStartsWith_Test.php",
+            "/trunk/tests/phpunit/tests/compat/strContains.php",
+            "/trunk/tests/phpunit/tests/compat/strEndsWith.php",
+            "/trunk/tests/phpunit/tests/compat/strStartsWith.php",
+            "/trunk/tests/phpunit/tests/general/General_WpRequiredFieldIndicator_Test.php",
+            "/trunk/tests/phpunit/tests/general/General_WpRequiredFieldMessage_Test.php",
+            "/trunk/tests/phpunit/tests/general/wpRequiredFieldIndicator.php",
+            "/trunk/tests/phpunit/tests/general/wpRequiredFieldMessage.php",
+            "/trunk/tests/phpunit/tests/hooks/Hooks_WpHook_HasFilter_Test.php",
+            "/trunk/tests/phpunit/tests/hooks/Hooks_WpHook_HasFilters_Test.php",
+            "/trunk/tests/phpunit/tests/hooks/Hooks_WpHook_RemoveAllFilters_Test.php",
+            "/trunk/tests/phpunit/tests/hooks/hasFilter.php",
+            "/trunk/tests/phpunit/tests/hooks/hasFilters.php",
+            "/trunk/tests/phpunit/tests/hooks/removeAllFilters.php"
+        ]
+    },
+    {
+        "id": 65862,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Preserve the main PHPUnit report for host test results.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16363\n\nProps ekamran.\nFixes #66886.\n",
+        "date": "2026-12-02T17:38:27.248192Z",
+        "files": [
+            "/trunk/.github/workflows/reusable-phpunit-tests-v3.yml"
+        ]
+    },
+    {
         "id": 65861,
         "author": "jorgefilipecosta",
         "message": "Abilities API: Add the `core/settings-update` ability.\n\nAdd a `core/settings-update` ability that updates the settings registered with `show_in_abilities`, named as in `core/settings-get`, and returns their saved values. A `null` value resets a setting to its default. Values are validated before anything is saved, and the ability requires the `manage_options` capability.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/10892.\n\nProps jorgefilipecosta, gziolo, westonruter, justlevine.\nSee #64616.",
