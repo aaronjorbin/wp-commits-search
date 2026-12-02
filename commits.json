@@ -1,5 +1,25 @@
 [
     {
+        "id": 65860,
+        "author": "cbravobernal",
+        "message": "Administration: Make crowded list tables scroll horizontally.\n\nWhen plugins add columns, list tables can squeeze columns like the post title into a very narrow state that is hard to scan. Above the mobile breakpoint, tables now use automatic layout with minimum widths for selected core columns, and scroll horizontally inside a wrapper when they run out of room. Fades on the edges show when content is hidden, and the wrapper becomes keyboard focusable while it scrolls.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13866\n\nProps mattmiklic, mciampini, westonruter, joen, adamsilverstein, jameskoster, pascoedj, sabernhardt, mrfoxtalbot, costdev, lospeso, sabbirshouvo, audrasjb, ltrihan, sylvainnascimento, praful2111, joedolson, d-signed.\nFixes #52151.Administration: Make crowded list tables scroll horizontally.\n\nWhen plugins add columns, list tables can squeeze columns like the post title into a very narrow state that is hard to scan. Above the mobile breakpoint, tables now use automatic layout with minimum widths for selected core columns, and scroll horizontally inside a wrapper when they run out of room. Fades on the edges show when content is hidden, and the wrapper becomes keyboard focusable while it scrolls.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13866\n\nProps mattmiklic, mciampini, westonruter, joen, adamsilverstein, jameskoster, pascoedj, sabernhardt, mrfoxtalbot, costdev, lospeso, sabbirshouvo, audrasjb, ltrihan, sylvainnascimento, praful2111, joedolson, d-signed.\nFixes #52151.\n",
+        "date": "2026-12-02T10:08:37.138900Z",
+        "files": [
+            "/trunk/.gitignore",
+            "/trunk/Gruntfile.js",
+            "/trunk/src/js/_enqueues/admin/common.js",
+            "/trunk/src/wp-admin/css/list-tables.css",
+            "/trunk/src/wp-admin/includes/class-wp-comments-list-table.php",
+            "/trunk/src/wp-admin/includes/class-wp-list-table.php",
+            "/trunk/src/wp-admin/includes/class-wp-plugins-list-table.php",
+            "/trunk/src/wp-admin/plugins.php",
+            "/trunk/tests/phpunit/tests/admin/wpPluginsListTablePrepareItems.php",
+            "/trunk/tests/qunit",
+            "/trunk/tests/qunit/common.html",
+            "/trunk/tests/qunit/wp-admin/js/common.js"
+        ]
+    },
+    {
         "id": 65859,
         "author": "wildworks",
         "message": "Docs: Place `@link` after `@since` and `@deprecated` tags.\n\nReorders the docblocks of the typography preset helper, the deprecated TinyColor helpers, and the colord helpers ported into the duotone class so that `@link` follows `@since` and `@deprecated`, as the PHP inline documentation standards require.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16326\n\nProps mukesh27, shailu25, wildworks.\nFixes #66869.",
