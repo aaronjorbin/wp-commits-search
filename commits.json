@@ -1,5 +1,18 @@
 [
     {
+        "id": 65866,
+        "author": "dmsnell",
+        "message": "KSES: Avoid creating ignored special atomic elements.\n\nThere are specific HTML constructions where tags are ignored, and in which cases the \u201cspecial atomic elements\u201d would never be created because their starting tag is ignored. `wp_kses()` should ensure that these aren\u2019t created when a browser would ignore them.\n\nThis patch detects these situations and prevents the creation of the elements when their starting tag would be ignored.\n\nThis patch was created with the help of Claude Code.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16410\nDiscussed in: https://core.trac.wordpress.org/ticket/66916\n\nFollow-up to r64233.\n\nProps dmsnell, jonsurrell, westonruter.\nFixes #66916, see #66208.\n",
+        "date": "2026-12-02T21:07:29.662882Z",
+        "files": [
+            "/trunk/src/wp-includes/html-api/class-wp-html-processor.php",
+            "/trunk/src/wp-includes/html-api/class-wp-html-tag-processor.php",
+            "/trunk/src/wp-includes/kses.php",
+            "/trunk/tests/phpunit/tests/html-api/wpHtmlProcessorSpecialAtomicElements.php",
+            "/trunk/tests/phpunit/tests/kses/wpKsesSpecialAtomicElements.php"
+        ]
+    },
+    {
         "id": 65865,
         "author": "westonruter",
         "message": "Code Quality: Resolve the strict cast.int PHPStan error.\n\nIn `WP_Post::get_instance()` the post row fetched from the database was cached under `(int) $_post->ID`, which PHPStan reports as a cast of mixed at level 10, since `$wpdb->get_row()` returns a plain object. The row is now cached under `$post_id`, the requested ID by which it was queried, as `WP_Term`, `WP_Site`, and `WP_Network` already do. Behavior is unchanged, since `$post_id` has already been cast to an integer and checked to be positive, so it always equals the row's `ID`. This empties the strict cast.int baseline, so it is removed.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16366.\nFollow-up to r62648, r63354, r65668.\n\nProps hmbashar, lancewillett, mukesh27.\nSee #66739.\n",
