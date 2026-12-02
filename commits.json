@@ -1,5 +1,16 @@
 [
     {
+        "id": 65859,
+        "author": "wildworks",
+        "message": "Docs: Place `@link` after `@since` and `@deprecated` tags.\n\nReorders the docblocks of the typography preset helper, the deprecated TinyColor helpers, and the colord helpers ported into the duotone class so that `@link` follows `@since` and `@deprecated`, as the PHP inline documentation standards require.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16326\n\nProps mukesh27, shailu25, wildworks.\nFixes #66869.",
+        "date": "2026-12-02T07:52:53.103309Z",
+        "files": [
+            "/trunk/src/wp-includes/block-supports/typography.php",
+            "/trunk/src/wp-includes/class-wp-duotone.php",
+            "/trunk/src/wp-includes/deprecated.php"
+        ]
+    },
+    {
         "id": 65858,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover `add_thickbox()`.\n\nVerify:\n- Enqueuing both the `thickbox` script and `thickbox` style assets.\n- Verifying the network admin hook (`_thickbox_path_admin_subfolder`) is not attached in standard non-network admin context.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15792.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66615.",
