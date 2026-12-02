@@ -1,5 +1,14 @@
 [
     {
+        "id": 65858,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `add_thickbox()`.\n\nVerify:\n- Enqueuing both the `thickbox` script and `thickbox` style assets.\n- Verifying the network admin hook (`_thickbox_path_admin_subfolder`) is not attached in standard non-network admin context.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15792.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66615.",
+        "date": "2026-12-01T23:45:05.774695Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/general/addThickbox.php"
+        ]
+    },
+    {
         "id": 65857,
         "author": "lancewillett",
         "message": "Build/Test Tools: Test saving Reading Settings and discouraging search indexing.\n\nCheck the saved post and feed limits and the front-end robots directive. Restore the site's original options after each test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16350\n\nProps shailu25.\nSee #52895.\n",
