@@ -1,5 +1,24 @@
 [
     {
+        "id": 65864,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Resolve the PHPStan strict baseline errors in the core abilities.\n\nNarrows the types in the content, settings and users abilities so `src/wp-includes/abilities` passes the strict PHPStan configuration without baseline entries. Removes the 20 entries and the `cast.double`, `cast.string` and `foreach.nonIterable` baselines they emptied.\nDocuments the types that `rest_is_boolean()` and `rest_is_integer()` accept and assert, and checks post type capabilities through a helper that requires them to be strings. The content query also checks that the page size is an integer, and it primes caches for and formats only the `WP_Post` results. Settings exposure names are cast to a string only when they are scalar.\n\nProps jorgefilipecosta.\nFixes #66912.",
+        "date": "2026-12-02T18:53:35.666683Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-settings.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-users.php",
+            "/trunk/src/wp-includes/rest-api.php",
+            "/trunk/tests/phpstan/baselines-strict/argument.type.neon",
+            "/trunk/tests/phpstan/baselines-strict/cast.double.neon",
+            "/trunk/tests/phpstan/baselines-strict/cast.int.neon",
+            "/trunk/tests/phpstan/baselines-strict/cast.string.neon",
+            "/trunk/tests/phpstan/baselines-strict/foreach.nonIterable.neon",
+            "/trunk/tests/phpstan/baselines-strict/offsetAccess.nonOffsetAccessible.neon",
+            "/trunk/tests/phpstan/baselines-strict/return.type.neon"
+        ]
+    },
+    {
         "id": 65863,
         "author": "lancewillett",
         "message": "Tests: Rename the required-field, string compatibility, and hook tests for the functions and methods they cover.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16377, https://github.com/WordPress/wordpress-develop/pull/16378, https://github.com/WordPress/wordpress-develop/pull/16379\n\nProps abcd95, jrf, desrosj.\nSee #65208.\n",
