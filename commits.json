@@ -1,5 +1,67 @@
 [
     {
+        "id": 65901,
+        "author": "dmsnell",
+        "message": "KSES: Normalize text content while preserving escaped characters.\n\nWhen `wp_kses()` was rewritten to rely on the HTML API for its HTML parsing, a decision was made to fully-normalize text nodes, un-escaping text and re-escaping deterministically. This raised several issues relating to syntax which had been intentionally esacped. Notably, `wp_kses()` could create Shortcodes where they had been prevented by escaping the square brackets.\n\nThis patch walks back most of that change, preserving text that has been escaped. However, it still applies a weakened normalization to prevent downstream risk. Namely, it ensures the following properties of the output HTML text nodes and attribute values:\n\n - Escaped characters remain escaped.\n - Un-escaped syntax characters will be escaped.\n - All character references will terminate in a semicolon to remove ambiguity.\n - All leading zero digits are removed from numeric character references.\n - Hexadecimal numeric character comprise a lowercase `x` and uppercase hex digits.\n - Invalid numeric character references are replced by the Unicode Replacement Character.\n\nGiven the undecidedness of knowing which original characters were escaped when attribute values are modified by filtering funtions, if an attribute value is changed during sanitization, it will be entirely re-encoded as it was before this patch.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/15971\nDiscussed in: https://core.trac.wordpress.org/ticket/66673\n\nFollow-up to r64233.\n\nProps abcd95, dmsnell, jonsurrell, mmtr86, salvatorecorsi, therssoftware.\nFixes #66673, See #66208.\n",
+        "date": "2026-12-03T20:08:01.191594Z",
+        "files": [
+            "/trunk/src/wp-includes/kses.php",
+            "/trunk/tests/phpunit/tests/kses.php"
+        ]
+    },
+    {
+        "id": 65900,
+        "author": "lancewillett",
+        "message": "Tests: Rename icon and POMO test classes.\n\nMatch the 13 test class names to their filenames and give each the `_Test` suffix.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16460, https://github.com/WordPress/wordpress-develop/pull/16462\n\nProps shailu25, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T19:25:49.094325Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/icons/Icons_WpGetIcon_Test.php",
+            "/trunk/tests/phpunit/tests/icons/Icons_WpIconCollectionsRegistry_Test.php",
+            "/trunk/tests/phpunit/tests/icons/Icons_WpIconsRegistry_Test.php",
+            "/trunk/tests/phpunit/tests/icons/Icons_WpIsValidIconName_Test.php",
+            "/trunk/tests/phpunit/tests/icons/Icons_WpRegisterDefaultIconCollections_Test.php",
+            "/trunk/tests/phpunit/tests/icons/Rest_WpRestIconCollectionsController_Test.php",
+            "/trunk/tests/phpunit/tests/icons/Rest_WpRestIconsController_Test.php",
+            "/trunk/tests/phpunit/tests/icons/wpGetIcon.php",
+            "/trunk/tests/phpunit/tests/icons/wpIconCollectionsRegistry.php",
+            "/trunk/tests/phpunit/tests/icons/wpIconsRegistry.php",
+            "/trunk/tests/phpunit/tests/icons/wpIsValidIconName.php",
+            "/trunk/tests/phpunit/tests/icons/wpRegisterDefaultIconCollections.php",
+            "/trunk/tests/phpunit/tests/icons/wpRestIconCollectionsController.php",
+            "/trunk/tests/phpunit/tests/icons/wpRestIconsController.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_MO_Test.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_NOOPTranslations_Test.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_PO_Test.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_PluralForms_Test.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_TranslationEntry_Test.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_Translations_Test.php",
+            "/trunk/tests/phpunit/tests/pomo/mo.php",
+            "/trunk/tests/phpunit/tests/pomo/noopTranslations.php",
+            "/trunk/tests/phpunit/tests/pomo/pluralForms.php",
+            "/trunk/tests/phpunit/tests/pomo/po.php",
+            "/trunk/tests/phpunit/tests/pomo/translationEntry.php",
+            "/trunk/tests/phpunit/tests/pomo/translations.php"
+        ]
+    },
+    {
+        "id": 65899,
+        "author": "lancewillett",
+        "message": "Tests: Rename taxonomy, upload and attachment test classes.\n\nMatch the five test class names to their filenames and give each the `_Test` suffix.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16456, https://github.com/WordPress/wordpress-develop/pull/16457, https://github.com/WordPress/wordpress-develop/pull/16458\n\nProps shailu25, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T19:11:28.837485Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/attachment/Attachment_Slashes_Test.php",
+            "/trunk/tests/phpunit/tests/attachment/slashes.php",
+            "/trunk/tests/phpunit/tests/taxonomy/Taxonomy_CleanTaxonomyCache_Test.php",
+            "/trunk/tests/phpunit/tests/taxonomy/Taxonomy_GetObjectTaxonomies_Test.php",
+            "/trunk/tests/phpunit/tests/taxonomy/Taxonomy_IsTaxonomyViewable_Test.php",
+            "/trunk/tests/phpunit/tests/taxonomy/cleanTaxonomyCache.php",
+            "/trunk/tests/phpunit/tests/taxonomy/getObjectTaxonomies.php",
+            "/trunk/tests/phpunit/tests/taxonomy/isTaxonomyViewable.php",
+            "/trunk/tests/phpunit/tests/upload/Upload_UploadDirOptions_Test.php",
+            "/trunk/tests/phpunit/tests/upload/uploadDirOptions.php"
+        ]
+    },
+    {
         "id": 65898,
         "author": "lancewillett",
         "message": "Tests: Cover stylesheet output and queueing in `wp_admin_css()`.\n\nVerify that unregistered styles produce a link, registered styles print when forced or after the queue has run, and a `css/` prefix is stripped before enqueueing.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16235\n\nProps shailu25, mukesh27, westonruter.\nFixes #66831.\n",
