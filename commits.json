@@ -1,5 +1,267 @@
 [
     {
+        "id": 65898,
+        "author": "lancewillett",
+        "message": "Tests: Cover stylesheet output and queueing in `wp_admin_css()`.\n\nVerify that unregistered styles produce a link, registered styles print when forced or after the queue has run, and a `css/` prefix is stripped before enqueueing.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16235\n\nProps shailu25, mukesh27, westonruter.\nFixes #66831.\n",
+        "date": "2026-12-03T19:09:32.531076Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/general/wpAdminCss.php"
+        ]
+    },
+    {
+        "id": 65897,
+        "author": "jorbin",
+        "message": "Rewrite Rules: Return a 404 for random requests with no randomable post types.\n\nWhen a random rewrite rule was matched along with a `post_type` query var naming only post types that are not randomable, such as `/random/?post_type=attachment`, the request was served as a home-style listing of that post type with a 200 status. These requests now return a 404.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16412\n\nFollow-up to r64402.\n\nProps therssoftware, jorbin, ravipatel, luciebesancon, suryakantupadhyay, peterwilsonccm ariel-b, peterwilsoncc.\nFixes #66897. See #64498.\n",
+        "date": "2026-12-03T19:00:56.456129Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-rewrite.php",
+            "/trunk/src/wp-includes/class-wp.php",
+            "/trunk/tests/phpunit/tests/query/randomContentRedirect.php",
+            "/trunk/tests/phpunit/tests/query/randomContentRedirectHeaders.php"
+        ]
+    },
+    {
+        "id": 65896,
+        "author": "lancewillett",
+        "message": "Tests: Rename four bookmark test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16455\n\nProps shailu25, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T19:00:37.196343Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/bookmark/Bookmark_GetBookmarkField_Test.php",
+            "/trunk/tests/phpunit/tests/bookmark/Bookmark_GetBookmark_Test.php",
+            "/trunk/tests/phpunit/tests/bookmark/Bookmark_GetBookmarks_Test.php",
+            "/trunk/tests/phpunit/tests/bookmark/Bookmark_SanitizeBookmarkField_Test.php",
+            "/trunk/tests/phpunit/tests/bookmark/getBookmark.php",
+            "/trunk/tests/phpunit/tests/bookmark/getBookmarkField.php",
+            "/trunk/tests/phpunit/tests/bookmark/getBookmarks.php",
+            "/trunk/tests/phpunit/tests/bookmark/sanitizeBookmarkField.php"
+        ]
+    },
+    {
+        "id": 65895,
+        "author": "westonruter",
+        "message": "Abilities API: Resolve the strict return.type PHPStan error.\n\n`WP_Ability_Categories_Registry::get_all_registered()` was documented as returning an array keyed by strings, but the slug check in `register()` accepts an all-digit slug such as `'123'`, which PHP stores under an integer key. The key type of the returned array, and of the property holding it, now includes integers, while the PHPStan-specific tags narrow it to the lowercase slugs and non-negative integers that can actually occur. This empties the strict return.type baseline, so it is removed. The `wp_get_ability_categories()` wrapper documents the same keys and points callers that need the slug as a string to `WP_Ability_Category::get_slug()`.\n\nAdditionally, `is_registered()` and `wp_has_ability_category()` now assert the narrowed slug type when they return true, and `unregister()` and `get_registered()` check the array with `isset()` directly, so that PHPStan knows the entry exists when `reportPossiblyNonexistentGeneralArrayOffset` is enabled. Behavior is unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16448.\nFollow-up to r61032, r65668.\n\nProps hmbashar, westonruter, lancewillett.\nSee #66739.\n",
+        "date": "2026-12-03T18:59:51.133133Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities-api/class-wp-ability-categories-registry.php",
+            "/trunk/src/wp-includes/abilities-api.php",
+            "/trunk/tests/phpstan/baselines-strict/return.type.neon",
+            "/trunk/tests/phpunit/tests/abilities-api/wpAbilityCategoryRegistry.php"
+        ]
+    },
+    {
+        "id": 65894,
+        "author": "lancewillett",
+        "message": "Tests: Rename 13 compatibility test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16426\n\nProps abcd95, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T18:58:03.982504Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/compat/Compat_ArrayAll_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_ArrayAny_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_ArrayFindKey_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_ArrayFind_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_ArrayFirst_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_ArrayIsList_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_ArrayLast_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_Clamp_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_IsIterable_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_MbOrd_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_WpScanUtf8_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_WpUtf8CodepointCount_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_WpUtf8CodepointSpan_Test.php",
+            "/trunk/tests/phpunit/tests/compat/arrayAll.php",
+            "/trunk/tests/phpunit/tests/compat/arrayAny.php",
+            "/trunk/tests/phpunit/tests/compat/arrayFind.php",
+            "/trunk/tests/phpunit/tests/compat/arrayFindKey.php",
+            "/trunk/tests/phpunit/tests/compat/arrayFirst.php",
+            "/trunk/tests/phpunit/tests/compat/arrayIsList.php",
+            "/trunk/tests/phpunit/tests/compat/arrayLast.php",
+            "/trunk/tests/phpunit/tests/compat/clamp.php",
+            "/trunk/tests/phpunit/tests/compat/isIterable.php",
+            "/trunk/tests/phpunit/tests/compat/mbOrd.php",
+            "/trunk/tests/phpunit/tests/compat/wpCodePointCount.php",
+            "/trunk/tests/phpunit/tests/compat/wpScanUtf8.php",
+            "/trunk/tests/phpunit/tests/compat/wpUtf8CodePointSpan.php"
+        ]
+    },
+    {
+        "id": 65893,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Cover new posts using the saved default category.\n\nSerialize the category bulk-deletion test with changes to the default category.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16376\n\nProps shailu25, isabel_brison.\nSee #52895.\n",
+        "date": "2026-12-03T18:56:40.922984Z",
+        "files": [
+            "/trunk/tests/e2e/fixtures/site.js",
+            "/trunk/tests/e2e/specs/taxonomies.test.js",
+            "/trunk/tests/e2e/specs/writing-settings.test.js",
+            "/trunk/tests/e2e/utils/locks.js"
+        ]
+    },
+    {
+        "id": 65892,
+        "author": "lancewillett",
+        "message": "Tests: Rename the asset URL and speculative loading test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16421, https://github.com/WordPress/wordpress-develop/pull/16440\n\nProps abcd95, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T18:54:21.007488Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/dependencies/wpScripts/Dependencies_WpScripts_GetSrc_Test.php",
+            "/trunk/tests/phpunit/tests/dependencies/wpScripts/getSrc.php",
+            "/trunk/tests/phpunit/tests/dependencies/wpStyles/Dependencies_WpStyles_GetSrc_Test.php",
+            "/trunk/tests/phpunit/tests/dependencies/wpStyles/getSrc.php",
+            "/trunk/tests/phpunit/tests/speculative-loading/Speculative_Loading_WpGetSpeculationRulesDefaultConfiguration_Test.php",
+            "/trunk/tests/phpunit/tests/speculative-loading/Speculative_Loading_WpGetSpeculationRules_Test.php",
+            "/trunk/tests/phpunit/tests/speculative-loading/Speculative_Loading_WpPrintSpeculationRules_Test.php",
+            "/trunk/tests/phpunit/tests/speculative-loading/wpGetSpeculationRules.php",
+            "/trunk/tests/phpunit/tests/speculative-loading/wpGetSpeculationRulesDefaultConfiguration.php",
+            "/trunk/tests/phpunit/tests/speculative-loading/wpPrintSpeculationRules.php"
+        ]
+    },
+    {
+        "id": 65891,
+        "author": "lancewillett",
+        "message": "Tests: Rename the XML-RPC demo method test class.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16446\n\nProps sainathpoojary, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T18:53:18.162915Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/xmlrpc/demo/Xmlrpc_Demo_WpXmlrpcServer_AddTwoNumbers_Test.php",
+            "/trunk/tests/phpunit/tests/xmlrpc/demo/addTwoNumbers.php"
+        ]
+    },
+    {
+        "id": 65890,
+        "author": "lancewillett",
+        "message": "Tests: Rename the category and tag test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16443\n\nProps sainathpoojary, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T18:51:56.103101Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/category/Category_CleanCategoryCache_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetAllCategoryIds_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetCatId_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetCatName_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetCategoryByPath_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetCategoryBySlug_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetTag_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetTheCategory_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetTheTagList_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_GetTheTags_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_HasCategory_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_HasTag_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_HasTerm_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_MakeCatCompat_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_SanitizeCategory_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_TagDescription_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_TheCategory_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_TheTags_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_WalkCategoryDropdownTree_Test.php",
+            "/trunk/tests/phpunit/tests/category/Category_WalkCategoryTree_Test.php",
+            "/trunk/tests/phpunit/tests/category/cleanCategoryCache.php",
+            "/trunk/tests/phpunit/tests/category/getAllCategoryIds.php",
+            "/trunk/tests/phpunit/tests/category/getCatId.php",
+            "/trunk/tests/phpunit/tests/category/getCatName.php",
+            "/trunk/tests/phpunit/tests/category/getCategoryByPath.php",
+            "/trunk/tests/phpunit/tests/category/getCategoryBySlug.php",
+            "/trunk/tests/phpunit/tests/category/getTag.php",
+            "/trunk/tests/phpunit/tests/category/getTheCategory.php",
+            "/trunk/tests/phpunit/tests/category/getTheTagList.php",
+            "/trunk/tests/phpunit/tests/category/getTheTags.php",
+            "/trunk/tests/phpunit/tests/category/hasCategory.php",
+            "/trunk/tests/phpunit/tests/category/hasTag.php",
+            "/trunk/tests/phpunit/tests/category/hasTerm.php",
+            "/trunk/tests/phpunit/tests/category/makeCatCompat.php",
+            "/trunk/tests/phpunit/tests/category/sanitizeCategory.php",
+            "/trunk/tests/phpunit/tests/category/tagDescription.php",
+            "/trunk/tests/phpunit/tests/category/theCategory.php",
+            "/trunk/tests/phpunit/tests/category/theTags.php",
+            "/trunk/tests/phpunit/tests/category/walkCategoryDropdownTree.php",
+            "/trunk/tests/phpunit/tests/category/walkCategoryTree.php"
+        ]
+    },
+    {
+        "id": 65889,
+        "author": "lancewillett",
+        "message": "Tests: Rename the date, feed and localization test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16425, https://github.com/WordPress/wordpress-develop/pull/16438, https://github.com/WordPress/wordpress-develop/pull/16442\n\nProps abcd95, sainathpoojary, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T18:48:26.477244Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/date/Date_TheModifiedDate_Test.php",
+            "/trunk/tests/phpunit/tests/date/Date_TheModifiedTime_Test.php",
+            "/trunk/tests/phpunit/tests/date/Date_TheTime_Test.php",
+            "/trunk/tests/phpunit/tests/date/Date_WpCheckdate_Test.php",
+            "/trunk/tests/phpunit/tests/date/theModifiedDate.php",
+            "/trunk/tests/phpunit/tests/date/theModifiedTime.php",
+            "/trunk/tests/phpunit/tests/date/theTime.php",
+            "/trunk/tests/phpunit/tests/date/wpCheckdate.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_BloginfoRss_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_CommentsLinkFeed_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_GetBloginfoRss_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_GetCommentGuid_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_GetDefaultFeed_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_GetTheCategoryRss_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_GetTheContentFeed_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_GetTheTitleRss_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_GetWpTitleRss_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_HtmlTypeRss_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_RssEnclosure_Test.php",
+            "/trunk/tests/phpunit/tests/feed/Feed_ThePermalinkRss_Test.php",
+            "/trunk/tests/phpunit/tests/feed/bloginfoRss.php",
+            "/trunk/tests/phpunit/tests/feed/commentsLinkFeed.php",
+            "/trunk/tests/phpunit/tests/feed/getBloginfoRss.php",
+            "/trunk/tests/phpunit/tests/feed/getCommentGuid.php",
+            "/trunk/tests/phpunit/tests/feed/getDefaultFeed.php",
+            "/trunk/tests/phpunit/tests/feed/getTheCategoryRss.php",
+            "/trunk/tests/phpunit/tests/feed/getTheContentFeed.php",
+            "/trunk/tests/phpunit/tests/feed/getTheTitleRss.php",
+            "/trunk/tests/phpunit/tests/feed/getWpTitleRss.php",
+            "/trunk/tests/phpunit/tests/feed/htmlTypeRss.php",
+            "/trunk/tests/phpunit/tests/feed/rssEnclosure.php",
+            "/trunk/tests/phpunit/tests/feed/thePermalinkRss.php",
+            "/trunk/tests/phpunit/tests/l10n/L10n_DetermineLocale_Test.php",
+            "/trunk/tests/phpunit/tests/l10n/L10n_GetUserLocale_Test.php",
+            "/trunk/tests/phpunit/tests/l10n/L10n_TranslateSettingsUsingI18nSchema_Test.php",
+            "/trunk/tests/phpunit/tests/l10n/L10n_WpDropdownLanguages_Test.php",
+            "/trunk/tests/phpunit/tests/l10n/L10n_WpGetListItemSeparator_Test.php",
+            "/trunk/tests/phpunit/tests/l10n/L10n_WpGetWordCountType_Test.php",
+            "/trunk/tests/phpunit/tests/l10n/determineLocale.php",
+            "/trunk/tests/phpunit/tests/l10n/getUserLocale.php",
+            "/trunk/tests/phpunit/tests/l10n/translateSettingsUsingI18nSchema.php",
+            "/trunk/tests/phpunit/tests/l10n/wpDropdownLanguages.php",
+            "/trunk/tests/phpunit/tests/l10n/wpGetListItemSeparator.php",
+            "/trunk/tests/phpunit/tests/l10n/wpGetWordCountType.php"
+        ]
+    },
+    {
+        "id": 65888,
+        "author": "lancewillett",
+        "message": "Tests: Rename the six test classes for methods of `WP`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16452\n\nProps shailu25, jrf, desrosj.\nSee #65208.\n",
+        "date": "2026-12-03T18:24:08.486822Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/wp/Wp_AddQueryVar_Test.php",
+            "/trunk/tests/phpunit/tests/wp/Wp_Handle404_Test.php",
+            "/trunk/tests/phpunit/tests/wp/Wp_HandleRandom_Test.php",
+            "/trunk/tests/phpunit/tests/wp/Wp_ParseRequest_Test.php",
+            "/trunk/tests/phpunit/tests/wp/Wp_RemoveQueryVar_Test.php",
+            "/trunk/tests/phpunit/tests/wp/Wp_SendHeaders_Test.php",
+            "/trunk/tests/phpunit/tests/wp/addQueryVar.php",
+            "/trunk/tests/phpunit/tests/wp/handle404.php",
+            "/trunk/tests/phpunit/tests/wp/handleRandom.php",
+            "/trunk/tests/phpunit/tests/wp/parseRequest.php",
+            "/trunk/tests/phpunit/tests/wp/removeQueryVar.php",
+            "/trunk/tests/phpunit/tests/wp/sendHeaders.php"
+        ]
+    },
+    {
+        "id": 65887,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Cover custom category and tag permalink bases.\n\nVerify that one form submission saves both bases and that the new category archive URL resolves. Restore the settings and rewrite rules afterward.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16449\n\nProps shailu25, isabel_brison.\nSee #52895.\n",
+        "date": "2026-12-03T18:20:35.114194Z",
+        "files": [
+            "/trunk/tests/e2e/specs/permalink-settings.test.js",
+            "/trunk/tests/e2e/utils/locks.js"
+        ]
+    },
+    {
+        "id": 65886,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Restore PHPUnit timing reports on PHP 8.6.\n\nThe routine matrix moved to PHP 8.6. Update the reporting job conditions so pull requests flag slow tests and trunk pushes send timings to CodeVitals.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16317\n\nFollow-up to r65384.\n\nProps lucatume.\nFixes #66867.\n",
+        "date": "2026-12-03T18:13:16.886269Z",
+        "files": [
+            "/trunk/.github/workflows/reusable-phpunit-tests-v3.yml"
+        ]
+    },
+    {
         "id": 65885,
         "author": "jorbin",
         "message": "Rewrite Rules: Use cached max post ID from all object caches.\n\nSome persistent object cache drop-ins return integers as numeric strings, so the strict is_int() check in wp_get_random_content_sample_ids() never matched the cached value. This caused the query for the highest post ID to run on every random content request. The cached value is now accepted when it is numeric.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16372\n\nFollow-up to r65542.\n\nReviewed by audrasjb.\nMerges r65867 to the 7.2 branch.\n\nProps peterwilsoncc, jorbin.\nFixes #66894. See #66654, #64498.\n",
