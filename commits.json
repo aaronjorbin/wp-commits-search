@@ -1,5 +1,14 @@
 [
     {
+        "id": 65876,
+        "author": "dmsnell",
+        "message": "KSES: Fix tests broken after non-DATA text content changes.\n\nWhen the non-DATA text restrictions were adjusted, the corresponding tests hadn\u2019t taken into account the updates to special atomic element handling in r65866.\n\nThis patch updates those tests so that tests pass once again.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16417\nDiscussed in: https://core.trac.wordpress.org/ticket/66917\n\nFollow-up to r65875.\n\nProps dmsnell, jonsurrell, jorbin.\nSee #66917.\n",
+        "date": "2026-12-03T05:56:55.242933Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/kses/wpKsesSpecialAtomicElements.php"
+        ]
+    },
+    {
         "id": 65875,
         "author": "dmsnell",
         "message": "KSES: Adjust restrictions for non-DATA text content.\n\nContents of IFRAME elements are not rendered in a browser, and while they are benign in terms of being parsed as RAWTEXT, it is prudent to empty them from untrusted content sources.\n\nOn the other hand, NOEMBED, NOFRAMES, and XMP (while all are deprecated) do render in browsers. To preserve fallback text in these elements, it\u2019s reasonable to replace angle brackets with visually-similar characters to maintain as much of the plaintext rendering as is possible without making it easy for downstream parsers to misidentify content as markup.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16209\nDiscussed in: https://core.trac.wordpress.org/ticket/66917\n\nFollow-up to r64233.\n\nProps dmsnell, jonsurrell.\nFixes #66917, see #66208.\n",
