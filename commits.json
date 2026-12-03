@@ -1,5 +1,23 @@
 [
     {
+        "id": 65871,
+        "author": "adamsilverstein",
+        "message": "REST API: Drop redundant `absint()` calls on comment post and parent IDs.\n\nThe comments schema declares `post` and `parent` as integers with a minimum of 0, so the request values are already non-negative integers when `create_item()` and `update_item()` read them.\n\nFollow-up to [65750].\n\nProps westonruter.\nSee #66635.\n\n",
+        "date": "2026-12-03T00:17:57.134651Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php"
+        ]
+    },
+    {
+        "id": 65870,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `wp_login_form()`.\n\nVerify:\n- Returning the login form markup when the `echo` argument is set to `false`.\n- Displaying the login form markup by default (and returning null).\n- Customizing form IDs, field IDs, input labels, and prefilled username values.\n- Setting the `required` attribute via `required_username` and `required_password` parameters.\n- Filtering markup via the `login_form_top`, `login_form_middle`, and `login_form_bottom` filters.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15793.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66616.",
+        "date": "2026-12-02T23:36:15.514599Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/general/wpLoginForm.php"
+        ]
+    },
+    {
         "id": 65869,
         "author": "lancewillett",
         "message": "Tests: Rename the test classes and files for `_get_cron_array()` and `_set_cron_array()`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16395\n\nProps shailu25, jrf, desrosj.\nSee #65208.\n",
