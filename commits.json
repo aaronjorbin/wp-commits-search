@@ -1,5 +1,28 @@
 [
     {
+        "id": 65905,
+        "author": "jorbin",
+        "message": "Rewrite Rules: Return a 404 for random requests with no randomable post types.\n\nWhen a random rewrite rule was matched along with a post_type query var naming only post types that are not randomable, such as /random/?post_type=attachment, the request was served as a home-style listing of that post type with a 200 status. These requests now return a 404.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16412\n\nFollow-up to r64402.\n\nReviewed by audrasjb.\nMerges r65867 to the 7.2 branch.\n\nProps therssoftware, jorbin, ravipatel, luciebesancon, suryakantupadhyay, ariel-b, peterwilsoncc.\nFixes #66897. See #64498.\n",
+        "date": "2026-12-03T21:38:26.703277Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-includes/class-wp-rewrite.php",
+            "/branches/7.2/src/wp-includes/class-wp.php",
+            "/branches/7.2/tests/phpunit/tests/query/randomContentRedirect.php",
+            "/branches/7.2/tests/phpunit/tests/query/randomContentRedirectHeaders.php"
+        ]
+    },
+    {
+        "id": 65904,
+        "author": "adamsilverstein",
+        "message": "Media: Ensure GD converts palette PNGs to WebP and AVIF.\n\nFix an issue where converting a palette-based PNG to WebP or AVIF with `WP_Image_Editor_GD` failed with \"Palette image not supported by webp\" and wrote an empty file, for example when `image_editor_output_format` maps PNG to WebP. GD can only encode truecolor images to these formats, so palette images are now converted to truecolor before saving, with alpha preserved. The converted files are still much smaller than the PNG. Other output formats and truecolor images are unchanged.\n\nThe same fix shipped in the Modern Image Formats plugin, see https://github.com/WordPress/performance/pull/2024.\n\nProps b1ink0, ozgursar.\nFixes #63773.\n\n",
+        "date": "2026-12-03T21:24:36.108268Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-image-editor-gd.php",
+            "/trunk/tests/phpunit/tests/image/editorGd.php"
+        ]
+    },
+    {
         "id": 65903,
         "author": "dmsnell",
         "message": "KSES: Adjust restrictions for non-DATA text content.\n\nContents of IFRAME elements are not rendered in a browser, and while they are benign in terms of being parsed as RAWTEXT, it is prudent to empty them from untrusted content sources.\n\nOn the other hand, NOEMBED, NOFRAMES, and XMP (while all are deprecated) do render in browsers. To preserve fallback text in these elements, it\u2019s reasonable to replace angle brackets with visually-similar characters to maintain as much of the plaintext rendering as is possible without making it easy for downstream parsers to misidentify content as markup.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16209\nDiscussed in: https://core.trac.wordpress.org/ticket/66917\n\nFollow-up to r64233.\n\nReviewed by jonsurrell.\nMerges r65875 and r65876 into the 7.2 branch.\n\nProps dmsnell, jonsurrell.\nFixes #66917, see #66208.\n",
