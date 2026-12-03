@@ -1,5 +1,17 @@
 [
     {
+        "id": 65878,
+        "author": "gziolo",
+        "message": "Abilities API: Clarify errors when output validation fails\n\nWhen output validation fails, the callback has already run. The error did not say so, and a caller could retry an action that had already taken effect.\n\nThe error message now says that the ability ran. Unless the ability has the `readonly` annotation set to `true`, it also asks the caller to check the outcome before retrying.\n\nTwo error codes replace `ability_invalid_output`:\n\n* `ability_output_schema_mismatch` when the output does not match the schema.\n* `ability_output_rejected` when the `wp_ability_validate_output` filter returns `false`.\n\nCode that checks for `ability_invalid_output` needs to handle the new codes. A `WP_Error` returned by the filter is still passed through unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16122.\nFollow-up to r61032, r62398.\n\nProps micahele, gziolo, jorgefilipecosta, zaguiini, mamaduka.\nFixes #66433.\n\n\n",
+        "date": "2026-12-03T12:00:43.751366Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities-api/class-wp-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesV1RunController.php"
+        ]
+    },
+    {
         "id": 65877,
         "author": "wildworks",
         "message": "Editor: Add space-around and space-evenly flex justification\n\nHorizontal flex layouts now accept the `space-around` and `space-evenly` justification values, so blocks that use them render correctly.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/13710\n\nProps sukhendu2002, wildworks.\nFixes #66172.",
