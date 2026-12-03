@@ -1,5 +1,14 @@
 [
     {
+        "id": 65875,
+        "author": "dmsnell",
+        "message": "KSES: Adjust restrictions for non-DATA text content.\n\nContents of IFRAME elements are not rendered in a browser, and while they are benign in terms of being parsed as RAWTEXT, it is prudent to empty them from untrusted content sources.\n\nOn the other hand, NOEMBED, NOFRAMES, and XMP (while all are deprecated) do render in browsers. To preserve fallback text in these elements, it\u2019s reasonable to replace angle brackets with visually-similar characters to maintain as much of the plaintext rendering as is possible without making it easy for downstream parsers to misidentify content as markup.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16209\nDiscussed in: https://core.trac.wordpress.org/ticket/66917\n\nFollow-up to r64233.\n\nProps dmsnell, jonsurrell.\nFixes #66917, see #66208.\n",
+        "date": "2026-12-03T04:25:13.263109Z",
+        "files": [
+            "/trunk/src/wp-includes/kses.php"
+        ]
+    },
+    {
         "id": 65874,
         "author": "adamsilverstein",
         "message": "Build/Test Tools: Support WP-CLI 3.0 in the plugin compatibility checks.\n\nAddress a change in WP-CLI 3.0 which changed its default context from `cli` to `auto`, which loads the admin for plugin commands. This broke certain testing flows and is now fixed by specifying the cli context. \n\nFollow-up to [65872], [65873].\nSee #65920.\n\n",
