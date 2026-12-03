@@ -1,5 +1,30 @@
 [
     {
+        "id": 65903,
+        "author": "dmsnell",
+        "message": "KSES: Adjust restrictions for non-DATA text content.\n\nContents of IFRAME elements are not rendered in a browser, and while they are benign in terms of being parsed as RAWTEXT, it is prudent to empty them from untrusted content sources.\n\nOn the other hand, NOEMBED, NOFRAMES, and XMP (while all are deprecated) do render in browsers. To preserve fallback text in these elements, it\u2019s reasonable to replace angle brackets with visually-similar characters to maintain as much of the plaintext rendering as is possible without making it easy for downstream parsers to misidentify content as markup.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16209\nDiscussed in: https://core.trac.wordpress.org/ticket/66917\n\nFollow-up to r64233.\n\nReviewed by jonsurrell.\nMerges r65875 and r65876 into the 7.2 branch.\n\nProps dmsnell, jonsurrell.\nFixes #66917, see #66208.\n",
+        "date": "2026-12-03T20:35:26.729549Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-includes/kses.php",
+            "/branches/7.2/tests/phpunit/tests/kses/wpKsesSpecialAtomicElements.php"
+        ]
+    },
+    {
+        "id": 65902,
+        "author": "dmsnell",
+        "message": "KSES: Avoid creating ignored special atomic elements.\n\nThere are specific HTML constructions where tags are ignored, and in which cases the \u201cspecial atomic elements\u201d would never be created because their starting tag is ignored. wp_kses() should ensure that these aren\u2019t created when a browser would ignore them.\n\nThis patch detects these situations and prevents the creation of the elements when their starting tag would be ignored.\n\nThis patch was created with the help of Claude Code.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16410\nDiscussed in: https://core.trac.wordpress.org/ticket/66916\n\nFollow-up to r64233.\n\nReviewed by jonsurrell.\nMerges r65866 into the 7.2 branch.\n\nProps dmsnell, jonsurrell, westonruter.\nFixes #66916, see #66208.\n",
+        "date": "2026-12-03T20:31:28.403512Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-includes/html-api/class-wp-html-processor.php",
+            "/branches/7.2/src/wp-includes/html-api/class-wp-html-tag-processor.php",
+            "/branches/7.2/src/wp-includes/kses.php",
+            "/branches/7.2/tests/phpunit/tests/html-api/wpHtmlProcessorSpecialAtomicElements.php",
+            "/branches/7.2/tests/phpunit/tests/kses/wpKsesSpecialAtomicElements.php"
+        ]
+    },
+    {
         "id": 65901,
         "author": "dmsnell",
         "message": "KSES: Normalize text content while preserving escaped characters.\n\nWhen `wp_kses()` was rewritten to rely on the HTML API for its HTML parsing, a decision was made to fully-normalize text nodes, un-escaping text and re-escaping deterministically. This raised several issues relating to syntax which had been intentionally esacped. Notably, `wp_kses()` could create Shortcodes where they had been prevented by escaping the square brackets.\n\nThis patch walks back most of that change, preserving text that has been escaped. However, it still applies a weakened normalization to prevent downstream risk. Namely, it ensures the following properties of the output HTML text nodes and attribute values:\n\n - Escaped characters remain escaped.\n - Un-escaped syntax characters will be escaped.\n - All character references will terminate in a semicolon to remove ambiguity.\n - All leading zero digits are removed from numeric character references.\n - Hexadecimal numeric character comprise a lowercase `x` and uppercase hex digits.\n - Invalid numeric character references are replced by the Unicode Replacement Character.\n\nGiven the undecidedness of knowing which original characters were escaped when attribute values are modified by filtering funtions, if an attribute value is changed during sanitization, it will be entirely re-encoded as it was before this patch.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/15971\nDiscussed in: https://core.trac.wordpress.org/ticket/66673\n\nFollow-up to r64233.\n\nProps abcd95, dmsnell, jonsurrell, mmtr86, salvatorecorsi, therssoftware.\nFixes #66673, See #66208.\n",
