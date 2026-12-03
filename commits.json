@@ -1,5 +1,15 @@
 [
     {
+        "id": 65877,
+        "author": "wildworks",
+        "message": "Editor: Add space-around and space-evenly flex justification\n\nHorizontal flex layouts now accept the `space-around` and `space-evenly` justification values, so blocks that use them render correctly.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/13710\n\nProps sukhendu2002, wildworks.\nFixes #66172.",
+        "date": "2026-12-03T08:06:32.443138Z",
+        "files": [
+            "/trunk/src/wp-includes/block-supports/layout.php",
+            "/trunk/tests/phpunit/tests/block-supports/layout.php"
+        ]
+    },
+    {
         "id": 65876,
         "author": "dmsnell",
         "message": "KSES: Fix tests broken after non-DATA text content changes.\n\nWhen the non-DATA text restrictions were adjusted, the corresponding tests hadn\u2019t taken into account the updates to special atomic element handling in r65866.\n\nThis patch updates those tests so that tests pass once again.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16417\nDiscussed in: https://core.trac.wordpress.org/ticket/66917\n\nFollow-up to r65875.\n\nProps dmsnell, jonsurrell, jorbin.\nSee #66917.\n",
