@@ -1,5 +1,14 @@
 [
     {
+        "id": 65873,
+        "author": "adamsilverstein",
+        "message": "Build/Test Tools: Make the plugin compatibility test script executable.\n\n`tools/plugin-compatibility/test-plugins.sh` was added without the `svn:executable` property, so every job in the Plugin Compatibility Tests workflow failed with \"Permission denied\" before testing any plugins.\n\nFollow-up to [65872].\nSee #65920.\n",
+        "date": "2026-12-03T01:24:55.641509Z",
+        "files": [
+            "/trunk/tools/plugin-compatibility/test-plugins.sh"
+        ]
+    },
+    {
         "id": 65872,
         "author": "adamsilverstein",
         "message": "Build/Test Tools: Add a plugin compatibility testing workflow.\n\nAdd a workflow that fetches the most popular plugins from the WordPress.org API at run time, activates each one on its own against the WordPress version under test, and fails when one fatals on activation, on the front end, on the login screen, or in the debug log. Plugins that cannot be downloaded or whose requirements aren't met are skipped rather than failed.\n\nThe checks live in `tools/plugin-compatibility/test-plugins.sh`, so a failing run can be reproduced locally with the same code. A fixture job runs plugins built to break in specific ways and fails if any of them gets an unexpected result. The workflow runs weekly against nightly and on demand, where a release lead can pick a beta or RC, a plugin count, or a list of slugs. It is signal only and does not run as a required check on commits.\n\nProps adamsilverstein, desrosj, lancewillett, jeffpaul, adrianduffell, jorbin, jeffr0, sanayasir.\nFixes #65920.\n\n",
