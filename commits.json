@@ -1,5 +1,19 @@
 [
     {
+        "id": 65874,
+        "author": "adamsilverstein",
+        "message": "Build/Test Tools: Support WP-CLI 3.0 in the plugin compatibility checks.\n\nAddress a change in WP-CLI 3.0 which changed its default context from `cli` to `auto`, which loads the admin for plugin commands. This broke certain testing flows and is now fixed by specifying the cli context. \n\nFollow-up to [65872], [65873].\nSee #65920.\n\n",
+        "date": "2026-12-03T03:36:38.989025Z",
+        "files": [
+            "/trunk/tools/plugin-compatibility/fixtures/expected.txt",
+            "/trunk/tools/plugin-compatibility/fixtures/fixture-redirects-in-admin",
+            "/trunk/tools/plugin-compatibility/fixtures/fixture-redirects-in-admin/fixture-redirects-in-admin.php",
+            "/trunk/tools/plugin-compatibility/fixtures/fixture-requires-redirects-in-admin",
+            "/trunk/tools/plugin-compatibility/fixtures/fixture-requires-redirects-in-admin/fixture-requires-redirects-in-admin.php",
+            "/trunk/tools/plugin-compatibility/test-plugins.sh"
+        ]
+    },
+    {
         "id": 65873,
         "author": "adamsilverstein",
         "message": "Build/Test Tools: Make the plugin compatibility test script executable.\n\n`tools/plugin-compatibility/test-plugins.sh` was added without the `svn:executable` property, so every job in the Plugin Compatibility Tests workflow failed with \"Permission denied\" before testing any plugins.\n\nFollow-up to [65872].\nSee #65920.\n",
