@@ -1,5 +1,44 @@
 [
     {
+        "id": 65917,
+        "author": "Mamaduka",
+        "message": "General: Bump the pinned hash for Gutenberg to `616b106`.\n\nThis updates the pinned commit hash of the Gutenberg repository from `423bdf39aaa34a710acc338d3e89eac5b920fe6d` to `616b106293ce00eda335743991c001e58e8f3db3` (fixes cherry-picked to the `wp/7.2` branch).\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/gutenberg/compare/423bdf39aaa34a710acc338d3e89eac5b920fe6d...616b106293ce00eda335743991c001e58e8f3db3.\n\n- List View: Open the content popover after click without needing mouse move (https://github.com/WordPress/gutenberg/pull/87924) (https://github.com/WordPress/gutenberg/pull/87928)\n- Close popups on canvas focus instead of forwarding canvas clicks (https://github.com/WordPress/gutenberg/pull/87851)\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16491\n\nReviewed by audrasjb.\nMerges [65916] to the 7.2 branch.\nProps mamaduka, jsnajdr.\nCloses #66340.",
+        "date": "2026-12-04T10:32:04.069327Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/package.json",
+            "/branches/7.2/src/wp-includes/assets/script-loader-packages.php",
+            "/branches/7.2/src/wp-includes/assets/script-modules-packages.php",
+            "/branches/7.2/src/wp-includes/build/routes/font-list/content.js",
+            "/branches/7.2/src/wp-includes/build/routes/font-list/content.min.asset.php",
+            "/branches/7.2/src/wp-includes/build/routes/font-list/content.min.js"
+        ]
+    },
+    {
+        "id": 65916,
+        "author": "Mamaduka",
+        "message": "General: Bump the pinned hash for Gutenberg to `616b106`.\n\nThis updates the pinned commit hash of the Gutenberg repository from `423bdf39aaa34a710acc338d3e89eac5b920fe6d` to `616b106293ce00eda335743991c001e58e8f3db3` (fixes cherry-picked to the `wp/7.2` branch).\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/gutenberg/compare/423bdf39aaa34a710acc338d3e89eac5b920fe6d...616b106293ce00eda335743991c001e58e8f3db3.\n\n- List View: Open the content popover after click without needing mouse move (https://github.com/WordPress/gutenberg/pull/87924) (https://github.com/WordPress/gutenberg/pull/87928)\n- Close popups on canvas focus instead of forwarding canvas clicks (https://github.com/WordPress/gutenberg/pull/87851)\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16491\n\nProps mamaduka, jsnajdr.\nCloses #66340.",
+        "date": "2026-12-04T10:24:15.025292Z",
+        "files": [
+            "/trunk/package.json",
+            "/trunk/src/wp-includes/assets/script-loader-packages.php",
+            "/trunk/src/wp-includes/assets/script-modules-packages.php",
+            "/trunk/src/wp-includes/build/routes/font-list/content.js",
+            "/trunk/src/wp-includes/build/routes/font-list/content.min.asset.php",
+            "/trunk/src/wp-includes/build/routes/font-list/content.min.js"
+        ]
+    },
+    {
+        "id": 65915,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Check the translations \"Select All\" checkboxes when every update is selected.\n\nThis changeset renders both \"Select All\" checkboxes as checked when every row is checked, and when no translation update has been deferred. It uses the same checked values that already render the rows, so the header and rows can't disagree on load.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16478.\n\nFollow-up to [65850], [65226].\n\nReviewed by mamaduka, audrasjb.\nMerges [65913] to the 7.2 branch.\nProps sukhendu2002, audrasjb.\nFixes #66927.\n\n",
+        "date": "2026-12-04T10:23:36.715784Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/wp-admin/update-core.php"
+        ]
+    },
+    {
         "id": 65914,
         "author": "wildworks",
         "message": "Administration: Remove horizontal scrollbar in file editors.\n\nOn small screens, the Theme and Plugin File Editors no longer show an unnecessary horizontal scrollbar. The notice in the file list sidebar now spans the list item without overflowing it.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/11588\n\nProps audrasjb, desrosj, ggutierrez2000, hardik2812, hbhalodia, nikunj8866, torontodigits, wildworks.\nFixes #64956.",
