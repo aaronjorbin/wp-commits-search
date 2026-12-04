@@ -1,5 +1,16 @@
 [
     {
+        "id": 65920,
+        "author": "audrasjb",
+        "message": "Administration: Prevent mobile admin menu from overlapping main content.\n\nThis changeset resolves some mobile/responsive administration issues where the admin menu was overlapping the main content area, and especially the admin footer paragraphs.\n\nReviewed by davidbaumwald.\nMerges [65919] to the 7.2 branch.\nProps hameem1102, sabernhardt, ravipatel, mirmpro, jmora1510, marineevain, sabrineg, virgar, thomas1boutant, im3dabasia1, peterwilsoncc, therssoftware, audrasjb, larrach, spaceshipone.\nFixes #66360.\nSee #22660.\n\n",
+        "date": "2026-12-04T15:02:58.898121Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/src/js/_enqueues/admin/common.js",
+            "/branches/7.2/src/wp-admin/css/common.css"
+        ]
+    },
+    {
         "id": 65919,
         "author": "audrasjb",
         "message": "Administration: Prevent mobile admin menu from overlapping main content.\n\nThis changeset resolves some mobile/responsive administration issues where the admin menu was overlapping the main content area, and especially the admin footer paragraphs.\n\nProps hameem1102, sabernhardt, ravipatel, mirmpro, jmora1510, marineevain, sabrineg, virgar, thomas1boutant, im3dabasia1, peterwilsoncc, therssoftware, audrasjb, larrach, spaceshipone.\nFixes #66360.\nSee #22660.\n\n",
