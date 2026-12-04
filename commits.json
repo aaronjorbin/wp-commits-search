@@ -1,5 +1,107 @@
 [
     {
+        "id": 65910,
+        "author": "peterwilsoncc",
+        "message": "Bundled Themes: Version bumps for WordPress 7.2.\n\nThis bumps the theme versions for the upcoming release WordPress 7.2.\n\n- Twenty Ten: `4.8`\n- Twenty Eleven: `5.3`\n- Twenty Twelve: `5.0`\n- Twenty Thirteen: `4.8`\n- Twenty Fourteen: `4.7`\n- Twenty Fifteen: `4.4`\n- Twenty Sixteen: `4.0`\n- Twenty Seventeen: `4.3`\n- Twenty Nineteen: `3.5`\n- Twenty Twenty: `3.4`\n- Twenty Twenty-One: `3.0`\n- Twenty Twenty-Two: `2.3`\n- Twenty Twenty-Three: `1.8`\n- Twenty Twenty-Four: `1.7`\n- Twenty Twenty-Five: `1.6`\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16006\n\nProps khokansardar, mukesh27, shailu25, wildworks, sabernhardt.\nFixes #65875.\n\n",
+        "date": "2026-12-04T00:13:51.832360Z",
+        "files": [
+            "/trunk/src/wp-content/themes/twentyeleven/functions.php",
+            "/trunk/src/wp-content/themes/twentyeleven/header.php",
+            "/trunk/src/wp-content/themes/twentyeleven/readme.txt",
+            "/trunk/src/wp-content/themes/twentyeleven/style.css",
+            "/trunk/src/wp-content/themes/twentyfifteen/functions.php",
+            "/trunk/src/wp-content/themes/twentyfifteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentyfifteen/style.css",
+            "/trunk/src/wp-content/themes/twentyfourteen/functions.php",
+            "/trunk/src/wp-content/themes/twentyfourteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentyfourteen/style.css",
+            "/trunk/src/wp-content/themes/twentynineteen/package-lock.json",
+            "/trunk/src/wp-content/themes/twentynineteen/package.json",
+            "/trunk/src/wp-content/themes/twentynineteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentynineteen/style-rtl.css",
+            "/trunk/src/wp-content/themes/twentynineteen/style.css",
+            "/trunk/src/wp-content/themes/twentynineteen/style.scss",
+            "/trunk/src/wp-content/themes/twentyseventeen/functions.php",
+            "/trunk/src/wp-content/themes/twentyseventeen/readme.txt",
+            "/trunk/src/wp-content/themes/twentyseventeen/style.css",
+            "/trunk/src/wp-content/themes/twentysixteen/functions.php",
+            "/trunk/src/wp-content/themes/twentysixteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentysixteen/style.css",
+            "/trunk/src/wp-content/themes/twentyten/functions.php",
+            "/trunk/src/wp-content/themes/twentyten/header.php",
+            "/trunk/src/wp-content/themes/twentyten/readme.txt",
+            "/trunk/src/wp-content/themes/twentyten/style.css",
+            "/trunk/src/wp-content/themes/twentythirteen/functions.php",
+            "/trunk/src/wp-content/themes/twentythirteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentythirteen/style.css",
+            "/trunk/src/wp-content/themes/twentytwelve/functions.php",
+            "/trunk/src/wp-content/themes/twentytwelve/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwelve/style.css",
+            "/trunk/src/wp-content/themes/twentytwenty/package-lock.json",
+            "/trunk/src/wp-content/themes/twentytwenty/package.json",
+            "/trunk/src/wp-content/themes/twentytwenty/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwenty/style-rtl.css",
+            "/trunk/src/wp-content/themes/twentytwenty/style.css",
+            "/trunk/src/wp-content/themes/twentytwentyfive/package-lock.json",
+            "/trunk/src/wp-content/themes/twentytwentyfive/package.json",
+            "/trunk/src/wp-content/themes/twentytwentyfive/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentyfive/style.css",
+            "/trunk/src/wp-content/themes/twentytwentyfour/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentyfour/style.css",
+            "/trunk/src/wp-content/themes/twentytwentyone/assets/sass/01-settings/file-header.scss",
+            "/trunk/src/wp-content/themes/twentytwentyone/package-lock.json",
+            "/trunk/src/wp-content/themes/twentytwentyone/package.json",
+            "/trunk/src/wp-content/themes/twentytwentyone/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentyone/style-rtl.css",
+            "/trunk/src/wp-content/themes/twentytwentyone/style.css",
+            "/trunk/src/wp-content/themes/twentytwentythree/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentythree/style.css",
+            "/trunk/src/wp-content/themes/twentytwentytwo/package-lock.json",
+            "/trunk/src/wp-content/themes/twentytwentytwo/package.json",
+            "/trunk/src/wp-content/themes/twentytwentytwo/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentytwo/style.css"
+        ]
+    },
+    {
+        "id": 65909,
+        "author": "peterwilsoncc",
+        "message": "Bundled Themes: Update Ipsum for 7.2 RC 5.\n\nThis updates Ipsum from `e68cd9f7ece6ee9e222cef7f19c4e100c05229d4` to `f0d0f763c4c1f165bebff793f3559a7d73dfa9ed` on its `trunk` branch.\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/ipsum/compare/e68cd9f7ece6ee9e222cef7f19c4e100c05229d4...f0d0f763c4c1f165bebff793f3559a7d73dfa9ed\n\n- Fix the dotted border in RTL for the Format Link pattern (https://github.com/WordPress/ipsum/pull/260)\n- Keep the Format Link rule as a class until after 7.2 (https://github.com/WordPress/ipsum/pull/269)\n- fix(patterns): follow the reading direction for event chevrons (https://github.com/WordPress/ipsum/pull/265)\n\nTogether, PRs 260 and 269 add the dotted rule as a CSS class rather than a registered block style to avoid introducing a new string during string freeze.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16365\n\nFollow-up to r65838.\n\nProps goudarz, onemaggie, juanfra.\nFixes #66888. See #66352.\n\n",
+        "date": "2026-12-03T23:53:49.799031Z",
+        "files": [
+            "/trunk/src/wp-content/themes/ipsum/DESIGN.md",
+            "/trunk/src/wp-content/themes/ipsum/patterns/events-list.php",
+            "/trunk/src/wp-content/themes/ipsum/patterns/format-link.php",
+            "/trunk/src/wp-content/themes/ipsum/style.css"
+        ]
+    },
+    {
+        "id": 65908,
+        "author": "adamsilverstein",
+        "message": "Media: use correct test image.\n\nFollow-up to r65904, r65906.\n\nSee #63773.\n\n",
+        "date": "2026-12-03T23:44:49.537340Z",
+        "files": [
+            "/trunk/tests/phpunit/data/images/png-tests/dice-palette.png"
+        ]
+    },
+    {
+        "id": 65907,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `wp_get_tooltip_helper()`.\n\nVerify:\n- Returning an empty string when content is empty or whitespace-only.\n- Default tooltip markup structure, including the button toggle, Dashicon, popover hint, and tooltip role.\n- Generating toggletip markup with proper `popovertarget` and `aria-haspopup=\"dialog\"`.\n- Using custom button markup processed with `WP_HTML_Tag_Processor`.\n- Applying custom classes, element IDs, and Dashicon icons.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15794.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66618.",
+        "date": "2026-12-03T23:39:37.124686Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/general/wpGetTooltipHelper.php"
+        ]
+    },
+    {
+        "id": 65906,
+        "author": "adamsilverstein",
+        "message": "Media: Add missing test image for GD palette to WebP test.\n\nFollow-up to r65904.\n\nSee #63773.\n\n",
+        "date": "2026-12-03T23:35:55.011582Z",
+        "files": [
+            "/trunk/tests/phpunit/data/images/png-tests/dice-palette.png"
+        ]
+    },
+    {
         "id": 65905,
         "author": "jorbin",
         "message": "Rewrite Rules: Return a 404 for random requests with no randomable post types.\n\nWhen a random rewrite rule was matched along with a post_type query var naming only post types that are not randomable, such as /random/?post_type=attachment, the request was served as a home-style listing of that post type with a 200 status. These requests now return a 404.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16412\n\nFollow-up to r64402.\n\nReviewed by audrasjb.\nMerges r65867 to the 7.2 branch.\n\nProps therssoftware, jorbin, ravipatel, luciebesancon, suryakantupadhyay, ariel-b, peterwilsoncc.\nFixes #66897. See #64498.\n",
