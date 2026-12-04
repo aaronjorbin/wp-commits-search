@@ -1,5 +1,14 @@
 [
     {
+        "id": 65914,
+        "author": "wildworks",
+        "message": "Administration: Remove horizontal scrollbar in file editors.\n\nOn small screens, the Theme and Plugin File Editors no longer show an unnecessary horizontal scrollbar. The notice in the file list sidebar now spans the list item without overflowing it.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/11588\n\nProps audrasjb, desrosj, ggutierrez2000, hardik2812, hbhalodia, nikunj8866, torontodigits, wildworks.\nFixes #64956.",
+        "date": "2026-12-04T09:27:34.470367Z",
+        "files": [
+            "/trunk/src/wp-admin/css/common.css"
+        ]
+    },
+    {
         "id": 65913,
         "author": "audrasjb",
         "message": "Upgrade/Install: Check the translations \"Select All\" checkboxes when every update is selected.\n\nThis changeset renders both \"Select All\" checkboxes as checked when every row is checked, and when no translation update has been deferred. It uses the same checked values that already render the rows, so the header and rows can't disagree on load.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16478.\n\nFollow-up to [65850], [65226].\n\nProps sukhendu2002, audrasjb.\nFixes #66927.\n\n",
