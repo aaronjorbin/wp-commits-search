@@ -1,5 +1,14 @@
 [
     {
+        "id": 65913,
+        "author": "audrasjb",
+        "message": "Upgrade/Install: Check the translations \"Select All\" checkboxes when every update is selected.\n\nThis changeset renders both \"Select All\" checkboxes as checked when every row is checked, and when no translation update has been deferred. It uses the same checked values that already render the rows, so the header and rows can't disagree on load.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16478.\n\nFollow-up to [65850], [65226].\n\nProps sukhendu2002, audrasjb.\nFixes #66927.\n\n",
+        "date": "2026-12-04T08:19:51.039790Z",
+        "files": [
+            "/trunk/src/wp-admin/update-core.php"
+        ]
+    },
+    {
         "id": 65912,
         "author": "peterwilsoncc",
         "message": "Bundled Themes: Update Ipsum for 7.2 RC 5.\n\nThis updates Ipsum from `e68cd9f7ece6ee9e222cef7f19c4e100c05229d4` to `f0d0f763c4c1f165bebff793f3559a7d73dfa9ed` on its `trunk` branch.\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/ipsum/compare/e68cd9f7ece6ee9e222cef7f19c4e100c05229d4...f0d0f763c4c1f165bebff793f3559a7d73dfa9ed\n\n- Fix the dotted border in RTL for the Format Link pattern (https://github.com/WordPress/ipsum/pull/260)\n- Keep the Format Link rule as a class until after 7.2 (https://github.com/WordPress/ipsum/pull/269)\n- fix(patterns): follow the reading direction for event chevrons (https://github.com/WordPress/ipsum/pull/265)\n\nTogether, PRs 260 and 269 add the dotted rule as a CSS class rather than a registered block style to avoid introducing a new string during string freeze.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16365\n\nFollow-up to r65838.\n\nReviewed by audrasjb.\nMerges r65910 to the 7.2 branch.\n\nProps goudarz, onemaggie, juanfra.\nFixes #66888. See #66352.\n\n",
