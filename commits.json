@@ -1,5 +1,15 @@
 [
     {
+        "id": 65919,
+        "author": "audrasjb",
+        "message": "Administration: Prevent mobile admin menu from overlapping main content.\n\nThis changeset resolves some mobile/responsive administration issues where the admin menu was overlapping the main content area, and especially the admin footer paragraphs.\n\nProps hameem1102, sabernhardt, ravipatel, mirmpro, jmora1510, marineevain, sabrineg, virgar, thomas1boutant, im3dabasia1, peterwilsoncc, therssoftware, audrasjb, larrach, spaceshipone.\nFixes #66360.\nSee #22660.\n\n",
+        "date": "2026-12-04T13:15:35.194934Z",
+        "files": [
+            "/trunk/src/js/_enqueues/admin/common.js",
+            "/trunk/src/wp-admin/css/common.css"
+        ]
+    },
+    {
         "id": 65918,
         "author": "wildworks",
         "message": "REST API: Add `excerpt_length` to post collection endpoints.\n\nRegisters the `excerpt_length` parameter on post collection endpoints, for post types that support excerpts, with the same definition as the single post endpoint. Requests that list several posts can now ask for an excerpt at a given length through a documented and validated parameter, without filtering the excerpt length globally.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16511\n\nFollow-up to [58065].\n\nProps swissspidy, wildworks.\nFixes #66940.",
