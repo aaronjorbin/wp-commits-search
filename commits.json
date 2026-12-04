@@ -1,5 +1,23 @@
 [
     {
+        "id": 65922,
+        "author": "audrasjb",
+        "message": "Post WordPress 7.2 RC 5 version bump.\n\n",
+        "date": "2026-12-04T15:48:14.971099Z",
+        "files": [
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
+        "id": 65921,
+        "author": "audrasjb",
+        "message": "WordPress 7.2 RC 5.\n\n",
+        "date": "2026-12-04T15:24:44.603388Z",
+        "files": [
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
         "id": 65920,
         "author": "audrasjb",
         "message": "Administration: Prevent mobile admin menu from overlapping main content.\n\nThis changeset resolves some mobile/responsive administration issues where the admin menu was overlapping the main content area, and especially the admin footer paragraphs.\n\nReviewed by davidbaumwald.\nMerges [65919] to the 7.2 branch.\nProps hameem1102, sabernhardt, ravipatel, mirmpro, jmora1510, marineevain, sabrineg, virgar, thomas1boutant, im3dabasia1, peterwilsoncc, therssoftware, audrasjb, larrach, spaceshipone.\nFixes #66360.\nSee #22660.\n\n",
