@@ -1,5 +1,28 @@
 [
     {
+        "id": 65924,
+        "author": "adamsilverstein",
+        "message": "Docs: Explain how `get_post_meta()` handles revision IDs.\n\n`add_post_meta()`, `update_post_meta()` and `delete_post_meta()` act on the parent post when passed a revision ID, while `get_post_meta()` reads the meta stored on the revision itself. Code that reads with one and writes with the others during a revision save can overwrite the parent post's meta with an empty value.\n\nPointing `get_post_meta()` at the parent post was considered, but since 6.4 revisions store their own meta for keys registered with `revisions_enabled`, and core reads it with `get_post_meta( $revision_id )` when restoring a revision and when checking for meta-only changes. Document the difference in the `get_post_meta()` docblock instead, so behavior is unchanged.\n\nProps mhshujon, felipeelia, jsmoriss, sirlouen, sandeepdahiya, oglekler, nicolefurlan, hellofromtonya.\nFixes #58763.\n\n",
+        "date": "2026-12-04T18:06:38.707463Z",
+        "files": [
+            "/trunk/src/wp-includes/post.php"
+        ]
+    },
+    {
+        "id": 65923,
+        "author": "adamsilverstein",
+        "message": "Media: Stop adding a cache-busting query arg to media source URLs.\n\nFix an issue resulting from the audio and video shortcodes and the media modal appending an auto-incrementing `_=N` query arg to every media source URL This breaks URLs that must be requested exactly as given, such as signed URLs from a CDN. The arg was added in 3.9 to work around a browser bug where a second player with the same source and `preload=\"metadata\"` never loaded. Chromium fixed the underlying bug later in 2014, and players sharing a source now load and play without the arg.\n\nSource URLs are now output unchanged and `wp.media.view.MediaDetails.prepareSrc()` is deprecated and now returns the element unchanged.\n\nFollow-up to [27420], [27519], [27520].\n\nProps dhrupo, gddrt, abhishekfdd, westonruter.\nFixes #66639.\n\n",
+        "date": "2026-12-04T17:46:33.678334Z",
+        "files": [
+            "/trunk/src/js/media/views/attachment/details.js",
+            "/trunk/src/js/media/views/audio-details.js",
+            "/trunk/src/js/media/views/media-details.js",
+            "/trunk/src/js/media/views/video-details.js",
+            "/trunk/src/wp-includes/media.php",
+            "/trunk/tests/phpunit/tests/media.php"
+        ]
+    },
+    {
         "id": 65922,
         "author": "audrasjb",
         "message": "Post WordPress 7.2 RC 5 version bump.\n\n",
