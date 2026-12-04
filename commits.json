@@ -1,5 +1,16 @@
 [
     {
+        "id": 65925,
+        "author": "westonruter",
+        "message": "Build/Test Tools: Remove the empty strict PHPStan baselines.\n\nThe `cast.double`, `cast.string`, and `foreach.nonIterable` baselines in `tests/phpstan/baselines-strict` were emptied rather than deleted when their last errors were resolved. Removing them keeps `composer phpstan:baselines` from deleting them on every run.\n\nFollow-up to r65864.\n\nSee #66912.\n",
+        "date": "2026-12-04T18:34:15.121531Z",
+        "files": [
+            "/trunk/tests/phpstan/baselines-strict/cast.double.neon",
+            "/trunk/tests/phpstan/baselines-strict/cast.string.neon",
+            "/trunk/tests/phpstan/baselines-strict/foreach.nonIterable.neon"
+        ]
+    },
+    {
         "id": 65924,
         "author": "adamsilverstein",
         "message": "Docs: Explain how `get_post_meta()` handles revision IDs.\n\n`add_post_meta()`, `update_post_meta()` and `delete_post_meta()` act on the parent post when passed a revision ID, while `get_post_meta()` reads the meta stored on the revision itself. Code that reads with one and writes with the others during a revision save can overwrite the parent post's meta with an empty value.\n\nPointing `get_post_meta()` at the parent post was considered, but since 6.4 revisions store their own meta for keys registered with `revisions_enabled`, and core reads it with `get_post_meta( $revision_id )` when restoring a revision and when checking for meta-only changes. Document the difference in the `get_post_meta()` docblock instead, so behavior is unchanged.\n\nProps mhshujon, felipeelia, jsmoriss, sirlouen, sandeepdahiya, oglekler, nicolefurlan, hellofromtonya.\nFixes #58763.\n\n",
