@@ -1,5 +1,17 @@
 [
     {
+        "id": 65918,
+        "author": "wildworks",
+        "message": "REST API: Add `excerpt_length` to post collection endpoints.\n\nRegisters the `excerpt_length` parameter on post collection endpoints, for post types that support excerpts, with the same definition as the single post endpoint. Requests that list several posts can now ask for an excerpt at a given length through a documented and validated parameter, without filtering the excerpt length globally.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16511\n\nFollow-up to [58065].\n\nProps swissspidy, wildworks.\nFixes #66940.",
+        "date": "2026-12-04T13:07:58.267206Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-pages-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-posts-controller.php",
+            "/trunk/tests/qunit/fixtures/wp-api-generated.js"
+        ]
+    },
+    {
         "id": 65917,
         "author": "Mamaduka",
         "message": "General: Bump the pinned hash for Gutenberg to `616b106`.\n\nThis updates the pinned commit hash of the Gutenberg repository from `423bdf39aaa34a710acc338d3e89eac5b920fe6d` to `616b106293ce00eda335743991c001e58e8f3db3` (fixes cherry-picked to the `wp/7.2` branch).\n\nA full list of changes included in this commit can be found on GitHub: https://github.com/WordPress/gutenberg/compare/423bdf39aaa34a710acc338d3e89eac5b920fe6d...616b106293ce00eda335743991c001e58e8f3db3.\n\n- List View: Open the content popover after click without needing mouse move (https://github.com/WordPress/gutenberg/pull/87924) (https://github.com/WordPress/gutenberg/pull/87928)\n- Close popups on canvas focus instead of forwarding canvas clicks (https://github.com/WordPress/gutenberg/pull/87851)\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16491\n\nReviewed by audrasjb.\nMerges [65916] to the 7.2 branch.\nProps mamaduka, jsnajdr.\nCloses #66340.",
