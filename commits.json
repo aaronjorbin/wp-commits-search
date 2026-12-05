@@ -1,5 +1,33 @@
 [
     {
+        "id": 65941,
+        "author": "lancewillett",
+        "message": "Tests: Rename compatibility and connector test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16524, https://github.com/WordPress/wordpress-develop/pull/16527\n\nProps shailu25, desrosj, jrf.\nSee #65208.\n",
+        "date": "2026-12-05T18:45:35.863407Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/compat/Compat_MbChr_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_MbStrlen_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_MbSubstr_Test.php",
+            "/trunk/tests/phpunit/tests/compat/Compat_ServicesJson_Test.php",
+            "/trunk/tests/phpunit/tests/compat/jsonEncodeDecode.php",
+            "/trunk/tests/phpunit/tests/compat/mbChr.php",
+            "/trunk/tests/phpunit/tests/compat/mbStrlen.php",
+            "/trunk/tests/phpunit/tests/compat/mbSubstr.php",
+            "/trunk/tests/phpunit/tests/connectors/Connectors_RegistrationCompanionFunctions_Test.php",
+            "/trunk/tests/phpunit/tests/connectors/Connectors_WpConnectorRegistry_Test.php",
+            "/trunk/tests/phpunit/tests/connectors/Connectors_WpConnectorsGetConnectorScriptModuleData_Test.php",
+            "/trunk/tests/phpunit/tests/connectors/Connectors_WpConnectorsRestSettingsDispatch_Test.php",
+            "/trunk/tests/phpunit/tests/connectors/Connectors_WpConnectorsSanitizeApplicationPasswordCredentials_Test.php",
+            "/trunk/tests/phpunit/tests/connectors/Connectors_WpGetConnectors_Test.php",
+            "/trunk/tests/phpunit/tests/connectors/wpConnectorRegistry.php",
+            "/trunk/tests/phpunit/tests/connectors/wpConnectorsGetConnectorScriptModuleData.php",
+            "/trunk/tests/phpunit/tests/connectors/wpConnectorsGetConnectorSettings.php",
+            "/trunk/tests/phpunit/tests/connectors/wpConnectorsRestSettingsDispatch.php",
+            "/trunk/tests/phpunit/tests/connectors/wpConnectorsSanitizeApplicationPasswordCredentials.php",
+            "/trunk/tests/phpunit/tests/connectors/wpRegisterConnector.php"
+        ]
+    },
+    {
         "id": 65940,
         "author": "lancewillett",
         "message": "Tests: Rename dependency and user test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16498, https://github.com/WordPress/wordpress-develop/pull/16499\n\nProps sainathpoojary, mukesh27, jrf, desrosj.\nSee #65208.\n",
