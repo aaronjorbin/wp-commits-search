@@ -1,5 +1,18 @@
 [
     {
+        "id": 65936,
+        "author": "SergeyBiryukov",
+        "message": "External Libraries: Upgrade PHPMailer to version 7.4.1.\n\nThis includes 7.3.0, a maintenance release, and 7.4.0, a security release. 7.4.1 has no code changes beyond 7.4.0. It only corrects the version constants that 7.4.0 missed.\n\nReferences:\n* [https://github.com/PHPMailer/PHPMailer/releases/tag/v7.4.1 PHPMailer 7.4.1 release notes]\n* [https://github.com/PHPMailer/PHPMailer/releases/tag/v7.4.0 PHPMailer 7.4.0 release notes]\n* [https://github.com/PHPMailer/PHPMailer/releases/tag/v7.3.0 PHPMailer 7.3.0 release notes]\n* [https://github.com/PHPMailer/PHPMailer/compare/v7.2.0...v7.4.1 Full list of changes in PHPMailer 7.2.0\u00a0\u2192 7.4.1]\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16510.\n\nFollow-up to r54937, r55557, r56484, r57137, r59246, r59481, r60623, r60813, r60888, r61249, r61468, r62975, r65457.\n\nProps SirLouen.\nFixes #66941.",
+        "date": "2026-12-04T23:53:02.661823Z",
+        "files": [
+            "/trunk/src/wp-includes/PHPMailer/DSNConfigurator.php",
+            "/trunk/src/wp-includes/PHPMailer/OAuth.php",
+            "/trunk/src/wp-includes/PHPMailer/PHPMailer.php",
+            "/trunk/src/wp-includes/PHPMailer/POP3.php",
+            "/trunk/src/wp-includes/PHPMailer/SMTP.php"
+        ]
+    },
+    {
         "id": 65935,
         "author": "lancewillett",
         "message": "Tests: Unregister each valid icon collection after testing its slug.\n\nRepeated executions share the icon registry. Release each collection so the next execution can register the same slug.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16454\n\nProps lucatume.\nSee #66755.\n",
