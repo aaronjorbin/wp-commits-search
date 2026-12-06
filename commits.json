@@ -1,5 +1,14 @@
 [
     {
+        "id": 65942,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `wp_image_matches_ratio()`.\n\nVerify:\n- Testing identical image dimensions.\n- Proportionally scaled image dimensions (both when source > target and target > source) across 4:3 and 16:9 aspect ratios.\n- Rejecting mismatched aspect ratios and orientation mismatches.\n- Testing the 1px tolerance window supported by `wp_fuzzy_number_match()`.\n- Rejecting dimensions that differ beyond the 1px tolerance.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15795.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66619.",
+        "date": "2026-12-05T23:48:09.126192Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/media/wpImageMatchesRatio.php"
+        ]
+    },
+    {
         "id": 65941,
         "author": "lancewillett",
         "message": "Tests: Rename compatibility and connector test classes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16524, https://github.com/WordPress/wordpress-develop/pull/16527\n\nProps shailu25, desrosj, jrf.\nSee #65208.\n",
