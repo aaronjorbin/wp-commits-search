@@ -1,5 +1,14 @@
 [
     {
+        "id": 65943,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `_make_clickable_rel_attr()`.\n\nVerify:\n- Adding `rel=\"nofollow\"` for external HTTP and HTTPS URLs.\n- Returning an empty string for internal URLs.\n- Returning an empty string for non-http/https URL schemes (`mailto:`, `tel:`, `ftp:`).\n- Appending `ugc` when called within the `comment_text` filter context.\n- Modifying the generated `rel` string via the `make_clickable_rel` filter.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15796.\n\nProps devmuhib, huzaifaalmesbah, shailu25.\nFixes #66620.",
+        "date": "2026-12-06T09:51:49.119930Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/formatting/makeClickableRelAttr.php"
+        ]
+    },
+    {
         "id": 65942,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover `wp_image_matches_ratio()`.\n\nVerify:\n- Testing identical image dimensions.\n- Proportionally scaled image dimensions (both when source > target and target > source) across 4:3 and 16:9 aspect ratios.\n- Rejecting mismatched aspect ratios and orientation mismatches.\n- Testing the 1px tolerance window supported by `wp_fuzzy_number_match()`.\n- Rejecting dimensions that differ beyond the 1px tolerance.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15795.\n\nProps devmuhib, huzaifaalmesbah.\nFixes #66619.",
