@@ -1,5 +1,14 @@
 [
     {
+        "id": 65953,
+        "author": "johnbillion",
+        "message": "Build/Test Tools: Remove the upgrade directory left by plugin tests.\n\nThe test class now records whether the directory existed before it ran and deletes it during teardown if it did not, so a pre-existing directory is left alone.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16433\n\nProps lucatume.\nSee #66802.\n",
+        "date": "2026-12-07T11:54:40.997368Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/rest-api/rest-plugins-controller.php"
+        ]
+    },
+    {
         "id": 65952,
         "author": "wildworks",
         "message": "Editor: Stop loading content styles outside the editor canvas.\n\nThe post editor is always iframed, so styles that only target the canvas content are no longer loaded in the main admin document as well. This removes two to three stylesheet requests from the post editor screen.\n\nProps wildworks, mamaduka.\nFixes #66420.",
