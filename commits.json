@@ -1,5 +1,23 @@
 [
     {
+        "id": 65955,
+        "author": "desrosj",
+        "message": "Post WordPress 7.2 RC 6 version bump.\n",
+        "date": "2026-12-07T15:52:40.273531Z",
+        "files": [
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
+        "id": 65954,
+        "author": "desrosj",
+        "message": "WordPress 7.2 RC6.\n",
+        "date": "2026-12-07T15:27:36.143345Z",
+        "files": [
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
         "id": 65953,
         "author": "johnbillion",
         "message": "Build/Test Tools: Remove the upgrade directory left by plugin tests.\n\nThe test class now records whether the directory existed before it ran and deletes it during teardown if it did not, so a pre-existing directory is left alone.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16433\n\nProps lucatume.\nSee #66802.\n",
