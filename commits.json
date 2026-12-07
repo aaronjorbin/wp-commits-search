@@ -1,5 +1,15 @@
 [
     {
+        "id": 65965,
+        "author": "lancewillett",
+        "message": "Tests: Rename the `WP_Abilities_Users` test class.\n\nMatch the file and class names to the class that registers the `core/users-query` ability.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16583\n\nProps ydiab, desrosj, jrf, hellofromtonya.\nSee #65208.\n",
+        "date": "2026-12-07T20:22:01.510272Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUsers_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreUsersAbility.php"
+        ]
+    },
+    {
         "id": 65964,
         "author": "lancewillett",
         "message": "Tests: Rename comment API tests.\n\nName the submission and insertion checks and the note-mentions checks for the behavior each group covers.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16564\n\nProps hmbashar, mukesh27, desrosj, jrf, hellofromtonya.\nSee #65208.\n",
