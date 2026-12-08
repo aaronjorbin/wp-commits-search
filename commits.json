@@ -1,5 +1,33 @@
 [
     {
+        "id": 65972,
+        "author": "desrosj",
+        "message": "Build/Test Tools: Use `7.2.0` as the base for performance testing.\n\nProps audras, davidbaumwald.\nSee #66754.\n",
+        "date": "2026-12-08T17:36:36.518813Z",
+        "files": [
+            "/trunk/.github/workflows/reusable-performance-test-v2.yml"
+        ]
+    },
+    {
+        "id": 65971,
+        "author": "desrosj",
+        "message": "Build/Test Tools: Regenerate lock file after r65969.\n\nProps audrasjb, davidbaumwald.\n",
+        "date": "2026-12-08T17:29:11.988146Z",
+        "files": [
+            "/branches/7.2/package-lock.json"
+        ]
+    },
+    {
+        "id": 65970,
+        "author": "desrosj",
+        "message": "Build/Test Tools: Adjust the upgrade testing matrix for 7.2.\n\nWith 7.2 now generally available, the upgrade testing strategies are now updated to test against 7.2 instead of a prerelease version.\n\nThe 7.0 release has been dropped in cases where only the two most recent versions of WordPress are tested.\n\nSee #66754.\n",
+        "date": "2026-12-08T17:22:52.133606Z",
+        "files": [
+            "/trunk/.github/workflows/upgrade-develop-testing.yml",
+            "/trunk/.github/workflows/upgrade-testing.yml"
+        ]
+    },
+    {
         "id": 65969,
         "author": "audrasjb",
         "message": "Post WordPress 7.2 version bump.\n\nThe 7.2 branch is now 7.2.1-alpha.\n\n",
