@@ -1,5 +1,16 @@
 [
     {
+        "id": 65969,
+        "author": "audrasjb",
+        "message": "Post WordPress 7.2 version bump.\n\nThe 7.2 branch is now 7.2.1-alpha.\n\n",
+        "date": "2026-12-08T16:16:14.530316Z",
+        "files": [
+            "/branches/7.2/package-lock.json",
+            "/branches/7.2/package.json",
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
         "id": 65968,
         "author": "audrasjb",
         "message": "Tag 7.2",
