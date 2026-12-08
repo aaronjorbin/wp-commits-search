@@ -1,5 +1,15 @@
 [
     {
+        "id": 65973,
+        "author": "dmsnell",
+        "message": "Formatting: Remove footnotes from excepts even when data-fn attribute is mixed-case.\n\nDuring the refactor in r65560, a case-sensitive pre-check replaced a previously (and correctly) case-insensitive one. This patch restores the case-insensitive pre-check and adds a new test to guard against regressions.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16284\nDiscussed in: https://core.trac.wordpress.org/ticket/66967\n\nFollow-up to r65560.\n\nProps 3rkadir, dmsnell.\nFixes #66984. See #66668.\n",
+        "date": "2026-12-08T19:40:18.670533Z",
+        "files": [
+            "/trunk/src/wp-includes/blocks.php",
+            "/trunk/tests/phpunit/tests/formatting/excerptRemoveFootnotes.php"
+        ]
+    },
+    {
         "id": 65972,
         "author": "desrosj",
         "message": "Build/Test Tools: Use `7.2.0` as the base for performance testing.\n\nProps audras, davidbaumwald.\nSee #66754.\n",
