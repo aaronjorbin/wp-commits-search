@@ -1,5 +1,23 @@
 [
     {
+        "id": 65968,
+        "author": "audrasjb",
+        "message": "Tag 7.2",
+        "date": "2026-12-08T15:22:19.091304Z",
+        "files": [
+            "/tags/7.2"
+        ]
+    },
+    {
+        "id": 65967,
+        "author": "audrasjb",
+        "message": "WordPress 7.2.\n\n",
+        "date": "2026-12-08T15:18:33.360339Z",
+        "files": [
+            "/branches/7.2/src/wp-includes/version.php"
+        ]
+    },
+    {
         "id": 65966,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover `_split_str_by_whitespace()`.\n\nVerify:\n- Strings shorter than the goal length returning a single chunk.\n- Splitting strings at whitespace boundaries near the goal length, ensuring full reconstruction on concatenation.\n- Handling various whitespace characters (`\\r`, `\\n`, `\\t`).\n- Handling unbroken words exceeding the goal length without premature fragmentation. \n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15797.\n\nProps devmuhib, huzaifaalmesbah, shailu25.\nFixes #66621.",
