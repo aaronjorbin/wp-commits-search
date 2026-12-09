@@ -1,5 +1,37 @@
 [
     {
+        "id": 65978,
+        "author": "johnbillion",
+        "message": "Code Quality: Document shapes of post type and taxonomy labels.\n\nThe `$labels` and `$cap` properties of `WP_Post_Type` and `WP_Taxonomy` were documented as a plain `stdClass`, so every label and capability read from them was untyped for static analysis. Each now has an open PHPStan object shape matching the values core builds, so custom labels and capabilities can still be read.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16620\n\nProps swissspidy, szepeviktor.\nSee #66739.\n",
+        "date": "2026-12-09T15:01:44.310959Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-post-type.php",
+            "/trunk/src/wp-includes/class-wp-taxonomy.php",
+            "/trunk/src/wp-includes/post.php",
+            "/trunk/tests/phpstan/baselines/assign.propertyType.neon"
+        ]
+    },
+    {
+        "id": 65977,
+        "author": "johnbillion",
+        "message": "Media: Escape the upload details on the attachment edit screen.\n\nThe parent post title and the uploader's display name were printed on the attachment edit screen without escaping, so any HTML in them was rendered, unlike other places in the admin that escape post titles. They are now escaped with `esc_html()` and their links with `esc_url()`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16179\n\nFollow-up to [49207].\n\nProps johnbillion, mindctrl, harshalwp, mkrndmane.\nFixes #66790.\n",
+        "date": "2026-12-09T14:16:40.673748Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/media.php"
+        ]
+    },
+    {
+        "id": 65976,
+        "author": "SergeyBiryukov",
+        "message": "Coding Standards: Correct alignment of assignment operators in various files.\n\nThis resolves a WPCS warning:\n{{{\nEquals sign not aligned with surrounding assignments\n}}}\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16161.\n\nFollow-up to r56819, r63507, r65351.\n\nProps faisalahammad, mukesh27, lancewillett, krupalpanchal, SergeyBiryukov.\nSee #66746.",
+        "date": "2026-12-09T14:12:00.069736Z",
+        "files": [
+            "/trunk/src/wp-content/themes/twentytwentyfour/patterns/header.php",
+            "/trunk/src/wp-includes/class-wp-theme.php",
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-template-autosaves-controller.php"
+        ]
+    },
+    {
         "id": 65975,
         "author": "lancewillett",
         "message": "Build/Test Tools: Document local PHPUnit config recovery.\n\nWarn that rerunning `npm run env:install` overwrites both configuration files and resets the local site database. Explain how to restore a missing PHPUnit configuration using a dedicated test database.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16601\n\nProps ydiab, iandunn, desrosj.\nSee #53480.\n",
