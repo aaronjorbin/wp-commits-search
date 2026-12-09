@@ -1,5 +1,25 @@
 [
     {
+        "id": 65982,
+        "author": "johnbillion",
+        "message": "HTTP API: Don't trust the insecure origin of an HTTPS site.\n\n`get_allowed_http_origins()` always allowed both the `http://` and `https://` origins of the admin and home host, so a site served only over HTTPS still trusted its `http://` origin. The `http://` origin is now only allowed when the corresponding `admin_url()` or `home_url()` does not use HTTPS.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/15002\n\nProps westonruter, sadmansakibnadvi, johnbillion.\nFixes #66391.\n",
+        "date": "2026-12-09T22:03:51.223054Z",
+        "files": [
+            "/trunk/src/wp-includes/http.php",
+            "/trunk/tests/phpunit/tests/http/getAllowedHttpOrigins.php"
+        ]
+    },
+    {
+        "id": 65981,
+        "author": "johnbillion",
+        "message": "Taxonomy: Use a prepared query in `_pad_term_counts()`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/11579\n\nProps rajeshcp, liaison, abcd95.\nFixes #65055.\n",
+        "date": "2026-12-09T21:31:47.771418Z",
+        "files": [
+            "/trunk/src/wp-includes/taxonomy.php",
+            "/trunk/tests/phpunit/tests/taxonomy.php"
+        ]
+    },
+    {
         "id": 65980,
         "author": "johnbillion",
         "message": "Security: Explicitly set the `SameSite` cookie attribute to `Lax`.\n\nChromium-based browsers have treated cookies without a `SameSite` attribute as `Lax` since 2020, but Firefox and Safari do not, so the behavior of WordPress cookies has differed between browsers. Sites also had no reasonable way to change the attribute, for example to `None` for a site that needs to remain logged in when embedded in an iframe on another site. All cookies set by core now explicitly use `SameSite=Lax`.\n\nCookies are now set through a new `wp_set_cookie()` function and removed through a new `wp_remove_cookie()` function. The new `wp_set_cookie_options` filter allows the options of any cookie to be changed, including its `samesite` value, and the new `send_cookie` filter allows a cookie to be prevented from being sent. This also makes code that sets cookies easier to test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/12444\n\nProps johnbillion, mukesh27, wildworks, westonruter, dmsnell, peterwilsoncc, nimeshatxecurify, swissspidy, whyisjake, mwaclawek, paulschreiber, demetris, tomdxw, ayeshrajans, kirasong, toru, mikhailroot, adam320, steelwagstaff, madtownlems, jonshipman, jmichaelward, r0wan, mikejolley, rickcurran, dbaker, lucastello, danielkanchev, chouby.\nFixes #37000. See #48183, #55440.\n",
