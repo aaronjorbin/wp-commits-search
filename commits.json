@@ -1,5 +1,26 @@
 [
     {
+        "id": 65983,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Add the `core/content-create`, `core/content-update` and `core/content-delete` abilities.\n\nAdd three abilities to the `content` category that create, update and delete posts of the post types registered with `show_in_abilities`. `core/content-create` creates a post, as a draft by default, `core/content-update` changes only the attributes it receives, and `core/content-delete` moves a post to the Trash or deletes it permanently when `permanent` is `true`. Each ability requires a logged-in user and checks the capabilities of the user for the post and for the values it sets.\n`core/content-query` now accepts `trash` in `where.status`, so a trashed post can be found to restore it with an update or to delete it permanently. Trashed posts are only returned when `trash` is requested by name.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16028.\n\nProps jorgefilipecosta, gziolo.\nFixes #66706.",
+        "date": "2026-12-09T22:16:51.777963Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/src/wp-includes/class-wp-post-type.php",
+            "/trunk/src/wp-includes/post.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-existing-post-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-write-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/trait-content-data-write-tests.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentCreateAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentDeleteAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesContentController.php"
+        ]
+    },
+    {
         "id": 65982,
         "author": "johnbillion",
         "message": "HTTP API: Don't trust the insecure origin of an HTTPS site.\n\n`get_allowed_http_origins()` always allowed both the `http://` and `https://` origins of the admin and home host, so a site served only over HTTPS still trusted its `http://` origin. The `http://` origin is now only allowed when the corresponding `admin_url()` or `home_url()` does not use HTTPS.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/15002\n\nProps westonruter, sadmansakibnadvi, johnbillion.\nFixes #66391.\n",
