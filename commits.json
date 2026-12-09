@@ -1,5 +1,26 @@
 [
     {
+        "id": 65980,
+        "author": "johnbillion",
+        "message": "Security: Explicitly set the `SameSite` cookie attribute to `Lax`.\n\nChromium-based browsers have treated cookies without a `SameSite` attribute as `Lax` since 2020, but Firefox and Safari do not, so the behavior of WordPress cookies has differed between browsers. Sites also had no reasonable way to change the attribute, for example to `None` for a site that needs to remain logged in when embedded in an iframe on another site. All cookies set by core now explicitly use `SameSite=Lax`.\n\nCookies are now set through a new `wp_set_cookie()` function and removed through a new `wp_remove_cookie()` function. The new `wp_set_cookie_options` filter allows the options of any cookie to be changed, including its `samesite` value, and the new `send_cookie` filter allows a cookie to be prevented from being sent. This also makes code that sets cookies easier to test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/12444\n\nProps johnbillion, mukesh27, wildworks, westonruter, dmsnell, peterwilsoncc, nimeshatxecurify, swissspidy, whyisjake, mwaclawek, paulschreiber, demetris, tomdxw, ayeshrajans, kirasong, toru, mikhailroot, adam320, steelwagstaff, madtownlems, jonshipman, jmichaelward, r0wan, mikejolley, rickcurran, dbaker, lucastello, danielkanchev, chouby.\nFixes #37000. See #48183, #55440.\n",
+        "date": "2026-12-09T21:00:26.075620Z",
+        "files": [
+            "/trunk/src/js/_enqueues/lib/cookies.js",
+            "/trunk/src/wp-activate.php",
+            "/trunk/src/wp-admin/post.php",
+            "/trunk/src/wp-includes/class-wp-recovery-mode-cookie-service.php",
+            "/trunk/src/wp-includes/comment.php",
+            "/trunk/src/wp-includes/functions.php",
+            "/trunk/src/wp-includes/option.php",
+            "/trunk/src/wp-includes/pluggable.php",
+            "/trunk/src/wp-login.php",
+            "/trunk/tests/phpstan/baselines/argument.type.neon",
+            "/trunk/tests/phpunit/includes/functions.php",
+            "/trunk/tests/phpunit/tests/functions/wpSetCookie.php",
+            "/trunk/tests/phpunit/tests/option/wpUserSettings.php"
+        ]
+    },
+    {
         "id": 65979,
         "author": "ntsekouras",
         "message": "Taxonomy: Explain why a term was not updated when its slug is already in use.\n\nWhen updating a term on the Edit Term screen fails because its slug is already used by another term in the same taxonomy, explain why. \"Category not updated.\" now reads \"Category not updated. The slug is already in use by another term.\", in line with the error Quick Edit already shows.\n\nOnly the `duplicate_term_slug` error code is passed in the redirect's `error` query arg; other errors keep `error=1`. The reason is added to the existing \"not updated\" message instead of a new message number, as plugins register their own message numbers through `term_updated_messages` and a new one could conflict with them.\n\nIncludes end-to-end tests for categories and tags.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13963\n\nProps wpnomad, plari, mcsf.\nFixes #59667.\n",
