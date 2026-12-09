@@ -1,5 +1,16 @@
 [
     {
+        "id": 65979,
+        "author": "ntsekouras",
+        "message": "Taxonomy: Explain why a term was not updated when its slug is already in use.\n\nWhen updating a term on the Edit Term screen fails because its slug is already used by another term in the same taxonomy, explain why. \"Category not updated.\" now reads \"Category not updated. The slug is already in use by another term.\", in line with the error Quick Edit already shows.\n\nOnly the `duplicate_term_slug` error code is passed in the redirect's `error` query arg; other errors keep `error=1`. The reason is added to the existing \"not updated\" message instead of a new message number, as plugins register their own message numbers through `term_updated_messages` and a new one could conflict with them.\n\nIncludes end-to-end tests for categories and tags.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13963\n\nProps wpnomad, plari, mcsf.\nFixes #59667.\n",
+        "date": "2026-12-09T16:31:03.523722Z",
+        "files": [
+            "/trunk/src/wp-admin/edit-tags.php",
+            "/trunk/src/wp-admin/includes/edit-tag-messages.php",
+            "/trunk/tests/e2e/specs/taxonomies.test.js"
+        ]
+    },
+    {
         "id": 65978,
         "author": "johnbillion",
         "message": "Code Quality: Document shapes of post type and taxonomy labels.\n\nThe `$labels` and `$cap` properties of `WP_Post_Type` and `WP_Taxonomy` were documented as a plain `stdClass`, so every label and capability read from them was untyped for static analysis. Each now has an open PHPStan object shape matching the values core builds, so custom labels and capabilities can still be read.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16620\n\nProps swissspidy, szepeviktor.\nSee #66739.\n",
