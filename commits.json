@@ -1,5 +1,15 @@
 [
     {
+        "id": 65988,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Correct some copy/pasted tests to actually cover the intended cases.\n\nTwo tests were copied from a neighboring test and never changed to cover the case in their names:\n\n* `::test_should_set_autoload_no_for_nonexistent_option_when_autoload_param_is_no()` called `update_option()` with `false`, identical to the `..._is_false()` test next to it. It now passes `'no'`.\n* `::test_should_send_user_request_export_email_when_user_not_registered()` and the erase equivalent used the registered test user's email address, so they repeated the `..._registered_user()` tests. They now use an address that does not belong to a user.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16704.\n\nFollow-up to r31628, r31640, r33703, r43568.\n\nProps umesh.nevase.\nFixes #67012.",
+        "date": "2026-12-10T14:37:24.103417Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/option/updateOption.php",
+            "/trunk/tests/phpunit/tests/user/User_WpSendUserRequest_Test.php"
+        ]
+    },
+    {
         "id": 65987,
         "author": "gziolo",
         "message": "Abilities API: Use an empty array for missing object or array input\n\nAn ability with an `object` or `array` input schema failed validation when it ran without input, even when all properties were optional. `WP_Ability::normalize_input()` now returns an empty array in this case, unless the schema has a `default` or allows `null`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16696.\n\nProps avinashzala01, gziolo.\nFixes #67010.\n\n",
