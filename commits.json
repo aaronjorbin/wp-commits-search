@@ -1,5 +1,16 @@
 [
     {
+        "id": 65995,
+        "author": "adamsilverstein",
+        "message": "Build/Test Tools: Refine the plugin compatibility workflow.\n\nTest against nightly on every event, run the full 100 plugins on pushes to trunk, and name each job for its shard or the fixtures so runs can be told apart. The fixture summary now links each fixture to its source and shows the expected result next to the actual one, so an expected failure no longer reads as a broken run.\n\nThe workflow now runs `test-plugins.sh` in the same containers the script provisions for a local run, rather than setting up its own PHP, WP-CLI and database service, so a CI result is an exact reproduction of a terminal run. The reusable workflow is renamed with a `-v1` suffix and called with the `$/` self-repository syntax, and both files run on `ubuntu-26.04` like the other workflows. `test-plugins.sh` also accepts `--plugin-dir` as an alias of `--fixtures`, for testing a checkout of a plugin rather than its release.\n\nFollow-up to [65872], [65873], [65874].\n\nProps desrosj, lancewillett.\nFixes #65920.\n\n",
+        "date": "2026-12-10T22:57:10.224425Z",
+        "files": [
+            "/trunk/.github/workflows/plugin-compatibility.yml",
+            "/trunk/.github/workflows/reusable-plugin-compatibility.yml",
+            "/trunk/tools/plugin-compatibility/test-plugins.sh"
+        ]
+    },
+    {
         "id": 65994,
         "author": "lancewillett",
         "message": "Build/Test Tools: Check the headers returned by the deprecated argument path.\n\nUse a realistic response in the existing HTTP stub and verify that `wp_get_http_headers()` still returns the headers after raising the deprecation notice.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16702\n\nProps hmbashar.\nSee #66757.\n",
