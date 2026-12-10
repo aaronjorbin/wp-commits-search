@@ -1,5 +1,25 @@
 [
     {
+        "id": 65989,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Check installed and upgraded sites in a browser.\n\nRun browser smoke checks alongside the HTTP checks so installation and upgrade jobs catch missing assets and JavaScript errors on the sites they create.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16382\n\nProps adrianmoldovanwp.\nFixes #66998.\n",
+        "date": "2026-12-10T15:13:23.600675Z",
+        "files": [
+            "/trunk/.github/actions/smoke-check/.shellcheckrc",
+            "/trunk/.github/actions/smoke-check/action.yml",
+            "/trunk/.github/actions/smoke-check/browser-checks.sh",
+            "/trunk/.github/actions/smoke-check/browser-smoke.js",
+            "/trunk/.github/actions/smoke-check/browser-smoke.test.js",
+            "/trunk/.github/actions/smoke-check/flush-headers.php",
+            "/trunk/.github/actions/smoke-check/http-checks.sh",
+            "/trunk/.github/actions/smoke-check/package-lock.json",
+            "/trunk/.github/actions/smoke-check/package.json",
+            "/trunk/.github/actions/smoke-check/serve.sh",
+            "/trunk/.github/actions/smoke-check/smoke-check.sh",
+            "/trunk/.gitignore"
+        ]
+    },
+    {
         "id": 65988,
         "author": "SergeyBiryukov",
         "message": "Tests: Correct some copy/pasted tests to actually cover the intended cases.\n\nTwo tests were copied from a neighboring test and never changed to cover the case in their names:\n\n* `::test_should_set_autoload_no_for_nonexistent_option_when_autoload_param_is_no()` called `update_option()` with `false`, identical to the `..._is_false()` test next to it. It now passes `'no'`.\n* `::test_should_send_user_request_export_email_when_user_not_registered()` and the erase equivalent used the registered test user's email address, so they repeated the `..._registered_user()` tests. They now use an address that does not belong to a user.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16704.\n\nFollow-up to r31628, r31640, r33703, r43568.\n\nProps umesh.nevase.\nFixes #67012.",
