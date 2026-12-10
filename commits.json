@@ -1,5 +1,15 @@
 [
     {
+        "id": 65985,
+        "author": "gziolo",
+        "message": "Abilities API: Read POST and PUT input from the JSON or form body\n\nPOST and PUT requests to the REST run endpoint now read `input` from the JSON body first, then from a form-encoded body. Form values are coerced to the input schema types, like query string input for GET and DELETE.\n\nPOST now returns a 400 error with the `rest_ability_invalid_input_location` code when `input` is in the query string, the same as PUT. Before, POST ignored it, so the ability could run with its default input.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16693.\nFollow-up to r65984.\n\nProps gziolo, sajidansari65.\nFixes #66801.\n\n",
+        "date": "2026-12-10T09:08:45.348795Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesV1RunController.php"
+        ]
+    },
+    {
         "id": 65984,
         "author": "gziolo",
         "message": "Abilities API: Accept PUT for destructive and idempotent abilities\n\nAbilities marked both `destructive` and `idempotent` had to run with DELETE in the REST run endpoint, even when they update data. They can now also run with PUT, which sends the input in a JSON body. DELETE still reads the input from the query string.\n\nPUT and DELETE requests that send `input` in the wrong place now return a 400 error with the `rest_ability_invalid_input_location` code.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16257.\nFollow-up to r61032.\n\nProps sajidansari65, gziolo, rcwpdev.\nFixes #66801.\n\n\n",
