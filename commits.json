@@ -1,5 +1,15 @@
 [
     {
+        "id": 65984,
+        "author": "gziolo",
+        "message": "Abilities API: Accept PUT for destructive and idempotent abilities\n\nAbilities marked both `destructive` and `idempotent` had to run with DELETE in the REST run endpoint, even when they update data. They can now also run with PUT, which sends the input in a JSON body. DELETE still reads the input from the query string.\n\nPUT and DELETE requests that send `input` in the wrong place now return a 400 error with the `rest_ability_invalid_input_location` code.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16257.\nFollow-up to r61032.\n\nProps sajidansari65, gziolo, rcwpdev.\nFixes #66801.\n\n\n",
+        "date": "2026-12-10T06:30:46.045209Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesV1RunController.php"
+        ]
+    },
+    {
         "id": 65983,
         "author": "jorgefilipecosta",
         "message": "Abilities API: Add the `core/content-create`, `core/content-update` and `core/content-delete` abilities.\n\nAdd three abilities to the `content` category that create, update and delete posts of the post types registered with `show_in_abilities`. `core/content-create` creates a post, as a draft by default, `core/content-update` changes only the attributes it receives, and `core/content-delete` moves a post to the Trash or deletes it permanently when `permanent` is `true`. Each ability requires a logged-in user and checks the capabilities of the user for the post and for the values it sets.\n`core/content-query` now accepts `trash` in `where.status`, so a trashed post can be found to restore it with an update or to delete it permanently. Trashed posts are only returned when `trash` is requested by name.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16028.\n\nProps jorgefilipecosta, gziolo.\nFixes #66706.",
