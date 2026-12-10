@@ -1,5 +1,17 @@
 [
     {
+        "id": 65987,
+        "author": "gziolo",
+        "message": "Abilities API: Use an empty array for missing object or array input\n\nAn ability with an `object` or `array` input schema failed validation when it ran without input, even when all properties were optional. `WP_Ability::normalize_input()` now returns an empty array in this case, unless the schema has a `default` or allows `null`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16696.\n\nProps avinashzala01, gziolo.\nFixes #67010.\n\n",
+        "date": "2026-12-10T13:30:43.579824Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities-api/class-wp-ability.php",
+            "/trunk/tests/phpunit/includes/wp-ai-client-test-abilities-trait.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpAbility.php",
+            "/trunk/tests/phpunit/tests/ai-client/Ai_Client_WpAiClientAbilityFunctionResolver_Test.php"
+        ]
+    },
+    {
         "id": 65986,
         "author": "gziolo",
         "message": "Abilities API: Add the `open_world` annotation\n\nAbilities can now declare an `open_world` annotation, next to `readonly`, `destructive` and `idempotent`. When true, the ability may interact with systems outside of the site, such as remote HTTP services or email recipients. When false, it only interacts with the site itself.\n\nLike the other annotations, it defaults to `null` and is only a hint. The REST API list endpoint adds it to the item schema and to the `meta` filter.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16201.\n\nProps avinashzala01, gziolo, nikskyverge.\nFixes #66799.\n\n\n",
