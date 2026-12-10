@@ -1,5 +1,25 @@
 [
     {
+        "id": 65986,
+        "author": "gziolo",
+        "message": "Abilities API: Add the `open_world` annotation\n\nAbilities can now declare an `open_world` annotation, next to `readonly`, `destructive` and `idempotent`. When true, the ability may interact with systems outside of the site, such as remote HTTP services or email recipients. When false, it only interacts with the site itself.\n\nLike the other annotations, it defaults to `null` and is only a hint. The REST API list endpoint adds it to the item schema and to the `meta` filter.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16201.\n\nProps avinashzala01, gziolo, nikskyverge.\nFixes #66799.\n\n\n",
+        "date": "2026-12-10T13:04:49.769730Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities-api/class-wp-abilities-registry.php",
+            "/trunk/src/wp-includes/abilities-api/class-wp-ability.php",
+            "/trunk/src/wp-includes/abilities-api.php",
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-write-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentCreateAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentDeleteAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesV1ListController.php",
+            "/trunk/tests/qunit/fixtures/wp-api-generated.js"
+        ]
+    },
+    {
         "id": 65985,
         "author": "gziolo",
         "message": "Abilities API: Read POST and PUT input from the JSON or form body\n\nPOST and PUT requests to the REST run endpoint now read `input` from the JSON body first, then from a form-encoded body. Form values are coerced to the input schema types, like query string input for GET and DELETE.\n\nPOST now returns a 400 error with the `rest_ability_invalid_input_location` code when `input` is in the query string, the same as PUT. Before, POST ignored it, so the ability could run with its default input.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16693.\nFollow-up to r65984.\n\nProps gziolo, sajidansari65.\nFixes #66801.\n\n",
