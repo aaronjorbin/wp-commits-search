@@ -1,5 +1,15 @@
 [
     {
+        "id": 66004,
+        "author": "johnbillion",
+        "message": "REST API: Restrict access to non-published templates to users who can edit theme options.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16193\n\nFollow-up to [58227].\n\nProps therssoftware, wpoleh.\nFixes #66783.\n",
+        "date": "2026-12-11T14:19:15.236868Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestTemplatesController.php"
+        ]
+    },
+    {
         "id": 66003,
         "author": "SergeyBiryukov",
         "message": "Build/Test Tools: Remove a duplicate `afterAll` hook in the admin performance test.\n\nThe performance reporter reads only the first `results` attachment of a test, so the second attachment is never used. \n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16595.\n\nFollow-up to r58076.\n\nProps mukesh27, adamsilverstein, lancewillett.\nFixes #66961.",
