@@ -1,5 +1,23 @@
 [
     {
+        "id": 66003,
+        "author": "SergeyBiryukov",
+        "message": "Build/Test Tools: Remove a duplicate `afterAll` hook in the admin performance test.\n\nThe performance reporter reads only the first `results` attachment of a test, so the second attachment is never used. \n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16595.\n\nFollow-up to r58076.\n\nProps mukesh27, adamsilverstein, lancewillett.\nFixes #66961.",
+        "date": "2026-12-11T12:08:36.046428Z",
+        "files": [
+            "/trunk/tests/performance/specs/admin.test.js"
+        ]
+    },
+    {
+        "id": 66002,
+        "author": "SergeyBiryukov",
+        "message": "Build/Test Tools: Update the `composer.json` version in the 7.2 branch.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16726.\n\nFollow-up to r65969.\n\nProps mukesh27.\nFixes #67027.",
+        "date": "2026-12-11T11:26:05.502377Z",
+        "files": [
+            "/branches/7.2/composer.json"
+        ]
+    },
+    {
         "id": 66001,
         "author": "gziolo",
         "message": "Site Health: Add Ajax and QUnit tests for cached per-test results\n\nAdds the Ajax tests for `wp_ajax_health_check_site_status_result()` and the QUnit test for the Site Health script. Both files are part of the pull request, but they were left out of r66000. Also removes a duplicate `clipboard.js` script tag from the QUnit test page.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/12181.\nFollow-up to r66000.\n\nProps gziolo, westonruter.\nSee #65232.\n\n",
