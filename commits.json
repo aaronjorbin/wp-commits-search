@@ -1,5 +1,18 @@
 [
     {
+        "id": 65996,
+        "author": "gziolo",
+        "message": "Users: Keep a very large offset in range in `WP_User_Query`\n\nA very large `paged` or `offset` value gave `WP_User_Query` a float offset beyond the integer range, and the `%d` placeholder wrapped it around. The query then failed with a negative offset or returned the first page of users. Such an offset is now replaced with `PHP_INT_MAX`, so the query returns no users and the correct total.\n\nThe REST users controller now reads the page from the request in this case, so its pagination headers stay correct.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16644.\n\nProps shanerounce, mukesh27, gziolo, jorbin, jadavsanjay.\nFixes #66994.\n\n\n",
+        "date": "2026-12-11T08:43:43.303467Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-user-query.php",
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUsers_Test.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-users-controller.php",
+            "/trunk/tests/phpunit/tests/user/query.php"
+        ]
+    },
+    {
         "id": 65995,
         "author": "adamsilverstein",
         "message": "Build/Test Tools: Refine the plugin compatibility workflow.\n\nTest against nightly on every event, run the full 100 plugins on pushes to trunk, and name each job for its shard or the fixtures so runs can be told apart. The fixture summary now links each fixture to its source and shows the expected result next to the actual one, so an expected failure no longer reads as a broken run.\n\nThe workflow now runs `test-plugins.sh` in the same containers the script provisions for a local run, rather than setting up its own PHP, WP-CLI and database service, so a CI result is an exact reproduction of a terminal run. The reusable workflow is renamed with a `-v1` suffix and called with the `$/` self-repository syntax, and both files run on `ubuntu-26.04` like the other workflows. `test-plugins.sh` also accepts `--plugin-dir` as an alias of `--fixtures`, for testing a checkout of a plugin rather than its release.\n\nFollow-up to [65872], [65873], [65874].\n\nProps desrosj, lancewillett.\nFixes #65920.\n\n",
