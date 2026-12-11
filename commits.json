@@ -1,5 +1,22 @@
 [
     {
+        "id": 66005,
+        "author": "adamsilverstein",
+        "message": "Build/Test Tools: Enable testing the entire plugin directory against a baseline.\n\nAdd scripts to run the plugin compatibility workflow tests across large lists of plugins, locally or on a spare server, in parallel and resumably. Add `compare-results.sh`, which reports the plugins that pass on the current release and fail on the candidate. Those regressions are the useful signal ahead of a release.\n\nFollow-up to [65872].\n\nProps lancewillett.\nFixes #66924.\n\n",
+        "date": "2026-12-11T16:30:10.088066Z",
+        "files": [
+            "/trunk/.github/workflows/plugin-compatibility.yml",
+            "/trunk/tools/plugin-compatibility/README.md",
+            "/trunk/tools/plugin-compatibility/compare-results.sh",
+            "/trunk/tools/plugin-compatibility/fixtures/expected.txt",
+            "/trunk/tools/plugin-compatibility/fixtures/fixture-forges-result",
+            "/trunk/tools/plugin-compatibility/fixtures/fixture-forges-result/fixture-forges-result.php",
+            "/trunk/tools/plugin-compatibility/list-plugins.sh",
+            "/trunk/tools/plugin-compatibility/test-all-plugins.sh",
+            "/trunk/tools/plugin-compatibility/test-plugins.sh"
+        ]
+    },
+    {
         "id": 66004,
         "author": "johnbillion",
         "message": "REST API: Restrict access to non-published templates to users who can edit theme options.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16193\n\nFollow-up to [58227].\n\nProps therssoftware, wpoleh.\nFixes #66783.\n",
