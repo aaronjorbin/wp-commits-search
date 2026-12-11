@@ -1,5 +1,65 @@
 [
     {
+        "id": 66001,
+        "author": "gziolo",
+        "message": "Site Health: Add Ajax and QUnit tests for cached per-test results\n\nAdds the Ajax tests for `wp_ajax_health_check_site_status_result()` and the QUnit test for the Site Health script. Both files are part of the pull request, but they were left out of r66000. Also removes a duplicate `clipboard.js` script tag from the QUnit test page.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/12181.\nFollow-up to r66000.\n\nProps gziolo, westonruter.\nSee #65232.\n\n",
+        "date": "2026-12-11T10:00:39.655526Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/ajax/wpAjaxHealthCheckSiteStatusResult.php",
+            "/trunk/tests/qunit/index.html",
+            "/trunk/tests/qunit/wp-admin/js/site-health.js"
+        ]
+    },
+    {
+        "id": 66000,
+        "author": "gziolo",
+        "message": "Site Health: Cache per-test results in the status transient\n\nThe `health-check-site-status-result` transient now keeps a status and collection time for each test, next to the existing counts. The Site Health screen saves the results it collects, including the asynchronous tests, and the scheduled check saves its verified results. Results older than one month are dropped, and at most 500 are kept.\n\n`WP_Site_Health::get_site_status_detail()` returns the cached results, so they can be reported without running the tests again. The admin menu and Dashboard now read counts with `WP_Site_Health::get_site_status_counts()`, which still works with older caches that only hold counts.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/12181.\n\nProps gziolo, westonruter, wildworks, euvoor, karunyachavan84, khokansardar, apermo, soyebsalar01, im3dabasia1.\nSee #65232.\n\n\n",
+        "date": "2026-12-11T09:52:35.169553Z",
+        "files": [
+            "/trunk/src/js/_enqueues/admin/site-health.js",
+            "/trunk/src/wp-admin/includes/ajax-actions.php",
+            "/trunk/src/wp-admin/includes/class-wp-site-health.php",
+            "/trunk/src/wp-admin/includes/dashboard.php",
+            "/trunk/src/wp-admin/menu.php",
+            "/trunk/tests/phpunit/tests/admin/wpSiteHealth.php",
+            "/trunk/tests/qunit/index.html"
+        ]
+    },
+    {
+        "id": 65999,
+        "author": "gziolo",
+        "message": "Abilities API: Avoid a fatal error for very large `page` values\n\n`GET /wp-abilities/v1/abilities` and `GET /wp-abilities/v1/categories` threw a `TypeError` for a very large `page`, because the offset overflowed to a float before it reached `array_slice()`. Both controllers now return an empty page without computing the offset when the page is beyond the last one.\n\nThe `prev` link of such a page now points to the last page, or to page 1 when the collection is empty.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16638.\nFollow-up to r61032, r61045.\n\nProps shanerounce, gziolo, jadavsanjay.\nFixes #66988.\n\n\n",
+        "date": "2026-12-11T09:29:32.110466Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php",
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesV1CategoriesController.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesV1ListController.php"
+        ]
+    },
+    {
+        "id": 65998,
+        "author": "gziolo",
+        "message": "AI Client: Pass falsy scalar arguments to abilities\n\n`WP_AI_Client_Ability_Function_Resolver` used `empty()` to detect a function call without arguments, so values such as `0`, `false` and `\"\"` were replaced with `null`. Now only an empty argument list counts as no input, and every other value reaches the ability unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16707.\nFollow-up to r61700.\n\nProps avinashzala01, gziolo.\nFixes #67015.\n\n\n",
+        "date": "2026-12-11T09:18:44.996603Z",
+        "files": [
+            "/trunk/src/wp-includes/ai-client/class-wp-ai-client-ability-function-resolver.php",
+            "/trunk/tests/phpunit/includes/wp-ai-client-test-abilities-trait.php",
+            "/trunk/tests/phpunit/tests/ai-client/Ai_Client_WpAiClientAbilityFunctionResolver_Test.php"
+        ]
+    },
+    {
+        "id": 65997,
+        "author": "gziolo",
+        "message": "REST API: Reject non-finite numbers in schema validation\n\nA numeric value beyond the float range, such as `1e400`, passed validation for `integer` and `number` arguments, and sanitization then turned it into `0` or `INF`. `rest_validate_number_value_from_schema()` now returns a `rest_invalid_type` error for values that are not finite numbers.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16645.\n\nProps shanerounce, gziolo.\nFixes #66995.\n\n",
+        "date": "2026-12-11T09:11:38.234826Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-posts-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-schema-validation.php"
+        ]
+    },
+    {
         "id": 65996,
         "author": "gziolo",
         "message": "Users: Keep a very large offset in range in `WP_User_Query`\n\nA very large `paged` or `offset` value gave `WP_User_Query` a float offset beyond the integer range, and the `%d` placeholder wrapped it around. The query then failed with a negative offset or returned the first page of users. Such an offset is now replaced with `PHP_INT_MAX`, so the query returns no users and the correct total.\n\nThe REST users controller now reads the page from the request in this case, so its pagination headers stay correct.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16644.\n\nProps shanerounce, mukesh27, gziolo, jorbin, jadavsanjay.\nFixes #66994.\n\n\n",
