@@ -1,5 +1,15 @@
 [
     {
+        "id": 66006,
+        "author": "johnbillion",
+        "message": "Security: Update `composer/ca-bundle` to version `1.6.2`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16760\n\nSee #67002.\n",
+        "date": "2026-12-12T00:14:27.944994Z",
+        "files": [
+            "/trunk/composer.json",
+            "/trunk/src/wp-includes/certificates/ca-bundle.crt"
+        ]
+    },
+    {
         "id": 66005,
         "author": "adamsilverstein",
         "message": "Build/Test Tools: Enable testing the entire plugin directory against a baseline.\n\nAdd scripts to run the plugin compatibility workflow tests across large lists of plugins, locally or on a spare server, in parallel and resumably. Add `compare-results.sh`, which reports the plugins that pass on the current release and fail on the candidate. Those regressions are the useful signal ahead of a release.\n\nFollow-up to [65872].\n\nProps lancewillett.\nFixes #66924.\n\n",
