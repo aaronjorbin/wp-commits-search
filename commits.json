@@ -1,5 +1,14 @@
 [
     {
+        "id": 66008,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover `wp_is_heic_image_mime_type()`.\n\nVerify:\n- Validating supported HEIC and HEIF MIME types (`image/heic`, `image/heif`, `image/heic-sequence`, `image/heif-sequence`) return true.\n- Validating non-HEIC MIME types (`image/jpeg`, `image/png`, `image/webp`, `image/avif`, `application/pdf`, empty string) return false.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15800.\n\nProps devmuhib, huzaifaalmesbah, lancewillett.\nFixes #66624.",
+        "date": "2026-12-13T09:35:29.310143Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/functions/wpIsHeicImageMimeType.php"
+        ]
+    },
+    {
         "id": 66007,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover `wp_get_image_editor_output_format()`.\n\nVerify:\n- Checking default output format mappings for HEIC/HEIF images to JPEG.\n- Modifying mappings via the `image_editor_output_format` filter and verifying all filter arguments (`$formats`, `$filename`, `$mime_type`).\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15799.\n\nProps devmuhib, huzaifaalmesbah, shailu25.\nFixes #66623.",
