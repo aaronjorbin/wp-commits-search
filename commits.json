@@ -1,5 +1,42 @@
 [
     {
+        "id": 66019,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Detect obsolete files that a Core upgrade would leave behind.\n\nCompare the installed files with the branch package and its removal lists before upgrading. This catches obsolete Core files that WP-CLI would otherwise remove during the test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16683\n\nProps adrianmoldovanwp.\nSee #43395.\n",
+        "date": "2026-12-14T20:00:41.595289Z",
+        "files": [
+            "/trunk/.github/workflows/reusable-upgrade-testing.yml"
+        ]
+    },
+    {
+        "id": 66018,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Pin Playground preview links to build artifacts.\n\nLink pull request previews to the artifact from a successful build of the current revision. Update the existing preview comment and skip builds that no longer match the pull request head.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16436\n\nProps akirk, mkrndmane.\nFixes #66918.\n",
+        "date": "2026-12-14T19:54:15.330680Z",
+        "files": [
+            "/trunk/.github/workflows/pull-request-comments.yml"
+        ]
+    },
+    {
+        "id": 66017,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Type-check the embed script.\n\nAdd `wp/embed.js` to the TypeScript configuration and annotate the existing DOM types. Set the iframe height as a string to match the DOM property.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16708\n\nProps hmbashar.\nSee #66751.\n",
+        "date": "2026-12-14T19:45:29.412087Z",
+        "files": [
+            "/trunk/src/js/_enqueues/wp/embed.js",
+            "/trunk/tsconfig.json"
+        ]
+    },
+    {
+        "id": 66016,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Update PHP_CodeSniffer to 3.13.6.\n\nUpdate the Composer pin and remove the advisory exceptions that the patch release makes unnecessary.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16781\n\nProps mkrndmane, hellosatya, mukesh27.\nFixes #66948.\n",
+        "date": "2026-12-14T19:41:41.071684Z",
+        "files": [
+            "/trunk/composer.json"
+        ]
+    },
+    {
         "id": 66015,
         "author": "lancewillett",
         "message": "Build/Test Tools: Open the network admin in multisite browser smoke checks.\n\nVisit the network admin after login on multisite installs so installation and upgrade tests can catch broken scripts and browser errors there.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16733\n\nProps adrianmoldovanwp.\nFixes #67030.\n",
