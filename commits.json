@@ -1,5 +1,15 @@
 [
     {
+        "id": 66009,
+        "author": "gziolo",
+        "message": "Abilities API: Add the email and registration date to `core/get-user-info`\n\nThe ability now also returns `user_email` and `user_registered` for the current user. Before, users who cannot list users had no way to read their own email or registration date through a core ability.\n\n`user_registered` has the same `site` and `gmt` dates as `registered` in `core/users-query`. A stored date that is not valid is returned as `null`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16742.\nFollow-up to r62419, r64346.\n\nProps tusharbharti, gziolo.\nFixes #67033.\n\n",
+        "date": "2026-12-14T09:30:21.125669Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreAbilities.php"
+        ]
+    },
+    {
         "id": 66008,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover `wp_is_heic_image_mime_type()`.\n\nVerify:\n- Validating supported HEIC and HEIF MIME types (`image/heic`, `image/heif`, `image/heic-sequence`, `image/heif-sequence`) return true.\n- Validating non-HEIC MIME types (`image/jpeg`, `image/png`, `image/webp`, `image/avif`, `application/pdf`, empty string) return false.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15800.\n\nProps devmuhib, huzaifaalmesbah, lancewillett.\nFixes #66624.",
