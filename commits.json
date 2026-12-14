@@ -1,5 +1,32 @@
 [
     {
+        "id": 66011,
+        "author": "gziolo",
+        "message": "Abilities API: Add shared helpers for the core abilities\n\nSeveral core abilities repeated the same code to list the field paths that `fields` accepts and to format dates in the site's timezone and in GMT. This code now lives in the new private `WP_Abilities_Utils` class. `core/content-query`, `core/users-query`, and `core/get-user-info` use it, with no change in behavior.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16787.\nFollow-up to r66009, r66010.\n\nProps gziolo.\nFixes #67057.\n\n\n",
+        "date": "2026-12-14T11:01:44.626762Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-users.php",
+            "/trunk/src/wp-includes/abilities-api/class-wp-abilities-utils.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/src/wp-settings.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUtils_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreAbilities.php"
+        ]
+    },
+    {
+        "id": 66010,
+        "author": "gziolo",
+        "message": "Abilities API: Return fewer fields by default in `core/get-user-info`\n\nBy default, the ability now returns only the fields it has had since WordPress 6.9: `id`, `display_name`, `user_nicename`, `user_login`, `roles`, and `locale`. Other fields, such as the email address, must be requested with `fields`. This includes the profile fields added in 7.1, which were returned by default before.\n\nThe `fields` input also accepts `user_registered.site` and `user_registered.gmt` to request only one of the dates. The input schemas of `core/get-user-info` and `core/users-query` now declare the default fields.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16788.\nFollow-up to r62419, r66009.\n\nProps gziolo.\nFixes #67033.\n\n\n",
+        "date": "2026-12-14T10:29:34.148409Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-users.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUsers_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreAbilities.php"
+        ]
+    },
+    {
         "id": 66009,
         "author": "gziolo",
         "message": "Abilities API: Add the email and registration date to `core/get-user-info`\n\nThe ability now also returns `user_email` and `user_registered` for the current user. Before, users who cannot list users had no way to read their own email or registration date through a core ability.\n\n`user_registered` has the same `site` and `gmt` dates as `registered` in `core/users-query`. A stored date that is not valid is returned as `null`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16742.\nFollow-up to r62419, r64346.\n\nProps tusharbharti, gziolo.\nFixes #67033.\n\n",
