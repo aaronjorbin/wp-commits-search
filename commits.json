@@ -1,5 +1,27 @@
 [
     {
+        "id": 66015,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Open the network admin in multisite browser smoke checks.\n\nVisit the network admin after login on multisite installs so installation and upgrade tests can catch broken scripts and browser errors there.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16733\n\nProps adrianmoldovanwp.\nFixes #67030.\n",
+        "date": "2026-12-14T15:05:57.443524Z",
+        "files": [
+            "/trunk/.github/actions/smoke-check/browser-checks.sh",
+            "/trunk/.github/actions/smoke-check/browser-smoke.js",
+            "/trunk/.github/actions/smoke-check/http-checks.sh"
+        ]
+    },
+    {
+        "id": 66014,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Detect tracked file changes in the PHPUnit v1 workflow.\n\nCheck for tracked file changes after the build and after PHPUnit. Stage caller-provided overlay files before the checks so that the diff reports changes made by the job.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16684\n\nProps adrianmoldovanwp.\nFixes #67016.\n",
+        "date": "2026-12-14T15:04:27.701389Z",
+        "files": [
+            "/trunk/.github/workflows/reusable-phpunit-tests-v1.yml",
+            "/trunk/.github/workflows/reusable-phpunit-tests-v2.yml",
+            "/trunk/.github/workflows/reusable-phpunit-tests-v3.yml"
+        ]
+    },
+    {
         "id": 66013,
         "author": "gziolo",
         "message": "Abilities API: Fix the `abilities` link of an ability category with plain permalinks.\n\nThe `abilities` link in the REST API response for an ability category returned a 404 error on sites with plain permalinks, because the `category` query argument was added to the route path. The link now adds it with `add_query_arg()`. Links on sites with pretty permalinks do not change.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16751.\n\nProps tawsifahmed, gziolo.\nFixes #67038.\n\n\n\n",
