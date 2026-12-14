@@ -1,5 +1,14 @@
 [
     {
+        "id": 66020,
+        "author": "SergeyBiryukov",
+        "message": "Twenty Eleven: Avoid a `null` array offset in the Ephemera widget.\n\nThis resolves a notice on PHP 8.5+:\n{{{\nPHP Deprecated: Using null as an array offset is deprecated, use an empty string instead\n}}}\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16784.\n\nFollow-up to r17669.\n\nProps Malae, sukhendu2002, sabernhardt.\nFixes #67054.",
+        "date": "2026-12-14T20:46:41.778975Z",
+        "files": [
+            "/trunk/src/wp-content/themes/twentyeleven/inc/widgets.php"
+        ]
+    },
+    {
         "id": 66019,
         "author": "lancewillett",
         "message": "Build/Test Tools: Detect obsolete files that a Core upgrade would leave behind.\n\nCompare the installed files with the branch package and its removal lists before upgrading. This catches obsolete Core files that WP-CLI would otherwise remove during the test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16683\n\nProps adrianmoldovanwp.\nSee #43395.\n",
