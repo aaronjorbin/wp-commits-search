@@ -1,5 +1,21 @@
 [
     {
+        "id": 66027,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Add the `core/user-create`, `core/user-update` and `core/user-delete` abilities.\n\nAdd three abilities to the `user` category that create, update and delete users. `core/user-create` creates a user with a generated password and sends the new user the email to set one, `core/user-update` changes only the attributes it receives, and `core/user-delete` deletes the user, or removes the user from the current site on multisite, with a required `reassign` for their content and a required `permanent` that states whether the delete is final. Each ability checks the capabilities of the user for the target user and for the roles it sets, and returns the user in the shape of `core/users-query`, with the same `fields`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16074.\n\nProps jorgefilipecosta, gziolo.\nFixes #66720.",
+        "date": "2026-12-14T22:15:33.943715Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-users.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUsers_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-user-write-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreUserCreateAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreUserDeleteAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreUserUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesUsersController.php"
+        ]
+    },
+    {
         "id": 66026,
         "author": "lancewillett",
         "message": "Tests: Rename three media test classes.\n\nName the classes for the behavior each covers and keep the existing test cases.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16568\n\nProps sainathpoojary, mukesh27.\nSee #65208.\n",
