@@ -1,5 +1,27 @@
 [
     {
+        "id": 66013,
+        "author": "gziolo",
+        "message": "Abilities API: Fix the `abilities` link of an ability category with plain permalinks.\n\nThe `abilities` link in the REST API response for an ability category returned a 404 error on sites with plain permalinks, because the `category` query argument was added to the route path. The link now adds it with `add_query_arg()`. Links on sites with pretty permalinks do not change.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16751.\n\nProps tawsifahmed, gziolo.\nFixes #67038.\n\n\n\n",
+        "date": "2026-12-14T12:55:20.288974Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesV1CategoriesController.php"
+        ]
+    },
+    {
+        "id": 66012,
+        "author": "gziolo",
+        "message": "Abilities API: Use an empty array for a null schema or category meta\n\nAn ability registered with a `null` input or output schema, or a category with `null` meta, caused a fatal error when the value was read. One such ability also broke the REST API list of all abilities. A `null` value is now treated as not provided and becomes an empty array.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16750.\n\nProps tawsifahmed.\nFixes #67037.\n\n\n",
+        "date": "2026-12-14T12:42:23.140587Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities-api/class-wp-ability-category.php",
+            "/trunk/src/wp-includes/abilities-api/class-wp-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_AbilityCategoryAndRegistry_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpAbility.php"
+        ]
+    },
+    {
         "id": 66011,
         "author": "gziolo",
         "message": "Abilities API: Add shared helpers for the core abilities\n\nSeveral core abilities repeated the same code to list the field paths that `fields` accepts and to format dates in the site's timezone and in GMT. This code now lives in the new private `WP_Abilities_Utils` class. `core/content-query`, `core/users-query`, and `core/get-user-info` use it, with no change in behavior.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16787.\nFollow-up to r66009, r66010.\n\nProps gziolo.\nFixes #67057.\n\n\n",
