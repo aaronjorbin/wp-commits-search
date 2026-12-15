@@ -1,5 +1,14 @@
 [
     {
+        "id": 66029,
+        "author": "SergeyBiryukov",
+        "message": "Site Health: Remove the stale `health-check-is-in-debug-mode` Ajax action.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16837.\n\nFollow-up to r49122.\n\nProps akashsrma.\nFixes #67076.",
+        "date": "2026-12-15T21:11:49.261922Z",
+        "files": [
+            "/trunk/src/wp-admin/admin-ajax.php"
+        ]
+    },
+    {
         "id": 66028,
         "author": "jorgefilipecosta",
         "message": "Abilities API: Add the `core/terms-query` ability.\n\nAdd a `core/terms-query` ability to the `content` category that lists the terms of the taxonomies registered with `show_in_abilities`. It takes `where`, `fields` and `pagination`, and returns the terms with the totals. `where.taxonomy` is required, and `ids`, `slugs`, `parent`, `content` and `hide_empty` filter the terms. The ability requires a logged-in user, and with `where.content` the user must be able to read the content item.\n`register_taxonomy()` accepts a new `show_in_abilities` argument, stored in `WP_Taxonomy::$show_in_abilities`. It is `false` by default and `true` for `category` and `post_tag`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16102.\n\nProps jorgefilipecosta, gziolo.\nSee #66743.",
