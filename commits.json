@@ -1,5 +1,21 @@
 [
     {
+        "id": 66028,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Add the `core/terms-query` ability.\n\nAdd a `core/terms-query` ability to the `content` category that lists the terms of the taxonomies registered with `show_in_abilities`. It takes `where`, `fields` and `pagination`, and returns the terms with the totals. `where.taxonomy` is required, and `ids`, `slugs`, `parent`, `content` and `hide_empty` filter the terms. The ability requires a logged-in user, and with `where.content` the user must be able to read the content item.\n`register_taxonomy()` accepts a new `show_in_abilities` argument, stored in `WP_Taxonomy::$show_in_abilities`. It is `false` by default and `true` for `category` and `post_tag`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16102.\n\nProps jorgefilipecosta, gziolo.\nSee #66743.",
+        "date": "2026-12-15T17:15:44.112567Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-terms.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/src/wp-includes/class-wp-taxonomy.php",
+            "/trunk/src/wp-includes/taxonomy.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-terms-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreTermsQueryAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesTermsController.php",
+            "/trunk/tests/phpunit/tests/taxonomy.php"
+        ]
+    },
+    {
         "id": 66027,
         "author": "jorgefilipecosta",
         "message": "Abilities API: Add the `core/user-create`, `core/user-update` and `core/user-delete` abilities.\n\nAdd three abilities to the `user` category that create, update and delete users. `core/user-create` creates a user with a generated password and sends the new user the email to set one, `core/user-update` changes only the attributes it receives, and `core/user-delete` deletes the user, or removes the user from the current site on multisite, with a required `reassign` for their content and a required `permanent` that states whether the delete is final. Each ability checks the capabilities of the user for the target user and for the roles it sets, and returns the user in the shape of `core/users-query`, with the same `fields`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16074.\n\nProps jorgefilipecosta, gziolo.\nFixes #66720.",
