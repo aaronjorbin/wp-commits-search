@@ -1,5 +1,15 @@
 [
     {
+        "id": 66031,
+        "author": "gziolo",
+        "message": "Abilities API: Declare the default fields in `core/user-create` and `core/user-update`\n\nThe `fields` input of both abilities now declares its default in the schema, like `core/users-query`. The results do not change. Also corrects docblocks about input conversion.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16816.\nFollow-up to r66027.\n\nProps gziolo.\nSee #66720.\n",
+        "date": "2026-12-16T08:44:32.173419Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-users.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-user-write-ability.php"
+        ]
+    },
+    {
         "id": 66030,
         "author": "andrewserong",
         "message": "Editor: Make template parts stick when their only child is sticky.\n\nUpdates the position block support to output the block's sticky styles for its parent template part, when the block is the template part's only\nchild. This allows a header to be made sticky without wrapping its template part in a Group block. Styles set for viewport states are also\napplied.\n\nSee https://github.com/WordPress/gutenberg/pull/88328.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16631\n\nProps andrewserong, paulopmt1, ramonopoly.\nFixes #66981.\n\n",
