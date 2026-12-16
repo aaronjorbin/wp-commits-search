@@ -1,5 +1,58 @@
 [
     {
+        "id": 66039,
+        "author": "lancewillett",
+        "message": "Tests: Check recovery-mode and list-table error cases.\n\nRun the existing recovery-mode hash tests when the test config omits the authentication key or salt. Assert that an invalid list-table view link is discarded even when the incorrect-usage notice fires.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16654, https://github.com/WordPress/wordpress-develop/pull/16660\n\nProps shanerounce.\nSee #66757.\n",
+        "date": "2026-12-16T19:03:30.975089Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/admin/wpListTable.php",
+            "/trunk/tests/phpunit/tests/error-protection/Error_Protection_WpRecoveryModeCookieService_Test.php"
+        ]
+    },
+    {
+        "id": 66038,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Type-check the interim login script.\n\nInclude `auth-check.js` in the TypeScript checks and declare the event, jQuery and browser-global types it uses.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16836\n\nProps hmbashar.\nSee #66751.\n",
+        "date": "2026-12-16T19:01:32.082653Z",
+        "files": [
+            "/trunk/src/js/_enqueues/lib/auth-check.js",
+            "/trunk/tsconfig.json",
+            "/trunk/typings/browser-globals/index.d.ts"
+        ]
+    },
+    {
+        "id": 66037,
+        "author": "lancewillett",
+        "message": "Tests: Rename widget, general, block and query test classes.\n\nMatch each filename to its test class and name the classes for the behavior they cover. Keep the existing cases and coverage annotations.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16822, https://github.com/WordPress/wordpress-develop/pull/16823, https://github.com/WordPress/wordpress-develop/pull/16824, https://github.com/WordPress/wordpress-develop/pull/16825\n\nProps abcd95.\nSee #65208.\n",
+        "date": "2026-12-16T19:00:32.130849Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/blocks/Blocks_HookedBlocksLookupAndLoading_Test.php",
+            "/trunk/tests/phpunit/tests/blocks/Blocks_RenderBlockContext_Test.php",
+            "/trunk/tests/phpunit/tests/blocks/Blocks_SerializedParentBlock_Test.php",
+            "/trunk/tests/phpunit/tests/blocks/getHookedBlocks.php",
+            "/trunk/tests/phpunit/tests/blocks/renderBlock.php",
+            "/trunk/tests/phpunit/tests/blocks/serializedParentBlock.php",
+            "/trunk/tests/phpunit/tests/general/General_ArchiveDescription_Test.php",
+            "/trunk/tests/phpunit/tests/general/General_LanguageAttributes_Test.php",
+            "/trunk/tests/phpunit/tests/general/General_SearchQuery_Test.php",
+            "/trunk/tests/phpunit/tests/general/getLanguageAttributes.php",
+            "/trunk/tests/phpunit/tests/general/getSearchQuery.php",
+            "/trunk/tests/phpunit/tests/general/theArchiveDescription.php",
+            "/trunk/tests/phpunit/tests/query/Query_RandomContentRedirectHeaders_Test.php",
+            "/trunk/tests/phpunit/tests/query/Query_SitemapConditional_Test.php",
+            "/trunk/tests/phpunit/tests/query/isSitemap.php",
+            "/trunk/tests/phpunit/tests/query/randomContentRedirectHeaders.php",
+            "/trunk/tests/phpunit/tests/widgets/Widgets_WpWidgetArchives_Test.php",
+            "/trunk/tests/phpunit/tests/widgets/Widgets_WpWidgetCalendar_Test.php",
+            "/trunk/tests/phpunit/tests/widgets/Widgets_WpWidgetCategories_Test.php",
+            "/trunk/tests/phpunit/tests/widgets/Widgets_WpWidgetSearch_Test.php",
+            "/trunk/tests/phpunit/tests/widgets/wpWidgetArchives.php",
+            "/trunk/tests/phpunit/tests/widgets/wpWidgetCalendar.php",
+            "/trunk/tests/phpunit/tests/widgets/wpWidgetCategories.php",
+            "/trunk/tests/phpunit/tests/widgets/wpWidgetSearch.php"
+        ]
+    },
+    {
         "id": 66036,
         "author": "SergeyBiryukov",
         "message": "Docs: Correct the parameter and return types of `_wp_filter_font_directory()`.\n\n`_wp_filter_font_directory()` is hooked to the `upload_dir` filter. It receives and returns the array of upload directory information and reads its `basedir` and `baseurl` keys, but its docblock documented both the parameter and the return value as `string`. The docblock now documents both as `array`.\n\nThis resolves the two `fonts.php` entries in the `offsetAccess.notFound` PHPStan baseline and one entry in the `return.type` baseline.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/14228.\n\nFollow-up to r57868.\n\nProps Soean, westonruter.\nSee #66739.",
