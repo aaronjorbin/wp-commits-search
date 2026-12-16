@@ -1,5 +1,84 @@
 [
     {
+        "id": 66047,
+        "author": "lancewillett",
+        "message": "Tests: Cover custom-field output in `the_meta()`.\n\nVerify that public values render and escape correctly, that the filter can replace a row, and that protected-only metadata produces no output.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16869\n\nProps lakhanparmar.\nSee #66757.\n",
+        "date": "2026-12-16T19:14:15.728953Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/post/Post_TheMeta_Test.php"
+        ]
+    },
+    {
+        "id": 66046,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Type-check the password strength meter.\n\nKeep the selected profile display name in the meter's word list and accept only string values from form fields.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16835\n\nProps hmbashar.\nSee #66751.\n",
+        "date": "2026-12-16T19:13:14.847850Z",
+        "files": [
+            "/trunk/src/js/_enqueues/wp/password-strength-meter.js",
+            "/trunk/tsconfig.json",
+            "/trunk/typings/browser-globals/index.d.ts"
+        ]
+    },
+    {
+        "id": 66045,
+        "author": "lancewillett",
+        "message": "Tests: Cover attachment link argument forwarding and output.\n\nCheck the thumbnail, full-size and permalink arguments and verify that the full-size branch prints the filtered link.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16789\n\nProps lakhanparmar.\nSee #66757.\n",
+        "date": "2026-12-16T19:12:16.706387Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/post/Post_TheAttachmentLink_Test.php"
+        ]
+    },
+    {
+        "id": 66044,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Keep JUnit reports for opted-in PHPUnit runs.\n\nUpload separate reports for each PHPUnit suite when the calling repository and pull request opt in. Keep the failed job red while later suites run, and include a manifest of the suites that started.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16797\n\nProps lucatume.\nFixes #67071.\n",
+        "date": "2026-12-16T19:11:07.775999Z",
+        "files": [
+            "/trunk/.github/workflows/reusable-phpunit-tests-v1.yml",
+            "/trunk/.github/workflows/reusable-phpunit-tests-v2.yml",
+            "/trunk/.github/workflows/reusable-phpunit-tests-v3.yml"
+        ]
+    },
+    {
+        "id": 66043,
+        "author": "lancewillett",
+        "message": "Tests: Cover custom walkers in the page tree helpers.\n\nCheck that page list and dropdown helpers use the caller\u2019s walker. Use in-memory page objects for the two cases.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16793\n\nProps lakhanparmar.\nSee #66757.\n",
+        "date": "2026-12-16T19:09:56.396867Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/post/walkPageTree.php"
+        ]
+    },
+    {
+        "id": 66042,
+        "author": "lancewillett",
+        "message": "Tests: Cover the default and filtered admin referrer policy.\n\nVerify the default and filtered Referrer-Policy headers in isolated Xdebug processes. The filter case also checks the policy supplied to the callback.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16786\n\nProps lakhanparmar.\nSee #66757.\n",
+        "date": "2026-12-16T19:08:43.821085Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/functions/wpAdminHeaders.php"
+        ]
+    },
+    {
+        "id": 66041,
+        "author": "lancewillett",
+        "message": "Tests: Rename environment ping and comment metadata cache test classes.\n\nMatch the filenames to the behavior they cover without changing the test cases or coverage annotations.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16821\n\nProps abcd95.\nSee #65208.\n",
+        "date": "2026-12-16T19:07:48.418291Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/comment/Comment_CommentMetaCache_Test.php",
+            "/trunk/tests/phpunit/tests/comment/Comment_EnvironmentPingControls_Test.php",
+            "/trunk/tests/phpunit/tests/comment/disablePingsForEnvironment.php",
+            "/trunk/tests/phpunit/tests/comment/metaCache.php"
+        ]
+    },
+    {
+        "id": 66040,
+        "author": "lancewillett",
+        "message": "Tests: Share fixtures across adjacent-post link tests.\n\nCreate the category and five posts once per class. Continue to set the permalink structure and current post for each test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16664\n\nProps shanerounce.\nSee #66757.\n",
+        "date": "2026-12-16T19:05:49.383328Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/link/getAdjacentPostLink.php"
+        ]
+    },
+    {
         "id": 66039,
         "author": "lancewillett",
         "message": "Tests: Check recovery-mode and list-table error cases.\n\nRun the existing recovery-mode hash tests when the test config omits the authentication key or salt. Assert that an invalid list-table view link is discarded even when the incorrect-usage notice fires.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16654, https://github.com/WordPress/wordpress-develop/pull/16660\n\nProps shanerounce.\nSee #66757.\n",
