@@ -1,5 +1,15 @@
 [
     {
+        "id": 66032,
+        "author": "ntsekouras",
+        "message": "Editor: Show the featured image label in the post form.\n\nIn the default post type form returned by `_wp_get_default_posttype_form()`, the `featured_media` field now shows its label above the field, as its `labelPosition` changes from `none` to `top`. Before this change, nothing on screen said what the image was for once one was set.\n\nPost types that provide their own form are unchanged.\n\nIncludes unit tests.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16819.\nSynced from https://github.com/WordPress/gutenberg/pull/88563.\n\nProps dhananjaykuber, wildworks, ntsekouras, jameskoster, noruzzaman, mamaduka, afercia, youknowriad, awetz583.\nSee #67070.\n",
+        "date": "2026-12-16T09:13:56.931700Z",
+        "files": [
+            "/trunk/src/wp-includes/view-config.php",
+            "/trunk/tests/phpunit/tests/view-config.php"
+        ]
+    },
+    {
         "id": 66031,
         "author": "gziolo",
         "message": "Abilities API: Declare the default fields in `core/user-create` and `core/user-update`\n\nThe `fields` input of both abilities now declares its default in the schema, like `core/users-query`. The results do not change. Also corrects docblocks about input conversion.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16816.\nFollow-up to r66027.\n\nProps gziolo.\nSee #66720.\n",
