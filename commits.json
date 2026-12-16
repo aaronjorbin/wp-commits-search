@@ -1,5 +1,16 @@
 [
     {
+        "id": 66036,
+        "author": "SergeyBiryukov",
+        "message": "Docs: Correct the parameter and return types of `_wp_filter_font_directory()`.\n\n`_wp_filter_font_directory()` is hooked to the `upload_dir` filter. It receives and returns the array of upload directory information and reads its `basedir` and `baseurl` keys, but its docblock documented both the parameter and the return value as `string`. The docblock now documents both as `array`.\n\nThis resolves the two `fonts.php` entries in the `offsetAccess.notFound` PHPStan baseline and one entry in the `return.type` baseline.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/14228.\n\nFollow-up to r57868.\n\nProps Soean, westonruter.\nSee #66739.",
+        "date": "2026-12-16T17:51:47.953987Z",
+        "files": [
+            "/trunk/src/wp-includes/fonts.php",
+            "/trunk/tests/phpstan/baselines/offsetAccess.notFound.neon",
+            "/trunk/tests/phpstan/baselines/return.type.neon"
+        ]
+    },
+    {
         "id": 66035,
         "author": "cbravobernal",
         "message": "Administration: Use design system tokens for notice styles.\n\nNotices now get their background, a full 1px border, a corner radius and their text color from `--wpds-*` tokens, in place of a white box with a 4px colored left border. The login screen gets the same styles, and its messages now use the tone their markup declares.\n\nThe `common` and `login` stylesheets now depend on `wp-theme`, which defines the tokens.\n\nNotices in theme cards and in the Customizer's notification areas keep square corners, since they span the full width of their container.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16198.\n\nProps joen, jameskoster, joedolson, peterwilsoncc, cbravobernal.\nFixes #66777.\n",
