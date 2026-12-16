@@ -1,5 +1,18 @@
 [
     {
+        "id": 66035,
+        "author": "cbravobernal",
+        "message": "Administration: Use design system tokens for notice styles.\n\nNotices now get their background, a full 1px border, a corner radius and their text color from `--wpds-*` tokens, in place of a white box with a 4px colored left border. The login screen gets the same styles, and its messages now use the tone their markup declares.\n\nThe `common` and `login` stylesheets now depend on `wp-theme`, which defines the tokens.\n\nNotices in theme cards and in the Customizer's notification areas keep square corners, since they span the full width of their container.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16198.\n\nProps joen, jameskoster, joedolson, peterwilsoncc, cbravobernal.\nFixes #66777.\n",
+        "date": "2026-12-16T16:16:57.100229Z",
+        "files": [
+            "/trunk/src/wp-admin/css/common.css",
+            "/trunk/src/wp-admin/css/customize-controls.css",
+            "/trunk/src/wp-admin/css/login.css",
+            "/trunk/src/wp-admin/css/themes.css",
+            "/trunk/src/wp-includes/script-loader.php"
+        ]
+    },
+    {
         "id": 66034,
         "author": "lancewillett",
         "message": "Build/Test Tools: Restore the network user count after PHPUnit class cleanup.\n\nRecount users after the test harness deletes fixtures directly. This restores the count seen by the Network Users list and subsequent multisite tests.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16435\n\nProps lucatume.\nSee #66802.\n",
