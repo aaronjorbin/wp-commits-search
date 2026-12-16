@@ -1,5 +1,15 @@
 [
     {
+        "id": 66030,
+        "author": "andrewserong",
+        "message": "Editor: Make template parts stick when their only child is sticky.\n\nUpdates the position block support to output the block's sticky styles for its parent template part, when the block is the template part's only\nchild. This allows a header to be made sticky without wrapping its template part in a Group block. Styles set for viewport states are also\napplied.\n\nSee https://github.com/WordPress/gutenberg/pull/88328.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16631\n\nProps andrewserong, paulopmt1, ramonopoly.\nFixes #66981.\n\n",
+        "date": "2026-12-15T23:27:13.770426Z",
+        "files": [
+            "/trunk/src/wp-includes/block-supports/position.php",
+            "/trunk/tests/phpunit/tests/block-supports/Block_Supports_WpRenderPositionSupport_Test.php"
+        ]
+    },
+    {
         "id": 66029,
         "author": "SergeyBiryukov",
         "message": "Site Health: Remove the stale `health-check-is-in-debug-mode` Ajax action.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16837.\n\nFollow-up to r49122.\n\nProps akashsrma.\nFixes #67076.",
