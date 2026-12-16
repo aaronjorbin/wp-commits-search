@@ -1,5 +1,32 @@
 [
     {
+        "id": 66034,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Restore the network user count after PHPUnit class cleanup.\n\nRecount users after the test harness deletes fixtures directly. This restores the count seen by the Network Users list and subsequent multisite tests.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16435\n\nProps lucatume.\nSee #66802.\n",
+        "date": "2026-12-16T14:40:05.487722Z",
+        "files": [
+            "/trunk/tests/phpunit/includes/functions.php",
+            "/trunk/tests/phpunit/tests/includes/tearDownAfterClass.php"
+        ]
+    },
+    {
+        "id": 66033,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Test automatic Core updates.\n\nUse WP-Cron to update an installed site to the branch build, then to a newer test package. Verify that both updates install the expected code and database version and leave the site out of maintenance mode.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16806\n\nProps adrianmoldovanwp.\nSee #43395.\n",
+        "date": "2026-12-16T14:38:24.483520Z",
+        "files": [
+            "/trunk/.github/actions/.shellcheckrc",
+            "/trunk/.github/actions/background-update",
+            "/trunk/.github/actions/background-update/action.yml",
+            "/trunk/.github/actions/background-update/background-update.sh",
+            "/trunk/.github/actions/background-update/offer-update.php",
+            "/trunk/.github/actions/smoke-check/.shellcheckrc",
+            "/trunk/.github/actions/smoke-check/serve.sh",
+            "/trunk/.github/workflows/reusable-upgrade-testing.yml",
+            "/trunk/.github/workflows/upgrade-develop-testing.yml"
+        ]
+    },
+    {
         "id": 66032,
         "author": "ntsekouras",
         "message": "Editor: Show the featured image label in the post form.\n\nIn the default post type form returned by `_wp_get_default_posttype_form()`, the `featured_media` field now shows its label above the field, as its `labelPosition` changes from `none` to `top`. Before this change, nothing on screen said what the image was for once one was set.\n\nPost types that provide their own form are unchanged.\n\nIncludes unit tests.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16819.\nSynced from https://github.com/WordPress/gutenberg/pull/88563.\n\nProps dhananjaykuber, wildworks, ntsekouras, jameskoster, noruzzaman, mamaduka, afercia, youknowriad, awetz583.\nSee #67070.\n",
