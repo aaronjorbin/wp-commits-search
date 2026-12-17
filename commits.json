@@ -1,5 +1,25 @@
 [
     {
+        "id": 66065,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Insert hooked blocks into the raw content of `core/content-query`.\n\n`core/content-query` now returns the blocks hooked through Block Hooks in `content.raw` and lists them in the `metadata.ignoredHookedBlocks` of each anchor block. `core/content-update` records the hooked blocks as ignored when it writes the content, on their anchor blocks or, for blocks hooked as the first or last child, in the `_wp_ignored_hooked_blocks` post meta, so a hooked block kept in the content renders once and one removed from it stays removed.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16287.\nFollow-up to r65983.\n\nProps jorgefilipecosta, priethor, gziolo.\nFixes #66847.",
+        "date": "2026-12-17T21:06:38.675141Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentAbility.php"
+        ]
+    },
+    {
+        "id": 66064,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Match attachment type filters against the stored type.\n\nThe `media_type` and `mime_type` collection parameters of `/wp/v2/media` now match the stored type of an attachment instead of the upload types of the current user. A `media_type` group matches every stored type in that group, and `mime_type` values are matched exactly as given, so a value without a subtype or with a wildcard matches nothing. When no `mime_type` value is usable, the request returns no attachments instead of every attachment. The `media_type` enum is unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16371.\n\nProps jorgefilipecosta, priethor.\nFixes #66893.",
+        "date": "2026-12-17T20:59:37.256650Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-attachments-controller.php"
+        ]
+    },
+    {
         "id": 66063,
         "author": "westonruter",
         "message": "Build/Test Tools: Update PHPStan to 2.4.0.\n\nThis also updates phpstan/phpstan-phpunit to 2.1.11 and phpstan/phpstan-strict-rules to 2.1.3. PHPStan 2.4.0 analyzes core more precisely, so several baselined errors are no longer reported and are removed: undefined variables in `WP_Block_Processor` and elsewhere, the return type of `_upgrade_cron_array()`, and the arguments passed to `register_sidebar()`.\n\nIt also reports two new errors. The `smaller.alwaysTrue` error in `wp_date()` points to an off-by-one bug, which is baselined to be fixed separately. The `notIdentical.alwaysTrue` error in `WP_HTML_Tag_Processor::base_class_next_token()` is for a `STATE_COMPLETE` check that can never fail, since `parse_next_tag()` has just returned true and never sets that state. The check is kept nonetheless, since it states the intent and guards against regressions, so the error is ignored in `phpstan.neon.dist` alongside the other HTML API entries rather than baselined. Only one of the two `identical.alwaysFalse` checks in `WP_HTML_Processor::step()` is still reported, so the count of its ignore entry is lowered.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16888.\nFollow-up to r64294, r64673, r65769.\n\nProps westonruter, dmsnell.\nSee #66739.\n",
