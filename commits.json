@@ -1,5 +1,76 @@
 [
     {
+        "id": 66059,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Use the preview image MIME type for the full size of a PDF.\n\nFor an attachment that is not an image, such as a PDF with a generated preview, `media_details.sizes.full` now reports the MIME type of the preview image stored in its `full` metadata entry instead of the attachment's own MIME type. Images are unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16217.\n\nProps jorgefilipecosta, ravipatel.\nFixes #66811.",
+        "date": "2026-12-17T17:00:24.365317Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-attachments-controller.php"
+        ]
+    },
+    {
+        "id": 66058,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Return the not-found error from the `core/content-update` and `core/content-delete` permission checks.\n\nWhen `where` names no post of its type, the permission callbacks of `core/content-update` and `core/content-delete` now return the `content_not_found` error to callers who can edit posts of that type, or on delete delete them, and refuse every other caller as for a post they cannot write, instead of letting the call through to the execute callback. Over the run route, a missing post now returns `content_not_found` with a 403 status instead of a 404.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16826.\nFollow-up to r65983.\n\nProps jorgefilipecosta, priethor, johnbillion, gziolo.\nFixes #67066.",
+        "date": "2026-12-17T16:55:04.407387Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-existing-post-ability.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesContentController.php"
+        ]
+    },
+    {
+        "id": 66057,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Return a 400 error for a username that leaves an empty user slug.\n\n`WP_REST_Users_Controller::create_item()` now reports the `empty_user_nicename` error of `wp_insert_user()` as an invalid `username` parameter with a 400 status, or as an invalid `slug` parameter when a slug was sent, instead of a 500 error.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16399.\n\nProps jorgefilipecosta, ravipatel.\nFixes #66907.",
+        "date": "2026-12-17T16:50:08.222060Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-users-controller.php"
+        ]
+    },
+    {
+        "id": 66056,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Load the bookmark admin functions when deleting a user.\n\n`WP_REST_Users_Controller::delete_item()` now loads `wp-admin/includes/bookmark.php` next to `wp-admin/includes/user.php`, so deleting a user who owns links with `reassign` set to `false` deletes their links instead of ending in a fatal error.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16398.\n\nProps jorgefilipecosta, ravipatel.\nFixes #66906.",
+        "date": "2026-12-17T16:48:46.150217Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-users-controller.php"
+        ]
+    },
+    {
+        "id": 66055,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Return the not-found error from the `core/user-update` and `core/user-delete` permission checks.\n\nWhen the requested user does not exist, the permission callbacks of `core/user-update` and `core/user-delete` now return the `user_not_found` error to callers who can see that the user is missing, and refuse every other caller, instead of letting the call through to the execute callback. Over the run route, a missing user now returns `user_not_found` with a 403 status instead of a 404.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16827.\nFollow-up to r66027.\n\nProps jorgefilipecosta, priethor, johnbillion, gziolo.\nSee #67066.",
+        "date": "2026-12-17T16:28:08.718785Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-users.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-user-write-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreUserDeleteAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreUserUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesUsersController.php"
+        ]
+    },
+    {
+        "id": 66054,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Add the `core/media-query` ability.\n\nAdd a `core/media-query` ability to the `content` category that lists the media attachments the current user can read. It takes `where`, `fields` and `pagination`, and returns the attachments with the totals. `ids`, `slugs`, `status`, `media_type`, `mime_type`, `attached_to` and `author` filter the attachments, and the ability requires a logged-in user.\nThe `attachment` post type now has `show_in_abilities` on, and the content abilities leave attachments out.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16138.\n\nProps jorgefilipecosta, gziolo, euvoor.\nSee #66719.",
+        "date": "2026-12-17T16:23:04.223929Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-media.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/src/wp-includes/post.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-media-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentDeleteAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreMediaQueryAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesMediaController.php"
+        ]
+    },
+    {
         "id": 66053,
         "author": "swissspidy",
         "message": "Embeds: Correct the `wp_embed_defaults()` return value documentation.\n\n`wp_embed_defaults()` returns an associative array with `width` and `height` keys, but its docblock and the `embed_defaults` filter's documentation described an indexed array with `0` and `1` keys. Both now document the correct keys.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16642\n\nProps swissspidy.\nSee #66739.",
