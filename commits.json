@@ -1,5 +1,14 @@
 [
     {
+        "id": 66053,
+        "author": "swissspidy",
+        "message": "Embeds: Correct the `wp_embed_defaults()` return value documentation.\n\n`wp_embed_defaults()` returns an associative array with `width` and `height` keys, but its docblock and the `embed_defaults` filter's documentation described an indexed array with `0` and `1` keys. Both now document the correct keys.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16642\n\nProps swissspidy.\nSee #66739.",
+        "date": "2026-12-17T16:02:22.873066Z",
+        "files": [
+            "/trunk/src/wp-includes/embed.php"
+        ]
+    },
+    {
         "id": 66052,
         "author": "lancewillett",
         "message": "Tests: Let split PHPUnit runs preserve the REST fixture.\n\nAllow split runs to skip rewriting the tracked QUnit fixture while keeping the REST assertions.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16867\n\nProps lucatume.\nSee #66757.\n",
