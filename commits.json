@@ -1,5 +1,16 @@
 [
     {
+        "id": 66050,
+        "author": "cbravobernal",
+        "message": "Administration: Fix the failed-install notice in plugin cards.\n\nWhen a plugin fails to install or update on the Add Plugins screen, the error notice in its card still used styles from before [66035]: a gray line above it, extra left padding, and no space below it. It now uses the same margins as the dependency notice in the same position.\n\nNotices now also use `text-wrap: pretty`, so their last line is not a single word.\n\nFollow-up to [66035].\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16898.\n\nProps joen, mukesh27, cbravobernal.\nFixes #66777.\n",
+        "date": "2026-12-17T10:22:35.839449Z",
+        "files": [
+            "/trunk/src/wp-admin/css/common.css",
+            "/trunk/src/wp-admin/css/list-tables.css",
+            "/trunk/src/wp-admin/css/login.css"
+        ]
+    },
+    {
         "id": 66049,
         "author": "gziolo",
         "message": "Abilities API: Return all abilities for an empty `namespace` filter in `wp_get_abilities()`\n\nAn empty `namespace` was turned into `/`, which no ability name starts with, so no abilities were returned. It now does not filter the results, the same as an empty `category`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16875.\nFollow-up to r62420.\n\nProps tawsifahmed, janisahil, gziolo, ravipatel.\nFixes #67089.\n\n\n",
