@@ -1,5 +1,24 @@
 [
     {
+        "id": 66062,
+        "author": "lancewillett",
+        "message": "Tests: Release the metadata snapshot after teardown.\n\nMerges r66051 to the 7.2 branch.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16689\n\nProps hrithikd, gaft, rcwpdev, lucatume.\nFixes #67006.\n",
+        "date": "2026-12-17T18:38:58.072302Z",
+        "files": [
+            "/branches/7.2",
+            "/branches/7.2/tests/phpunit/includes/abstract-testcase.php"
+        ]
+    },
+    {
+        "id": 66061,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Run upgrade tests on package.json changes.\n\nThe Gutenberg build is pinned in package.json. Check for obsolete files when the pin changes, even when the commit touches no PHP files.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16909\n\nFollow-up to r66019.\n\nProps adrianmoldovanwp.\nSee #43395.\n",
+        "date": "2026-12-17T18:15:58.740692Z",
+        "files": [
+            "/trunk/.github/workflows/upgrade-develop-testing.yml"
+        ]
+    },
+    {
         "id": 66060,
         "author": "swissspidy",
         "message": "HTTP API: Introduce `wp_remote_request_multiple()`.\n\nThe Requests library has supported concurrent requests since it was bundled in WordPress 4.6, but the HTTP API offered no way to use them. The new `wp_remote_request_multiple()` and `wp_safe_remote_request_multiple()` functions send a batch of requests concurrently and return the responses keyed and ordered like the requests. Each request goes through the same arguments, filters, and actions as a single request. The number of requests in flight at once can be set per call and changed with the new `http_request_multiple_concurrency` filter.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13657\n\nProps swissspidy, sean212, westonruter, johnjamesjacoby, ocean90, wonderboymusic, faisalahammad, austinginder.\nFixes #37459. See #33055.",
