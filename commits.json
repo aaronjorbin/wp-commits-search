@@ -1,5 +1,19 @@
 [
     {
+        "id": 66063,
+        "author": "westonruter",
+        "message": "Build/Test Tools: Update PHPStan to 2.4.0.\n\nThis also updates phpstan/phpstan-phpunit to 2.1.11 and phpstan/phpstan-strict-rules to 2.1.3. PHPStan 2.4.0 analyzes core more precisely, so several baselined errors are no longer reported and are removed: undefined variables in `WP_Block_Processor` and elsewhere, the return type of `_upgrade_cron_array()`, and the arguments passed to `register_sidebar()`.\n\nIt also reports two new errors. The `smaller.alwaysTrue` error in `wp_date()` points to an off-by-one bug, which is baselined to be fixed separately. The `notIdentical.alwaysTrue` error in `WP_HTML_Tag_Processor::base_class_next_token()` is for a `STATE_COMPLETE` check that can never fail, since `parse_next_tag()` has just returned true and never sets that state. The check is kept nonetheless, since it states the intent and guards against regressions, so the error is ignored in `phpstan.neon.dist` alongside the other HTML API entries rather than baselined. Only one of the two `identical.alwaysFalse` checks in `WP_HTML_Processor::step()` is still reported, so the count of its ignore entry is lowered.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16888.\nFollow-up to r64294, r64673, r65769.\n\nProps westonruter, dmsnell.\nSee #66739.\n",
+        "date": "2026-12-17T19:33:42.449847Z",
+        "files": [
+            "/trunk/composer.json",
+            "/trunk/phpstan.neon.dist",
+            "/trunk/tests/phpstan/baselines/argument.type.neon",
+            "/trunk/tests/phpstan/baselines/return.type.neon",
+            "/trunk/tests/phpstan/baselines/smaller.alwaysTrue.neon",
+            "/trunk/tests/phpstan/baselines/variable.undefined.neon"
+        ]
+    },
+    {
         "id": 66062,
         "author": "lancewillett",
         "message": "Tests: Release the metadata snapshot after teardown.\n\nMerges r66051 to the 7.2 branch.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16689\n\nProps hrithikd, gaft, rcwpdev, lucatume.\nFixes #67006.\n",
