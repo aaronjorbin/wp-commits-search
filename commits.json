@@ -1,5 +1,15 @@
 [
     {
+        "id": 66049,
+        "author": "gziolo",
+        "message": "Abilities API: Return all abilities for an empty `namespace` filter in `wp_get_abilities()`\n\nAn empty `namespace` was turned into `/`, which no ability name starts with, so no abilities were returned. It now does not filter the results, the same as an empty `category`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16875.\nFollow-up to r62420.\n\nProps tawsifahmed, janisahil, gziolo, ravipatel.\nFixes #67089.\n\n\n",
+        "date": "2026-12-17T09:03:22.591805Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities-api.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpGetAbilities.php"
+        ]
+    },
+    {
         "id": 66048,
         "author": "lancewillett",
         "message": "Build/Test Tools: Restore plugin compatibility checks.\n\nMove the reusable workflow to the versioned path already referenced by the caller. Restore execute permissions for the three command-line scripts. Pass the slug list directly to `grep` so early matches cannot discard valid results when the list exceeds the pipe buffer.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16873\n\nProps adamsilverstein, desrosj, faisalahammad.\nFixes #65920.\n",
