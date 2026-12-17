@@ -1,5 +1,17 @@
 [
     {
+        "id": 66060,
+        "author": "swissspidy",
+        "message": "HTTP API: Introduce `wp_remote_request_multiple()`.\n\nThe Requests library has supported concurrent requests since it was bundled in WordPress 4.6, but the HTTP API offered no way to use them. The new `wp_remote_request_multiple()` and `wp_safe_remote_request_multiple()` functions send a batch of requests concurrently and return the responses keyed and ordered like the requests. Each request goes through the same arguments, filters, and actions as a single request. The number of requests in flight at once can be set per call and changed with the new `http_request_multiple_concurrency` filter.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13657\n\nProps swissspidy, sean212, westonruter, johnjamesjacoby, ocean90, wonderboymusic, faisalahammad, austinginder.\nFixes #37459. See #33055.",
+        "date": "2026-12-17T17:21:37.032679Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-http-curl.php",
+            "/trunk/src/wp-includes/class-wp-http.php",
+            "/trunk/src/wp-includes/http.php",
+            "/trunk/tests/phpunit/tests/http/Http_WpRemoteRequestMultiple_Test.php"
+        ]
+    },
+    {
         "id": 66059,
         "author": "jorgefilipecosta",
         "message": "REST API: Use the preview image MIME type for the full size of a PDF.\n\nFor an attachment that is not an image, such as a PDF with a generated preview, `media_details.sizes.full` now reports the MIME type of the preview image stored in its `full` metadata entry instead of the attachment's own MIME type. Images are unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16217.\n\nProps jorgefilipecosta, ravipatel.\nFixes #66811.",
