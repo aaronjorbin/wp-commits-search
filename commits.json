@@ -1,5 +1,23 @@
 [
     {
+        "id": 66052,
+        "author": "lancewillett",
+        "message": "Tests: Let split PHPUnit runs preserve the REST fixture.\n\nAllow split runs to skip rewriting the tracked QUnit fixture while keeping the REST assertions.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16867\n\nProps lucatume.\nSee #66757.\n",
+        "date": "2026-12-17T14:57:37.596203Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/rest-api/rest-schema-setup.php"
+        ]
+    },
+    {
+        "id": 66051,
+        "author": "lancewillett",
+        "message": "Tests: Release the metadata snapshot after teardown.\n\nRestore the original assertion diff when a test fails in a separate PHPUnit process.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16689\n\nFollow-up to r65126.\n\nProps hrithikd, gaft, rcwpdev, lucatume.\nSee #67006.\n",
+        "date": "2026-12-17T14:56:17.606383Z",
+        "files": [
+            "/trunk/tests/phpunit/includes/abstract-testcase.php"
+        ]
+    },
+    {
         "id": 66050,
         "author": "cbravobernal",
         "message": "Administration: Fix the failed-install notice in plugin cards.\n\nWhen a plugin fails to install or update on the Add Plugins screen, the error notice in its card still used styles from before [66035]: a gray line above it, extra left padding, and no space below it. It now uses the same margins as the dependency notice in the same position.\n\nNotices now also use `text-wrap: pretty`, so their last line is not a single word.\n\nFollow-up to [66035].\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16898.\n\nProps joen, mukesh27, cbravobernal.\nFixes #66777.\n",
