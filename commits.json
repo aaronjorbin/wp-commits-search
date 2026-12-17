@@ -1,5 +1,28 @@
 [
     {
+        "id": 66067,
+        "author": "jorgefilipecosta",
+        "message": "Options, Meta APIs: Register defaults for six core settings.\n\n`date_format`, `time_format`, `start_of_week`, `show_on_front`, `default_ping_status` and `default_comment_status` are now registered with the default that `populate_options()` uses on a new site. `core/settings-get` and the settings endpoint return these defaults when no value is stored, and a `null` value in `core/settings-update` stores the default instead of being refused or deleting the option.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16386.\nFollow-up to r65861.\n\nProps jorgefilipecosta, gziolo.\nFixes #66901.",
+        "date": "2026-12-17T22:02:58.333667Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-settings.php",
+            "/trunk/src/wp-includes/option.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreSettingsGetAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreSettingsUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-settings-controller.php"
+        ]
+    },
+    {
+        "id": 66066,
+        "author": "swissspidy",
+        "message": "HTTP API: Use unique file names for `Content-Disposition` downloads.\n\nSince r51939, `download_url()` renamed the downloaded file to the exact file name from the `Content-Disposition` header in the temporary directory. Downloads with the same file name could therefore overwrite each other, a failed rename could delete an unrelated file at that path, and long file names were not shortened. The file name is now passed through `wp_tempnam()`, as originally intended in #38231, so each download gets a unique file name based on it. A response with more than one `Content-Disposition` header also no longer causes a fatal error.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16928\n\nFollow-up to r51939, r52734.\n\nProps siliconforks, pmbaldha, swissspidy.\nFixes #60788. See #38231, #55109.",
+        "date": "2026-12-17T21:16:14.551778Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/file.php",
+            "/trunk/tests/phpunit/tests/admin/includesFile.php"
+        ]
+    },
+    {
         "id": 66065,
         "author": "jorgefilipecosta",
         "message": "Abilities API: Insert hooked blocks into the raw content of `core/content-query`.\n\n`core/content-query` now returns the blocks hooked through Block Hooks in `content.raw` and lists them in the `metadata.ignoredHookedBlocks` of each anchor block. `core/content-update` records the hooked blocks as ignored when it writes the content, on their anchor blocks or, for blocks hooked as the first or last child, in the `_wp_ignored_hooked_blocks` post meta, so a hooked block kept in the content renders once and one removed from it stays removed.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16287.\nFollow-up to r65983.\n\nProps jorgefilipecosta, priethor, gziolo.\nFixes #66847.",
