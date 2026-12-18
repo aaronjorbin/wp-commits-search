@@ -1,5 +1,20 @@
 [
     {
+        "id": 66075,
+        "author": "gziolo",
+        "message": "Abilities API: Improve descriptions and tests of the content abilities\n\nThe descriptions of `core/content-query`, `core/content-create`, `core/content-update` and `core/content-delete` now list the exposed types and say more about what each call does, including when a `date` change publishes or schedules an item, and that only the ID is returned when the saved item cannot be read. The shared item schema says \"item\" and \"type\" instead of \"post\" and \"post type\".\n\nThe capability matrix tests of the write abilities now check one outcome per test, and the `core/content-query` tests are renamed to `Abilities_Api_WpAbilitiesContentQuery_Test`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16738.\nFollow-up to r65983.\n\nProps gziolo.\nFixes #66706.\n",
+        "date": "2026-12-18T15:07:07.778643Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesContentQuery_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-existing-post-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentCreateAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentDeleteAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentUpdateAbility.php"
+        ]
+    },
+    {
         "id": 66074,
         "author": "gziolo",
         "message": "Tests: Cover rows that are not users in `core/users-query`\n\nAdds a test for a `pre_get_users` callback that changes the `fields` of the user query, so it returns user IDs or raw columns instead of users. Such rows are skipped, and the query returns no items instead of failing.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16941.\n\nProps hmbashar, lancewillett.\nFixes #66549.\n",
