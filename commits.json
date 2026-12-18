@@ -1,5 +1,32 @@
 [
     {
+        "id": 66077,
+        "author": "lancewillett",
+        "message": "Tests: Document how to preserve the REST API fixture.\n\nExplain where to set the environment flag in local and Docker PHPUnit runs. The REST API schema assertions still run.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16933\n\nFollow-up to r66052.\n\nProps lucatume.\nSee #66757.\n",
+        "date": "2026-12-18T16:43:48.153434Z",
+        "files": [
+            "/trunk/tests/phpunit/README.md"
+        ]
+    },
+    {
+        "id": 66076,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Add the `core/term-create`, `core/term-update` and `core/term-delete` abilities.\n\nAdd `core/term-create`, `core/term-update` and `core/term-delete` abilities to the `content` category. They write one term of a taxonomy registered with `show_in_abilities`. Create and update take `name`, `slug`, `description` and `parent` in `data`, check them before anything is saved, and return the term in the shape of a `core/terms-query` item. Update changes only the attributes it is given. Delete requires `permanent` to be true, since terms have no Trash, and refuses the default term. Each ability requires a logged-in user who can create, edit or delete the term.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16409.\nFollow-up to r66028.\n\nProps jorgefilipecosta, gziolo, priethor.\nFixes #66743.",
+        "date": "2026-12-18T16:24:41.222168Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-terms.php",
+            "/trunk/src/wp-includes/abilities.php",
+            "/trunk/src/wp-includes/class-wp-taxonomy.php",
+            "/trunk/src/wp-includes/taxonomy.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-terms-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreTermCreateAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreTermDeleteAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreTermUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreTermsQueryAbility.php",
+            "/trunk/tests/phpunit/tests/rest-api/wpRestAbilitiesTermsController.php"
+        ]
+    },
+    {
         "id": 66075,
         "author": "gziolo",
         "message": "Abilities API: Improve descriptions and tests of the content abilities\n\nThe descriptions of `core/content-query`, `core/content-create`, `core/content-update` and `core/content-delete` now list the exposed types and say more about what each call does, including when a `date` change publishes or schedules an item, and that only the ID is returned when the saved item cannot be read. The shared item schema says \"item\" and \"type\" instead of \"post\" and \"post type\".\n\nThe capability matrix tests of the write abilities now check one outcome per test, and the `core/content-query` tests are renamed to `Abilities_Api_WpAbilitiesContentQuery_Test`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16738.\nFollow-up to r65983.\n\nProps gziolo.\nFixes #66706.\n",
