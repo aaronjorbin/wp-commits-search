@@ -1,5 +1,17 @@
 [
     {
+        "id": 66068,
+        "author": "SergeyBiryukov",
+        "message": "Icons: Filter by collection before loading icon content.\n\n`GET /wp/v2/icons?collection=foo` loads the content of every registered icon, in every collection. It filters by collection only after that.\n\n`WP_REST_Icons_Controller::get_items()` calls `WP_Icons_Registry::get_registered_icons( $search )`. This method reads and sanitizes the SVG of each icon: `file_get_contents()` and `wp_kses()`. Then the controller drops all icons outside the requested collection.\n\nSo the cost grows with all icons on the site, not with the requested icons.\n\nThis commit introduces a new method `WP_Icons_Registry::get_registered_icons_by_collection( $collection, $search = '' )` that skips other collections before their content is loaded.\n\n`WP_REST_Icons_Controller::get_items()` calls it when a collection is requested. `::get_registered_icons()` keeps its signature, because the Gutenberg plugin overrides it.\n\nWith 15,000 icons registered by `file_path`, `GET /wp/v2/icons?collection=small` (50 icons) drops from 2,063 ms to 11 ms. The response is unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16926.\n\nFollow-up to r61674, r62748, r63625, r64224.\n\nProps Benjamin_Zekavica.\nFixes #67106.",
+        "date": "2026-12-17T23:52:38.299356Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-icons-registry.php",
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php",
+            "/trunk/tests/phpunit/tests/icons/Icons_WpIconsRegistry_Test.php",
+            "/trunk/tests/phpunit/tests/icons/Rest_WpRestIconsController_Test.php"
+        ]
+    },
+    {
         "id": 66067,
         "author": "jorgefilipecosta",
         "message": "Options, Meta APIs: Register defaults for six core settings.\n\n`date_format`, `time_format`, `start_of_week`, `show_on_front`, `default_ping_status` and `default_comment_status` are now registered with the default that `populate_options()` uses on a new site. `core/settings-get` and the settings endpoint return these defaults when no value is stored, and a `null` value in `core/settings-update` stores the default instead of being refused or deleting the option.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16386.\nFollow-up to r65861.\n\nProps jorgefilipecosta, gziolo.\nFixes #66901.",
