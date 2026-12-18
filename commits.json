@@ -1,5 +1,34 @@
 [
     {
+        "id": 66074,
+        "author": "gziolo",
+        "message": "Tests: Cover rows that are not users in `core/users-query`\n\nAdds a test for a `pre_get_users` callback that changes the `fields` of the user query, so it returns user IDs or raw columns instead of users. Such rows are skipped, and the query returns no items instead of failing.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16941.\n\nProps hmbashar, lancewillett.\nFixes #66549.\n",
+        "date": "2026-12-18T12:05:53.171310Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUsers_Test.php"
+        ]
+    },
+    {
+        "id": 66073,
+        "author": "gziolo",
+        "message": "Abilities API: Share the input helpers of the user and content abilities\n\nThe user, content, terms and media abilities now read their input with shared helpers in `WP_Abilities_Utils`, instead of their own copies. `parse_filter_int()` also rejects whole numbers that a float cannot hold exactly, from 2 ** 53 up, and on 32-bit PHP beyond the integer range.\n\n`core/content-query`, `core/content-create`, `core/content-update`, `core/terms-query` and `core/media-query` now declare the `default` of `fields` in their input schema, like the user abilities. The results do not change.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16817.\nFollow-up to r66011, r66027, r66028, r66031, r66054.\n\nProps gziolo.\nFixes #67057.\n",
+        "date": "2026-12-18T11:42:34.215830Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-media.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-terms.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-users.php",
+            "/trunk/src/wp-includes/abilities-api/class-wp-abilities-utils.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUsers_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/Abilities_Api_WpAbilitiesUtils_Test.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-existing-post-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-media-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-terms-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreTermsQueryAbility.php"
+        ]
+    },
+    {
         "id": 66072,
         "author": "gziolo",
         "message": "Tests: Cover inherited parents in the `core/content-query` read check\n\nAdds tests for two cases where the read check walks the parents of a post in the `inherit` status. A post whose parents loop back to it is denied, and the check ends. A post whose parent is of a post type that is not exposed to abilities is denied, even when that parent is publicly viewable.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16940.\n\nProps hmbashar, lancewillett.\nSee #66549.\n",
