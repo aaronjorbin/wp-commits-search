@@ -1,5 +1,14 @@
 [
     {
+        "id": 66070,
+        "author": "wildworks",
+        "message": "Administration: Fix sort indicators in high contrast mode.\n\nIn forced colors mode, both sorting arrows in list table headers are now fully visible, and the active one is shown in the link color.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16765\n\nProps harshalwp, iamchitti, therssoftware, wildworks.\nFixes #67045.",
+        "date": "2026-12-18T01:15:26.597135Z",
+        "files": [
+            "/trunk/src/wp-admin/css/list-tables.css"
+        ]
+    },
+    {
         "id": 66069,
         "author": "lancewillett",
         "message": "Tests: Honor the loopback opt-in in parallel HTTP tests.\n\nSkip on a failed loopback bind when `WP_TESTS_SKIP_HTTP_LOOPBACK` is set. Report the bind error otherwise.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16932\n\nFollow-up to r66060.\n\nProps verygoode, swissspidy.\nFixes #67108.\n",
