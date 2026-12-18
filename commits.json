@@ -1,5 +1,23 @@
 [
     {
+        "id": 66072,
+        "author": "gziolo",
+        "message": "Tests: Cover inherited parents in the `core/content-query` read check\n\nAdds tests for two cases where the read check walks the parents of a post in the `inherit` status. A post whose parents loop back to it is denied, and the check ends. A post whose parent is of a post type that is not exposed to abilities is denied, even when that parent is publicly viewable.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16940.\n\nProps hmbashar, lancewillett.\nSee #66549.\n",
+        "date": "2026-12-18T10:42:55.962148Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentAbility.php"
+        ]
+    },
+    {
+        "id": 66071,
+        "author": "gziolo",
+        "message": "Tests: Cover validation and permission failures in `WP_Ability::execute()`\n\nAdds tests for four failure paths in `execute()`. A permission callback that returns a `WP_Error` or throws gives the caller only a generic permission error, and the reason goes to `_doing_it_wrong()`. Input without an input schema, input that the `wp_ability_validate_input` filter rejects with `false`, and an execute callback that cannot be called all return an error before any callback runs.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16914.\n\nProps hmbashar, lancewillett.\nSee #66549.\n",
+        "date": "2026-12-18T10:25:40.229273Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/abilities-api/wpAbility.php"
+        ]
+    },
+    {
         "id": 66070,
         "author": "wildworks",
         "message": "Administration: Fix sort indicators in high contrast mode.\n\nIn forced colors mode, both sorting arrows in list table headers are now fully visible, and the active one is shown in the link color.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16765\n\nProps harshalwp, iamchitti, therssoftware, wildworks.\nFixes #67045.",
