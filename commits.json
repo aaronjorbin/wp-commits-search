@@ -1,5 +1,14 @@
 [
     {
+        "id": 66089,
+        "author": "SergeyBiryukov",
+        "message": "Administration: Let At a Glance icons follow the system colors in forced colors mode.\n\nThe At a Glance icons on the Dashboard are inline SVGs since #66347, and `dashboard.css` sets `color: #646970` (and `#d63638` for warnings) directly on them. SVG elements keep an explicitly set color in forced colors mode, so the icons stayed gray or red while the link text next to them switched to the system colors.\n\nThis adds a `@media (forced-colors: active)` rule so the icons inherit the parent color. The warning selector is included because it is more specific than the others.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16973.\n\nFollow-up to r64799.\n\nProps aryanjasala.\nFixes #67132.",
+        "date": "2026-12-19T21:03:02.191815Z",
+        "files": [
+            "/trunk/src/wp-admin/css/dashboard.css"
+        ]
+    },
+    {
         "id": 66088,
         "author": "swissspidy",
         "message": "HTTP API: Keep the file extension of `Content-Disposition` downloads.\n\nSince r66066, `download_url()` passes the `Content-Disposition` file name through `wp_tempnam()`, which replaces its extension with `.tmp`. The file was then renamed based on the `Content-Type` header, so a generic type such as `application/octet-stream` gave it the wrong extension, and a file sent without a `Content-Type` kept `.tmp`. The extension from the `Content-Disposition` file name is now kept when it is an allowed file type, and the `Content-Type` header is only used otherwise.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16965\n\nFollow-up to r66066.\n\nProps aryanjasala, swissspidy.\nFixes #60788.",
