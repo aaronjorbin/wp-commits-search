@@ -1,5 +1,25 @@
 [
     {
+        "id": 66088,
+        "author": "swissspidy",
+        "message": "HTTP API: Keep the file extension of `Content-Disposition` downloads.\n\nSince r66066, `download_url()` passes the `Content-Disposition` file name through `wp_tempnam()`, which replaces its extension with `.tmp`. The file was then renamed based on the `Content-Type` header, so a generic type such as `application/octet-stream` gave it the wrong extension, and a file sent without a `Content-Type` kept `.tmp`. The extension from the `Content-Disposition` file name is now kept when it is an allowed file type, and the `Content-Type` header is only used otherwise.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16965\n\nFollow-up to r66066.\n\nProps aryanjasala, swissspidy.\nFixes #60788.",
+        "date": "2026-12-19T17:56:05.210423Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/file.php",
+            "/trunk/tests/phpunit/tests/admin/includesFile.php"
+        ]
+    },
+    {
+        "id": 66087,
+        "author": "swissspidy",
+        "message": "HTTP API: Ignore repeated `Content-Type` headers in `download_url()`.\n\nWhen a response sends the `Content-Type` header more than once, `wp_remote_retrieve_header()` returns an array, which `download_url()` then used as an array key, causing a fatal error on PHP 8. Since r66066, downloads with a `Content-Disposition` file name also reach this code. The header is now only used when it is a non-empty string, like the `Content-Disposition` header.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16936\n\nFollow-up to r66066.\n\nProps mukesh27, swissspidy, therssoftware.\nSee #60788.",
+        "date": "2026-12-19T17:12:42.269470Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/file.php",
+            "/trunk/tests/phpunit/tests/admin/includesFile.php"
+        ]
+    },
+    {
         "id": 66086,
         "author": "westonruter",
         "message": "Code Quality: Rename the remaining CamelCase type aliases.\n\nCore's PHPStan type aliases are named in Snake_Case, so the callback aliases of `WP_Block_Supports` and the directory listing alias of `WP_Filesystem_Base` are renamed to match. The inline annotation in `WP_Filesystem_ftpsockets::dirlist()` that uses the listing alias now uses `@phpstan-var`, as other inline types using a `@phpstan-type` alias do. The aliases in the bundled `php-ai-client` library are left as they are, since it is third-party code.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16974.\nFollow-up to r62450, r62637, r66085.\n\nSee #66739.\n",
