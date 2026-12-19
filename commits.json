@@ -1,5 +1,16 @@
 [
     {
+        "id": 66084,
+        "author": "SergeyBiryukov",
+        "message": "Formatting: Accept `PHP_INT_MAX` as the number of words in `wp_trim_words()`.\n\n`wp_trim_words()` asks for `$num_words + 1` words, which turns `PHP_INT_MAX` into a float and throws a `TypeError` in `preg_split()` or `array_slice()`. Since r65918, `GET /wp/v2/posts?excerpt_length=9223372036854775807` triggers it without logging in.\n\nThis change caps the number of words at `PHP_INT_MAX - 1`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16971.\n\nFollow-up to r65918.\n\nProps aryanjasala.\nFixes #67129.",
+        "date": "2026-12-18T23:21:04.111793Z",
+        "files": [
+            "/trunk/src/wp-includes/formatting.php",
+            "/trunk/tests/phpunit/tests/formatting/wpTrimWords.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-posts-controller.php"
+        ]
+    },
+    {
         "id": 66083,
         "author": "lancewillett",
         "message": "Tests: Enable five previously undiscovered tests.\n\nRun the script tag, font collection, and post meta revision tests under PHPUnit. Remove the dormant password rehash test because the existing auth tests cover the same cases.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16921\n\nProps tawsifahmed.\nSee #66757.\n",
