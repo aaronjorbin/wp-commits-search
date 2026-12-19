@@ -1,5 +1,19 @@
 [
     {
+        "id": 66086,
+        "author": "westonruter",
+        "message": "Code Quality: Rename the remaining CamelCase type aliases.\n\nCore's PHPStan type aliases are named in Snake_Case, so the callback aliases of `WP_Block_Supports` and the directory listing alias of `WP_Filesystem_Base` are renamed to match. The inline annotation in `WP_Filesystem_ftpsockets::dirlist()` that uses the listing alias now uses `@phpstan-var`, as other inline types using a `@phpstan-type` alias do. The aliases in the bundled `php-ai-client` library are left as they are, since it is third-party code.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16974.\nFollow-up to r62450, r62637, r66085.\n\nSee #66739.\n",
+        "date": "2026-12-19T05:15:29.831465Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-wp-filesystem-base.php",
+            "/trunk/src/wp-admin/includes/class-wp-filesystem-direct.php",
+            "/trunk/src/wp-admin/includes/class-wp-filesystem-ftpext.php",
+            "/trunk/src/wp-admin/includes/class-wp-filesystem-ftpsockets.php",
+            "/trunk/src/wp-admin/includes/class-wp-filesystem-ssh2.php",
+            "/trunk/src/wp-includes/class-wp-block-supports.php"
+        ]
+    },
+    {
         "id": 66085,
         "author": "westonruter",
         "message": "Code Quality: Import class array shapes into functions.\n\nSince the update to PHPStan 2.4.0, a type alias declared on a class can be imported into a function's docblock. Before, functions either repeated a class's shape in full or fell back to `array<string, mixed>`, so every key read from an `ARRAY_A` result might be missing and every value was `mixed`. The array shapes of `WP_Comment` and `WP_Post` are now used by the functions that return their `ARRAY_A` output, and `WP_Term`, `WP_User`, and `WP_Site` gain shapes of their own for the same purpose. Shapes that were repeated for the connector helpers and the script `$args` are now imported from `WP_Connector_Registry` and `WP_Scripts`, and the script module functions gain shapes for their dependencies and args, which were documented too loosely for invalid `import` and `fetchpriority` values to be reported.\n\nThe extra keys of these shapes are typed as `...<string, mixed>`, since they can only be dynamic property names. `WP_User::to_array()` keeps a union with the empty array and the array holding only an `ID` of 0 that it returns for a user that does not exist, such as the logged-out user. Where a newly known numeric string was passed as a user ID, in `wp_update_comment()` and the XML-RPC server, it is now cast to an integer, as `get_userdata()` already does, so behavior is unchanged. Bookmarks are left out, since typing their `stdClass` rows would take a shape repeated in each function until an alias can be imported from a function.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16889.\nFollow-up to r61943, r61983, r62368, r62717, r62822, r63941, r64756, r66063.\n\nSee #66739.\n",
