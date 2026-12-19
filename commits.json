@@ -1,5 +1,34 @@
 [
     {
+        "id": 66085,
+        "author": "westonruter",
+        "message": "Code Quality: Import class array shapes into functions.\n\nSince the update to PHPStan 2.4.0, a type alias declared on a class can be imported into a function's docblock. Before, functions either repeated a class's shape in full or fell back to `array<string, mixed>`, so every key read from an `ARRAY_A` result might be missing and every value was `mixed`. The array shapes of `WP_Comment` and `WP_Post` are now used by the functions that return their `ARRAY_A` output, and `WP_Term`, `WP_User`, and `WP_Site` gain shapes of their own for the same purpose. Shapes that were repeated for the connector helpers and the script `$args` are now imported from `WP_Connector_Registry` and `WP_Scripts`, and the script module functions gain shapes for their dependencies and args, which were documented too loosely for invalid `import` and `fetchpriority` values to be reported.\n\nThe extra keys of these shapes are typed as `...<string, mixed>`, since they can only be dynamic property names. `WP_User::to_array()` keeps a union with the empty array and the array holding only an `ID` of 0 that it returns for a user that does not exist, such as the logged-out user. Where a newly known numeric string was passed as a user ID, in `wp_update_comment()` and the XML-RPC server, it is now cast to an integer, as `get_userdata()` already does, so behavior is unchanged. Bookmarks are left out, since typing their `stdClass` rows would take a shape repeated in each function until an alias can be imported from a function.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16889.\nFollow-up to r61943, r61983, r62368, r62717, r62822, r63941, r64756, r66063.\n\nSee #66739.\n",
+        "date": "2026-12-19T04:44:10.693856Z",
+        "files": [
+            "/trunk/src/wp-includes/category.php",
+            "/trunk/src/wp-includes/class-wp-comment.php",
+            "/trunk/src/wp-includes/class-wp-post.php",
+            "/trunk/src/wp-includes/class-wp-script-modules.php",
+            "/trunk/src/wp-includes/class-wp-scripts.php",
+            "/trunk/src/wp-includes/class-wp-site.php",
+            "/trunk/src/wp-includes/class-wp-term.php",
+            "/trunk/src/wp-includes/class-wp-user.php",
+            "/trunk/src/wp-includes/class-wp-xmlrpc-server.php",
+            "/trunk/src/wp-includes/comment.php",
+            "/trunk/src/wp-includes/connectors.php",
+            "/trunk/src/wp-includes/deprecated.php",
+            "/trunk/src/wp-includes/functions.wp-scripts.php",
+            "/trunk/src/wp-includes/ms-deprecated.php",
+            "/trunk/src/wp-includes/post.php",
+            "/trunk/src/wp-includes/revision.php",
+            "/trunk/src/wp-includes/script-modules.php",
+            "/trunk/src/wp-includes/taxonomy.php",
+            "/trunk/tests/phpstan/base.neon",
+            "/trunk/tests/phpstan/baselines/argument.type.neon",
+            "/trunk/tests/phpunit/tests/dependencies/scripts.php"
+        ]
+    },
+    {
         "id": 66084,
         "author": "SergeyBiryukov",
         "message": "Formatting: Accept `PHP_INT_MAX` as the number of words in `wp_trim_words()`.\n\n`wp_trim_words()` asks for `$num_words + 1` words, which turns `PHP_INT_MAX` into a float and throws a `TypeError` in `preg_split()` or `array_slice()`. Since r65918, `GET /wp/v2/posts?excerpt_length=9223372036854775807` triggers it without logging in.\n\nThis change caps the number of words at `PHP_INT_MAX - 1`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16971.\n\nFollow-up to r65918.\n\nProps aryanjasala.\nFixes #67129.",
