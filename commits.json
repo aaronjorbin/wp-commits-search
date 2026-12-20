@@ -1,5 +1,15 @@
 [
     {
+        "id": 66092,
+        "author": "SergeyBiryukov",
+        "message": "Upgrade/Install: Clarify the automatic update message for an update check.\n\nThe Updates screen says `Automatic update scheduled in %s`. At that time, WordPress only checks for an update. During a staged rollout, the message can repeat for a while without an update getting installed.\n\nThis commit changes the text to `Automatic update check scheduled in %s`, to make the message more accurate.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16962.\n\nFollow-up to r47835, r48147, r48202, r64586.\n\nProps sainathpoojary, paulschreiber, jorbin, SergeyBiryukov.\nFixes #67036.",
+        "date": "2026-12-20T19:58:13.200292Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/update.php",
+            "/trunk/tests/phpunit/tests/admin/includes/update/Admin_Includes_Update_WpGetAutoUpdateMessage_Test.php"
+        ]
+    },
+    {
         "id": 66091,
         "author": "westonruter",
         "message": "Code Quality: Correct the return type of `update_meta_cache()`.\n\nSince r43982 the `update_{$meta_type}_metadata_cache` filter can short-circuit the function, which then returns a boolean, so `true` is now documented alongside the array and `false`. The values of the cache are left as `mixed`, since the `meta_value` column is nullable, and an object cache may return values of other types. The multiple cache getters now tie the keys of their result to the keys passed in, so that the object IDs keying the metadata cache are known to be integers.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16453.\nFollow-up to r43982, r47938, r60697.\n\nProps hmbashar, westonruter.\nSee #66739.\n",
