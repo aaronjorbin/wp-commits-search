@@ -1,5 +1,15 @@
 [
     {
+        "id": 66093,
+        "author": "SergeyBiryukov",
+        "message": "Code Modernization: Use `clamp()` to constrain the editor height.\n\nUse `clamp()` to keep the `editor_height` setting in `_WP_Editors::parse_settings()` between 50 and 5000 pixels, in place of the `if`/`elseif` check. The result is the same for every value.\n\nThis also adds tests for the limits, which had no coverage. They cover the requested editor height and the height saved in the user settings for the content editor.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/13461.\n\nFollow-up to r62719, which added the `clamp()` polyfill.\n\nProps mukesh27.\nFixes #67141.",
+        "date": "2026-12-21T12:37:47.413900Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-editor.php",
+            "/trunk/tests/phpunit/tests/editor/wpEditors.php"
+        ]
+    },
+    {
         "id": 66092,
         "author": "SergeyBiryukov",
         "message": "Upgrade/Install: Clarify the automatic update message for an update check.\n\nThe Updates screen says `Automatic update scheduled in %s`. At that time, WordPress only checks for an update. During a staged rollout, the message can repeat for a while without an update getting installed.\n\nThis commit changes the text to `Automatic update check scheduled in %s`, to make the message more accurate.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16962.\n\nFollow-up to r47835, r48147, r48202, r64586.\n\nProps sainathpoojary, paulschreiber, jorbin, SergeyBiryukov.\nFixes #67036.",
