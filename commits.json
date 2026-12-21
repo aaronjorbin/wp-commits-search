@@ -1,5 +1,17 @@
 [
     {
+        "id": 66099,
+        "author": "swissspidy",
+        "message": "Upgrade/Install: Fix output buffer leaks in `Automatic_Upgrader_Skin`.\n\n`Automatic_Upgrader_Skin::error()` called `header()`, which opened an output buffer that was never closed. This left a buffer open on every error, and any output from before the error was not captured as an upgrade message. Since the skin stores feedback instead of printing it, `error()` no longer opens a buffer. `footer()` now only closes a buffer that `header()` opened, so it never closes the caller's own buffer.\n\nAdditionally, `Language_Pack_Upgrader::bulk_upgrade()` now calls `footer()` before returning an error when the languages directory cannot be created.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16953\n\nProps swissspidy, mukesh27, therssoftware.\nFixes #67120.",
+        "date": "2026-12-21T22:53:09.977778Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-automatic-upgrader-skin.php",
+            "/trunk/src/wp-admin/includes/class-language-pack-upgrader.php",
+            "/trunk/tests/phpunit/tests/admin/Admin_AutomaticUpgraderSkin_Test.php",
+            "/trunk/tests/phpunit/tests/admin/languagePackUpgrader.php"
+        ]
+    },
+    {
         "id": 66098,
         "author": "jorgefilipecosta",
         "message": "Posts, Post Types: Clear the trash meta when a post leaves the Trash through a save.\n\nWhen a post moves out of the Trash through `wp_insert_post()` instead of `wp_untrash_post()`, its `_wp_trash_meta_status` and `_wp_trash_meta_time` meta are now deleted and the comments trashed with it are restored. `wp_trash_post()` and `wp_trash_post_comments()` use `update_post_meta()`, so a post trashed again keeps one value and is not deleted early. `wp_scheduled_delete()` restores the comments of a post that already left the Trash when it deletes its trash meta.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16214.\nFollow-up to r65983.\n\nProps jorgefilipecosta, priethor, mukesh27.\nFixes #66809.",
