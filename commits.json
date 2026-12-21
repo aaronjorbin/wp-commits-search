@@ -1,5 +1,22 @@
 [
     {
+        "id": 66094,
+        "author": "westonruter",
+        "message": "Code Quality: Use recursive PHPStan types for parsed blocks.\n\nSince PHPStan 2.4 a type alias can refer to itself, so nested structures that had to stop at `mixed[]` are now typed to any depth: a parsed block with its inner blocks, the JSON value of a block attribute, and a directory entry of `WP_Filesystem_Base` with its files. The new `Parsed_Block` alias is left open, since filters add keys to parsed blocks, and its `attrs` include `null`, which the parser sets when they are not valid JSON. The parsed blocks and their inner blocks and inner content are lists, since the parser only appends to them and their consumers read them by position.\n\nThe documented types of `filter_block_kses()` and `filter_block_kses_value()` are corrected as well: the former receives and returns the array form of a block rather than a `WP_Block_Parser_Block`, and the latter passes attribute values of any JSON type through. Two baseline entries are added for errors that were already reported on `mixed` at a higher rule level and now name the attribute type.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16983.\nFollow-up to r46896, r58084, r62637, r66063.\n\nSee #66739.\n",
+        "date": "2026-12-21T20:24:03.768382Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-wp-filesystem-base.php",
+            "/trunk/src/wp-includes/blocks.php",
+            "/trunk/src/wp-includes/class-wp-block-parser-block.php",
+            "/trunk/src/wp-includes/class-wp-block-parser.php",
+            "/trunk/src/wp-includes/class-wp-block-processor.php",
+            "/trunk/src/wp-includes/class-wp-block.php",
+            "/trunk/tests/phpstan/baselines/argument.type.neon",
+            "/trunk/tests/phpstan/baselines/parameterByRef.type.neon",
+            "/trunk/tests/phpstan/baselines/return.type.neon"
+        ]
+    },
+    {
         "id": 66093,
         "author": "SergeyBiryukov",
         "message": "Code Modernization: Use `clamp()` to constrain the editor height.\n\nUse `clamp()` to keep the `editor_height` setting in `_WP_Editors::parse_settings()` between 50 and 5000 pixels, in place of the `if`/`elseif` check. The result is the same for every value.\n\nThis also adds tests for the limits, which had no coverage. They cover the requested editor height and the height saved in the user settings for the content editor.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/13461.\n\nFollow-up to r62719, which added the `clamp()` polyfill.\n\nProps mukesh27.\nFixes #67141.",
