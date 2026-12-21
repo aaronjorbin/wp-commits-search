@@ -1,5 +1,52 @@
 [
     {
+        "id": 66098,
+        "author": "jorgefilipecosta",
+        "message": "Posts, Post Types: Clear the trash meta when a post leaves the Trash through a save.\n\nWhen a post moves out of the Trash through `wp_insert_post()` instead of `wp_untrash_post()`, its `_wp_trash_meta_status` and `_wp_trash_meta_time` meta are now deleted and the comments trashed with it are restored. `wp_trash_post()` and `wp_trash_post_comments()` use `update_post_meta()`, so a post trashed again keeps one value and is not deleted early. `wp_scheduled_delete()` restores the comments of a post that already left the Trash when it deletes its trash meta.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16214.\nFollow-up to r65983.\n\nProps jorgefilipecosta, priethor, mukesh27.\nFixes #66809.",
+        "date": "2026-12-21T21:29:38.320930Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/src/wp-includes/functions.php",
+            "/trunk/src/wp-includes/post.php",
+            "/trunk/tests/phpunit/tests/functions/Functions_WpScheduledDelete_Test.php",
+            "/trunk/tests/phpunit/tests/post/wpInsertPost.php",
+            "/trunk/tests/phpunit/tests/post/wpTrashPost.php",
+            "/trunk/tests/phpunit/tests/post/wpUntrashPost.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-posts-controller.php"
+        ]
+    },
+    {
+        "id": 66097,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Take the author of `core/content-create` and `core/content-update` as an object.\n\nThe `data.author` input of `core/content-create` and `core/content-update` is now an object with only a required `id`, the `id` the `author` field of an item returns, instead of a plain user ID. An author that cannot be saved is reported on `data[author][id]`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16923.\nFollow-up to r65983.\n\nProps jorgefilipecosta, priethor.\nSee #66706.",
+        "date": "2026-12-21T21:21:52.708540Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-content.php",
+            "/trunk/tests/phpunit/tests/abilities-api/testcase-content-write-ability.php",
+            "/trunk/tests/phpunit/tests/abilities-api/trait-content-data-write-tests.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentCreateAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreContentUpdateAbility.php"
+        ]
+    },
+    {
+        "id": 66096,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Test more reusable workflow callers on old branches.\n\nDispatch workflow lint on 6.8 and later, and JavaScript type checking and PHPStan on 7.0 and later. These release branches call the reusable workflows from trunk and support manual dispatch.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16960\n\nProps desrosj, lucatume, faisalahammad.\nSee #66048.\n",
+        "date": "2026-12-21T21:20:13.058766Z",
+        "files": [
+            "/trunk/.github/workflows/test-old-branches.yml"
+        ]
+    },
+    {
+        "id": 66095,
+        "author": "lancewillett",
+        "message": "Tests: Group the REST client fixture generator with asset-dependent tests.\n\nThe fixture generator needs the built `wp-embed.js`. With `--exclude-group assets`, unbuilt checkouts can skip the generator and still run the REST schema test.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16868\n\nProps shanerounce, lucatume.\nSee #66755.\n",
+        "date": "2026-12-21T21:18:32.267427Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/rest-api/rest-schema-setup.php"
+        ]
+    },
+    {
         "id": 66094,
         "author": "westonruter",
         "message": "Code Quality: Use recursive PHPStan types for parsed blocks.\n\nSince PHPStan 2.4 a type alias can refer to itself, so nested structures that had to stop at `mixed[]` are now typed to any depth: a parsed block with its inner blocks, the JSON value of a block attribute, and a directory entry of `WP_Filesystem_Base` with its files. The new `Parsed_Block` alias is left open, since filters add keys to parsed blocks, and its `attrs` include `null`, which the parser sets when they are not valid JSON. The parsed blocks and their inner blocks and inner content are lists, since the parser only appends to them and their consumers read them by position.\n\nThe documented types of `filter_block_kses()` and `filter_block_kses_value()` are corrected as well: the former receives and returns the array form of a block rather than a `WP_Block_Parser_Block`, and the latter passes attribute values of any JSON type through. Two baseline entries are added for errors that were already reported on `mixed` at a higher rule level and now name the attribute type.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16983.\nFollow-up to r46896, r58084, r62637, r66063.\n\nSee #66739.\n",
