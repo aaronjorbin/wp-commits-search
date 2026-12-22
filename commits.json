@@ -1,5 +1,19 @@
 [
     {
+        "id": 66101,
+        "author": "westonruter",
+        "message": "Code Quality: Resolve the `binaryOp.invalid` PHPStan errors.\n\nPHPStan reports `binaryOp.invalid` for arithmetic on a value that may not be a number. None of the four errors was a false positive, and two of them could cause a fatal error on PHP 8:\n\n* In `get_page_of_comment()`, a `get_page_of_comment_query_args` filter callback that turned off `count` made the query return an array, to which 1 was then added. The page number can only be calculated from a count, so `count` is now always set to `true` after the filter runs and is documented as such. Any other query args returned by the filter still apply.\n* In `check_password_reset_key()`, a corrupted key with a non-numeric request time caused a `TypeError` when the expiration duration was added to it. Such a key is now rejected with the existing `invalid_key` error. This also applies to a request time that only starts with digits, which was previously accepted with a PHP warning.\n\nThe other two errors were in Twenty Twenty, where the custom logo dimensions were passed through `esc_attr()` and so became strings before being halved. They are already integers and are only output after the division, so the escaping was unnecessary. This empties the baseline, so it is removed.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15451.\nFollow-up to r33019, r46271, r48133, r63020.\n\nProps mukesh27, westonruter.\nSee #66739.\n",
+        "date": "2026-12-22T03:52:07.317451Z",
+        "files": [
+            "/trunk/src/wp-content/themes/twentytwenty/functions.php",
+            "/trunk/src/wp-includes/comment.php",
+            "/trunk/src/wp-includes/user.php",
+            "/trunk/tests/phpstan/baselines/binaryOp.invalid.neon",
+            "/trunk/tests/phpunit/tests/auth.php",
+            "/trunk/tests/phpunit/tests/comment/Comment_GetPageOfComment_Test.php"
+        ]
+    },
+    {
         "id": 66100,
         "author": "westonruter",
         "message": "Code Quality: Document integer keys for `wp_array_slice_assoc()`.\n\nIn r63511 the function was documented as only accepting string keys, both in the array and in the list of keys to extract. It merely looks up the requested keys, however, and its tests have passed integers since they were added in r45371. The narrower type caused PHPStan to report callers which pass an array whose keys are unknown. String keys are now covered by the tests as well, both alone and mixed with integers.\n\nThe `$query_vars` and `$query_var_defaults` properties are also now typed consistently in the comment, site, term, and network query classes, which pass them to this function. Since `$query_vars` is assigned from `wp_parse_args()`, which as of r63522 does not promise string keys to static analysis, neither does the property.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17011.\nFollow-up to r45371, r63511, r63522.\n\nSee #66739.\n",
