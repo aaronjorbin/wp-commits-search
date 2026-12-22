@@ -1,5 +1,16 @@
 [
     {
+        "id": 66108,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Count every listed term when empty terms are hidden.\n\nWith `hide_empty` on a hierarchical taxonomy, the terms endpoint lists an empty term that has a descendant in use, but `X-WP-Total` and `X-WP-TotalPages` did not count it, so a client paging by those headers missed terms. `WP_REST_Terms_Controller::get_items()` now reads that list once without paging, counts it and pages it. This adds no query, because `get_terms()` already reads every matching term in that case, and only the terms of the requested page queue their term meta. Other requests still count with `wp_count_terms()`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16390.\n\nProps jorgefilipecosta, wpstartnl.\nFixes #66903.",
+        "date": "2026-12-22T18:09:24.199023Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-categories-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-tags-controller.php"
+        ]
+    },
+    {
         "id": 66107,
         "author": "SergeyBiryukov",
         "message": "Site Health: Drop cached results of tests that are no longer registered.\n\nSince r66000, the critical count in the admin menu and the Dashboard widget comes from cached test results. After a plugin is deactivated, its results are still counted for up to a month, even when the Site Health screen has run again without them.\n\nWhen the screen finishes a complete run, this change drops the cached results of tests that are no longer registered. Registered tests that were unavailable in that run keep their last result. The cron check still only adds results, because plugins may register their tests only in the admin.\n\nOne limit: if a test reports a result under an ID that is neither its registered key nor its `test` name, and it is unavailable during the run, its cached result is dropped until it runs again.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17008.\n\nFollow-up to r66000.\n\nProps aryanjasala, sachinrajcp123.\nFixes #67149.",
