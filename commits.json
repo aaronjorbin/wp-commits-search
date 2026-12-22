@@ -1,5 +1,15 @@
 [
     {
+        "id": 66103,
+        "author": "mikachan",
+        "message": "Editor: Use a paragraph for the site title in navigation overlay patterns.\n\nSets the Site Title block to a paragraph instead of an `h1` in the two navigation overlay patterns that include one, so pages that use these overlays no longer get a second `h1`. Also sets the title's line height, which it no longer inherits from the theme's heading styles.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16730.\nBackports https://github.com/WordPress/gutenberg/pull/88488.\n\nProps onemaggie, get_dave.\nFixes #67029.",
+        "date": "2026-12-22T10:42:44.871104Z",
+        "files": [
+            "/trunk/src/wp-includes/block-patterns/navigation-overlay-accent-bg.php",
+            "/trunk/src/wp-includes/block-patterns/navigation-overlay-centered-with-extras.php"
+        ]
+    },
+    {
         "id": 66102,
         "author": "ramonopoly",
         "message": "Editor: Skip spacing sizes for a zero spacing scale multiplier.\n\n`WP_Theme_JSON::compute_spacing_sizes()` divides by the spacing scale's `increment` to build the sizes above `mediumStep`. With the `*` operator and an `increment` of `0`, PHP 8 throws a `DivisionByZeroError`. The method runs in the `WP_Theme_JSON` constructor, so theme data with this scale causes a fatal error.\n\nThe method now returns no spacing sizes for this scale, as it already does for other invalid scales. The theme.json schema requires `increment` to be greater than `0`, so this value was never valid.\n\nIncludes a unit test.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16988.\n\nFollow-up to r54272.\n\nProps ramonopoly, mukesh27, aaronrobertshaw.\nFixes #67136.\n\n",
