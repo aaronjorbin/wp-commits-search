@@ -1,5 +1,26 @@
 [
     {
+        "id": 66107,
+        "author": "SergeyBiryukov",
+        "message": "Site Health: Drop cached results of tests that are no longer registered.\n\nSince r66000, the critical count in the admin menu and the Dashboard widget comes from cached test results. After a plugin is deactivated, its results are still counted for up to a month, even when the Site Health screen has run again without them.\n\nWhen the screen finishes a complete run, this change drops the cached results of tests that are no longer registered. Registered tests that were unavailable in that run keep their last result. The cron check still only adds results, because plugins may register their tests only in the admin.\n\nOne limit: if a test reports a result under an ID that is neither its registered key nor its `test` name, and it is unavailable during the run, its cached result is dropped until it runs again.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17008.\n\nFollow-up to r66000.\n\nProps aryanjasala, sachinrajcp123.\nFixes #67149.",
+        "date": "2026-12-22T18:06:58.018669Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/ajax-actions.php",
+            "/trunk/src/wp-admin/includes/class-wp-site-health.php",
+            "/trunk/tests/phpunit/tests/ajax/wpAjaxHealthCheckSiteStatusResult.php"
+        ]
+    },
+    {
+        "id": 66106,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Build the display name of new users from their first and last names on multisite.\n\nOn multisite, a user created through `POST /wp/v2/users` with a `first_name` or `last_name` but no `name` now gets a display name built from those names, as `wp_insert_user()` does on a single site, instead of the username. A sent `name` is still used as is.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16810.\n\nProps jorgefilipecosta.\nFixes #67064.",
+        "date": "2026-12-22T17:44:45.825037Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-users-controller.php"
+        ]
+    },
+    {
         "id": 66105,
         "author": "adamsilverstein",
         "message": "Comments: Add a filter for comment types excluded by default.\n\nCore keeps the `note` and `reaction` comment types out of comment lists, counts and feeds by naming them directly in each query. A plugin with its own private comment type has no hook for that and has to rewrite the SQL through `comments_clauses` in every context.\n\nIntroduce a new `default_excluded_comment_types` filter and use that one set everywhere core named the types. Queries that don't go through `WP_Comment_Query` build their condition with the new private `wp_get_excluded_comment_types_where_clause()` function. `WP_Comment_Query` still returns an excluded type when it is requested by name or with `all`, so the filter sets default visibility and is not access control.\n\nThe default set remains `note` and `reaction`, so behavior is unchanged without the filter, except that the pending count in the moderator notification email no longer includes notes and reactions. `get_lastcommentmodified()` now caches its value with `wp_cache_set_salted()`, salted with the excluded set.\n\nStored comment counts only refresh when a comment changes, so a plugin that starts excluding a type with existing comments should recount the affected posts with `wp_update_comment_count_now()`.\n\nFollow-up to [61105], [64488].\n\nProps swissspidy, pfefferle, peterwilsoncc, noruzzaman, westonruter.\nFixes #65537. See #35214, #67133.\n\n",
