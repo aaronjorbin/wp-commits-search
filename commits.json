@@ -1,5 +1,15 @@
 [
     {
+        "id": 66102,
+        "author": "ramonopoly",
+        "message": "Editor: Skip spacing sizes for a zero spacing scale multiplier.\n\n`WP_Theme_JSON::compute_spacing_sizes()` divides by the spacing scale's `increment` to build the sizes above `mediumStep`. With the `*` operator and an `increment` of `0`, PHP 8 throws a `DivisionByZeroError`. The method runs in the `WP_Theme_JSON` constructor, so theme data with this scale causes a fatal error.\n\nThe method now returns no spacing sizes for this scale, as it already does for other invalid scales. The theme.json schema requires `increment` to be greater than `0`, so this value was never valid.\n\nIncludes a unit test.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16988.\n\nFollow-up to r54272.\n\nProps ramonopoly, mukesh27, aaronrobertshaw.\nFixes #67136.\n\n",
+        "date": "2026-12-22T05:33:36.768244Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-theme-json.php",
+            "/trunk/tests/phpunit/tests/theme/wpThemeJson.php"
+        ]
+    },
+    {
         "id": 66101,
         "author": "westonruter",
         "message": "Code Quality: Resolve the `binaryOp.invalid` PHPStan errors.\n\nPHPStan reports `binaryOp.invalid` for arithmetic on a value that may not be a number. None of the four errors was a false positive, and two of them could cause a fatal error on PHP 8:\n\n* In `get_page_of_comment()`, a `get_page_of_comment_query_args` filter callback that turned off `count` made the query return an array, to which 1 was then added. The page number can only be calculated from a count, so `count` is now always set to `true` after the filter runs and is documented as such. Any other query args returned by the filter still apply.\n* In `check_password_reset_key()`, a corrupted key with a non-numeric request time caused a `TypeError` when the expiration duration was added to it. Such a key is now rejected with the existing `invalid_key` error. This also applies to a request time that only starts with digits, which was previously accepted with a PHP warning.\n\nThe other two errors were in Twenty Twenty, where the custom logo dimensions were passed through `esc_attr()` and so became strings before being halved. They are already integers and are only output after the division, so the escaping was unnecessary. This empties the baseline, so it is removed.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/15451.\nFollow-up to r33019, r46271, r48133, r63020.\n\nProps mukesh27, westonruter.\nSee #66739.\n",
