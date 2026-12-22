@@ -1,5 +1,19 @@
 [
     {
+        "id": 66100,
+        "author": "westonruter",
+        "message": "Code Quality: Document integer keys for `wp_array_slice_assoc()`.\n\nIn r63511 the function was documented as only accepting string keys, both in the array and in the list of keys to extract. It merely looks up the requested keys, however, and its tests have passed integers since they were added in r45371. The narrower type caused PHPStan to report callers which pass an array whose keys are unknown. String keys are now covered by the tests as well, both alone and mixed with integers.\n\nThe `$query_vars` and `$query_var_defaults` properties are also now typed consistently in the comment, site, term, and network query classes, which pass them to this function. Since `$query_vars` is assigned from `wp_parse_args()`, which as of r63522 does not promise string keys to static analysis, neither does the property.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17011.\nFollow-up to r45371, r63511, r63522.\n\nSee #66739.\n",
+        "date": "2026-12-21T23:50:13.597288Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-comment-query.php",
+            "/trunk/src/wp-includes/class-wp-network-query.php",
+            "/trunk/src/wp-includes/class-wp-site-query.php",
+            "/trunk/src/wp-includes/class-wp-term-query.php",
+            "/trunk/src/wp-includes/functions.php",
+            "/trunk/tests/phpunit/tests/functions/Functions_WpArraySliceAssoc_Test.php"
+        ]
+    },
+    {
         "id": 66099,
         "author": "swissspidy",
         "message": "Upgrade/Install: Fix output buffer leaks in `Automatic_Upgrader_Skin`.\n\n`Automatic_Upgrader_Skin::error()` called `header()`, which opened an output buffer that was never closed. This left a buffer open on every error, and any output from before the error was not captured as an upgrade message. Since the skin stores feedback instead of printing it, `error()` no longer opens a buffer. `footer()` now only closes a buffer that `header()` opened, so it never closes the caller's own buffer.\n\nAdditionally, `Language_Pack_Upgrader::bulk_upgrade()` now calls `footer()` before returning an error when the languages directory cannot be created.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16953\n\nProps swissspidy, mukesh27, therssoftware.\nFixes #67120.",
