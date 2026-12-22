@@ -1,5 +1,43 @@
 [
     {
+        "id": 66112,
+        "author": "swissspidy",
+        "message": "Upgrade/Install: Download packages concurrently in bulk upgrades.\n\nBulk upgrades of plugins, themes, and language packs used to download and install each package one after another. The packages are now all downloaded first, concurrently, using the new `download_url_multiple()` function, and then installed one at a time as before. This roughly halves the download time when updating several plugins.\n\nAs a result, the `upgrader_package_options` and `upgrader_pre_download` filters now run for every package before any of them is installed. Packages that a `upgrader_pre_download` callback short-circuits are not downloaded in the batch.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/14081\n\nFollow-up to r66060, r66066, r66088.\n\nProps therssoftware, swissspidy, afragen, siliconforks, austinginder.\nFixes #67104. See #37459, #60788.",
+        "date": "2026-12-22T22:52:34.796365Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-language-pack-upgrader.php",
+            "/trunk/src/wp-admin/includes/class-plugin-upgrader.php",
+            "/trunk/src/wp-admin/includes/class-theme-upgrader.php",
+            "/trunk/src/wp-admin/includes/class-wp-upgrader.php",
+            "/trunk/src/wp-admin/includes/file.php",
+            "/trunk/tests/phpunit/tests/admin/Admin_BulkUpgrader_Test.php",
+            "/trunk/tests/phpunit/tests/admin/Admin_DownloadUrlMultiple_Test.php"
+        ]
+    },
+    {
+        "id": 66111,
+        "author": "lancewillett",
+        "message": "Tests: Assert the REST menu item's own parent.\n\nCheck the parent menu item instead of the linked object\u2019s parent. Cover nested menu items and items linked to child terms.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17029\n\nProps irozum, david.binda, SergeyBiryukov, nicolefurlan, hellofromTonya.\nFixes #59390.\n",
+        "date": "2026-12-22T22:14:19.690543Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/rest-api/wpRestMenuItemsController.php"
+        ]
+    },
+    {
+        "id": 66110,
+        "author": "lancewillett",
+        "message": "Tests: Remove redundant post type and taxonomy cleanup.\n\nCore's PHPUnit setup resets the registries before each test. Remove duplicate cleanup from the screen, post, toolbar, and XML-RPC tests and retain all assertions.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/15447, https://github.com/WordPress/wordpress-develop/pull/15453, https://github.com/WordPress/wordpress-develop/pull/15454, https://github.com/WordPress/wordpress-develop/pull/15455, https://github.com/WordPress/wordpress-develop/pull/15456, https://github.com/WordPress/wordpress-develop/pull/15457\n\nProps devmuhib, huzaifaalmesbah, mukesh27.\nSee #66755.\n",
+        "date": "2026-12-22T22:08:31.874908Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/admin/includesScreen.php",
+            "/trunk/tests/phpunit/tests/adminbar.php",
+            "/trunk/tests/phpunit/tests/post/getPostsByAuthorSql.php",
+            "/trunk/tests/phpunit/tests/post/wpInsertPost.php",
+            "/trunk/tests/phpunit/tests/post/wpListPages.php",
+            "/trunk/tests/phpunit/tests/xmlrpc/wp/Xmlrpc_Wp_WpXmlrpcServer_WpGetPosts_Test.php"
+        ]
+    },
+    {
         "id": 66109,
         "author": "lancewillett",
         "message": "Tests: Check mixed cache hits and misses when priming network options.\n\nVerify that `wp_prime_network_option_caches()` loads uncached options in a single query and skips both cached values and options already known to be absent.\n\nFollow-up to r66081.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16966\n\nProps stefanoginella.\nSee #66757.\n",
