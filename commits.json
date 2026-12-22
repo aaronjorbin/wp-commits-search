@@ -1,5 +1,38 @@
 [
     {
+        "id": 66105,
+        "author": "adamsilverstein",
+        "message": "Comments: Add a filter for comment types excluded by default.\n\nCore keeps the `note` and `reaction` comment types out of comment lists, counts and feeds by naming them directly in each query. A plugin with its own private comment type has no hook for that and has to rewrite the SQL through `comments_clauses` in every context.\n\nIntroduce a new `default_excluded_comment_types` filter and use that one set everywhere core named the types. Queries that don't go through `WP_Comment_Query` build their condition with the new private `wp_get_excluded_comment_types_where_clause()` function. `WP_Comment_Query` still returns an excluded type when it is requested by name or with `all`, so the filter sets default visibility and is not access control.\n\nThe default set remains `note` and `reaction`, so behavior is unchanged without the filter, except that the pending count in the moderator notification email no longer includes notes and reactions. `get_lastcommentmodified()` now caches its value with `wp_cache_set_salted()`, salted with the excluded set.\n\nStored comment counts only refresh when a comment changes, so a plugin that starts excluding a type with existing comments should recount the affected posts with `wp_update_comment_count_now()`.\n\nFollow-up to [61105], [64488].\n\nProps swissspidy, pfefferle, peterwilsoncc, noruzzaman, westonruter.\nFixes #65537. See #35214, #67133.\n\n",
+        "date": "2026-12-22T16:17:01.947383Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-wp-comments-list-table.php",
+            "/trunk/src/wp-admin/includes/comment.php",
+            "/trunk/src/wp-includes/class-wp-comment-query.php",
+            "/trunk/src/wp-includes/class-wp-query.php",
+            "/trunk/src/wp-includes/comment.php",
+            "/trunk/src/wp-includes/pluggable.php",
+            "/trunk/tests/phpunit/includes/factory/class-wp-unittest-factory-for-thing.php",
+            "/trunk/tests/phpunit/tests/admin/includes/comment/GetPendingCommentsNum_Test.php",
+            "/trunk/tests/phpunit/tests/admin/wpCommentsListTable.php",
+            "/trunk/tests/phpunit/tests/comment/Comment_GetLastCommentModified_Test.php",
+            "/trunk/tests/phpunit/tests/comment/Comment_WpUpdateCommentCountNow_Test.php",
+            "/trunk/tests/phpunit/tests/comment/query.php",
+            "/trunk/tests/phpunit/tests/comment.php",
+            "/trunk/tests/phpunit/tests/functions/Functions_WpScheduledDelete_Test.php",
+            "/trunk/tests/phpunit/tests/query/commentFeed.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-comments-controller.php"
+        ]
+    },
+    {
+        "id": 66104,
+        "author": "lancewillett",
+        "message": "Tests: Remove redundant taxonomy cleanup from term update tests.\n\nCore's PHPUnit setup resets the taxonomy registry before each test. Remove the duplicate cleanup from the `wp_update_term()` tests and retain all assertions.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16964\n\nProps stefanoginella.\nSee #66755.\n",
+        "date": "2026-12-22T16:10:00.799248Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/term/wpUpdateTerm.php"
+        ]
+    },
+    {
         "id": 66103,
         "author": "mikachan",
         "message": "Editor: Use a paragraph for the site title in navigation overlay patterns.\n\nSets the Site Title block to a paragraph instead of an `h1` in the two navigation overlay patterns that include one, so pages that use these overlays no longer get a second `h1`. Also sets the title's line height, which it no longer inherits from the theme's heading styles.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16730.\nBackports https://github.com/WordPress/gutenberg/pull/88488.\n\nProps onemaggie, get_dave.\nFixes #67029.",
