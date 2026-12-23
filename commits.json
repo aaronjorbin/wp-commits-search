@@ -1,5 +1,15 @@
 [
     {
+        "id": 66125,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Avoid infinite recursion when a post is its own parent.\n\n`WP_REST_Posts_Controller::check_read_permission()` checks the parent of a post with the `inherit` status, which never ends when the post is its own parent. Such a post now skips the parent check and is treated as published, the same as an `inherit` post without a parent and as `get_post_status()` does.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/13924.\n\nProps jorgefilipecosta.\nFixes #67161.",
+        "date": "2026-12-23T20:43:18.378804Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-attachments-controller.php"
+        ]
+    },
+    {
         "id": 66124,
         "author": "SergeyBiryukov",
         "message": "Toolbar: Use the admin bar height custom property instead of hardcoded values.\n\nThe admin bar height is already defined in `--wp-admin--admin-bar--height`, but the toolbar itself and several wp-admin rules still hardcode `32px` / `46px`.\n\nThis commit makes them read the property, so the height has a single source of truth and plugins and themes can change it in one place. No visual change is intended.\n\n**What changed**\n\n- `wp_enqueue_admin_bar_bump_styles()`: `html { margin-top }` uses the property. The duplicated 782px media query is removed, as `admin-bar.css` already changes the value there.\n- `admin-bar.css`: `#wpadminbar`, `.quicklinks` items, `.ab-label`, `#adminbarsearch`, and the mobile icons and WP logo.\n- `admin-menu.css`: mobile menu toggle and `.auto-fold #adminmenu { top }`.\n- `media.css`: fixed media toolbar `top`.\n- `common.css`: `#wpbody { padding-top }` below 600px.\n\n**Left as is**\n\n- The `-32px` / `-46px` flyout submenu offsets in `admin-bar.css`. They aren't listed in the ticket, and on desktop the offset matches the submenu item (26px plus 6px padding), not the bar.\n- The deprecated `_admin_bar_bump_cb()`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17045.\n\nFollow-up to r51672.\n\nProps Drivingralle, ramon-fincken, sachinrajcp123, whiteshadow01.\nFixes #67158.",
