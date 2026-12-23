@@ -1,5 +1,16 @@
 [
     {
+        "id": 66117,
+        "author": "luisherranz",
+        "message": "Interactivity API: Replace redeclared context properties instead of merging them on the server.\n\nWhen a nested `data-wp-context` redeclares an object or array inherited from a parent context, the client replaces the whole property, but the server merged both values recursively. The server-rendered HTML, and the context that derived state closures read with `wp_interactivity_get_context()`, did not match the client.\n\nThe server now replaces only the first-level properties of each namespace. Properties that are not redeclared are still inherited. The items of nested `data-wp-each` directives that share the same item name follow the same rule.\n\nMultiple `data-wp-context` entries on the same element are merged with each other before they replace the inherited context: objects are merged and arrays are replaced, as on the client.\n\nProps rudrakshigupta, luisherranz.\nFixes #67155.",
+        "date": "2026-12-23T12:53:05.647302Z",
+        "files": [
+            "/trunk/src/wp-includes/interactivity-api/class-wp-interactivity-api.php",
+            "/trunk/tests/phpunit/tests/interactivity-api/wpInteractivityAPI-wp-context.php",
+            "/trunk/tests/phpunit/tests/interactivity-api/wpInteractivityAPI-wp-each.php"
+        ]
+    },
+    {
         "id": 66116,
         "author": "swissspidy",
         "message": "Upgrade/Install: Enable maintenance mode after downloading packages.\n\nSince r66112, bulk plugin and theme upgrades download all packages before installing them, but maintenance mode was still enabled before the downloads started. Since downloading does not change any installed files, maintenance mode is now only enabled once the packages are downloaded, reducing the time the site is unavailable.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16942\n\nFollow-up to r66112.\n\nProps swissspidy.\nFixes #67115. See #67104.",
