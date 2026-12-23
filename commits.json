@@ -1,5 +1,30 @@
 [
     {
+        "id": 66118,
+        "author": "lancewillett",
+        "message": "Tests: Clean up temporary PHPUnit files.\n\nTrack temporary files and fixture directories through teardown. Reserve unique basenames for image editor outputs.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16432\n\nProps lucatume.\nSee #66802.\n",
+        "date": "2026-12-23T15:17:16.247800Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/admin/includesFile.php",
+            "/trunk/tests/phpunit/tests/admin/wpUpgrader.php",
+            "/trunk/tests/phpunit/tests/block-template-utils.php",
+            "/trunk/tests/phpunit/tests/fonts/font-library/wpFontCollection/getData.php",
+            "/trunk/tests/phpunit/tests/fonts/font-library/wpRestFontCollectionsController.php",
+            "/trunk/tests/phpunit/tests/fonts/font-library/wpRestFontFacesController.php",
+            "/trunk/tests/phpunit/tests/image/editorGd.php",
+            "/trunk/tests/phpunit/tests/image/editorImagick.php",
+            "/trunk/tests/phpunit/tests/l10n/wpTranslationsConvert.php",
+            "/trunk/tests/phpunit/tests/media.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_MO_Test.php",
+            "/trunk/tests/phpunit/tests/pomo/Pomo_PO_Test.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-attachments-controller.php",
+            "/trunk/tests/phpunit/tests/template.php",
+            "/trunk/tests/phpunit/tests/widgets/wpWidgetMedia.php",
+            "/trunk/tests/phpunit/tests/widgets/wpWidgetMediaGallery.php",
+            "/trunk/tests/phpunit/tests/widgets/wpWidgetMediaImage.php"
+        ]
+    },
+    {
         "id": 66117,
         "author": "luisherranz",
         "message": "Interactivity API: Replace redeclared context properties instead of merging them on the server.\n\nWhen a nested `data-wp-context` redeclares an object or array inherited from a parent context, the client replaces the whole property, but the server merged both values recursively. The server-rendered HTML, and the context that derived state closures read with `wp_interactivity_get_context()`, did not match the client.\n\nThe server now replaces only the first-level properties of each namespace. Properties that are not redeclared are still inherited. The items of nested `data-wp-each` directives that share the same item name follow the same rule.\n\nMultiple `data-wp-context` entries on the same element are merged with each other before they replace the inherited context: objects are merged and arrays are replaced, as on the client.\n\nProps rudrakshigupta, luisherranz.\nFixes #67155.",
