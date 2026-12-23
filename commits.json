@@ -1,5 +1,30 @@
 [
     {
+        "id": 66114,
+        "author": "lancewillett",
+        "message": "Tests: Skip legacy time zone cases when aliases are missing.\n\nKeep alias coverage where PHP supports it. Use the canonical Newfoundland time zone for the offset case so it also runs without legacy aliases.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17047\n\nProps aryanjasala.\nFixes #67167.\n",
+        "date": "2026-12-22T23:21:35.552859Z",
+        "files": [
+            "/trunk/tests/phpunit/includes/abstract-testcase.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreSettingsUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/admin/includesSchema.php",
+            "/trunk/tests/phpunit/tests/date/Date_CurrentTime_Test.php",
+            "/trunk/tests/phpunit/tests/date/Date_DateI18n_Test.php",
+            "/trunk/tests/phpunit/tests/date/Date_Mysql2date_Test.php",
+            "/trunk/tests/phpunit/tests/date/wpTimezone.php",
+            "/trunk/tests/phpunit/tests/option/sanitizeOption.php"
+        ]
+    },
+    {
+        "id": 66113,
+        "author": "lancewillett",
+        "message": "Build/Test Tools: Preserve fixtures in grouped PHPUnit runs.\n\nSet `WP_TESTS_SKIP_REST_API_CLIENT_FIXTURE_WRITE` for grouped runs. The Core assets job retains its REST assertions without rewriting the shared fixture.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17039\n\nFollow-up to r66095.\n\nProps aryanjasala.\nSee #66755.\n",
+        "date": "2026-12-22T23:12:44.756314Z",
+        "files": [
+            "/trunk/.github/workflows/reusable-phpunit-tests-v3.yml"
+        ]
+    },
+    {
         "id": 66112,
         "author": "swissspidy",
         "message": "Upgrade/Install: Download packages concurrently in bulk upgrades.\n\nBulk upgrades of plugins, themes, and language packs used to download and install each package one after another. The packages are now all downloaded first, concurrently, using the new `download_url_multiple()` function, and then installed one at a time as before. This roughly halves the download time when updating several plugins.\n\nAs a result, the `upgrader_package_options` and `upgrader_pre_download` filters now run for every package before any of them is installed. Packages that a `upgrader_pre_download` callback short-circuits are not downloaded in the batch.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/14081\n\nFollow-up to r66060, r66066, r66088.\n\nProps therssoftware, swissspidy, afragen, siliconforks, austinginder.\nFixes #67104. See #37459, #60788.",
