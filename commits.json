@@ -1,5 +1,25 @@
 [
     {
+        "id": 66116,
+        "author": "swissspidy",
+        "message": "Upgrade/Install: Enable maintenance mode after downloading packages.\n\nSince r66112, bulk plugin and theme upgrades download all packages before installing them, but maintenance mode was still enabled before the downloads started. Since downloading does not change any installed files, maintenance mode is now only enabled once the packages are downloaded, reducing the time the site is unavailable.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16942\n\nFollow-up to r66112.\n\nProps swissspidy.\nFixes #67115. See #67104.",
+        "date": "2026-12-23T09:48:06.504980Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-plugin-upgrader.php",
+            "/trunk/src/wp-admin/includes/class-theme-upgrader.php",
+            "/trunk/tests/phpunit/tests/admin/Admin_BulkUpgrader_Test.php"
+        ]
+    },
+    {
+        "id": 66115,
+        "author": "cbravobernal",
+        "message": "Tests: Stop relying on tie order in `post_parent__in` query tests.\n\nTwo tests expected posts with the same parent in a fixed order. Ordering by `post_parent__in` only sorts by parent, so the database can return those posts in any order, and the tests failed in CI with MariaDB. They now check the order of the parents.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17038.\n\nProps adamsilverstein, lancewillett.\nSee #66757.\n",
+        "date": "2026-12-23T09:31:26.906925Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/query/results.php"
+        ]
+    },
+    {
         "id": 66114,
         "author": "lancewillett",
         "message": "Tests: Skip legacy time zone cases when aliases are missing.\n\nKeep alias coverage where PHP supports it. Use the canonical Newfoundland time zone for the offset case so it also runs without legacy aliases.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17047\n\nProps aryanjasala.\nFixes #67167.\n",
