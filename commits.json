@@ -1,5 +1,15 @@
 [
     {
+        "id": 66119,
+        "author": "adamsilverstein",
+        "message": "REST API: Sanitize comment statuses in a single pass.\n\nReplace the chain of array functions in `WP_REST_Comments_Controller::sanitize_comment_statuses()` with one loop to avoid building intermediate arrays. Behavior is unchanged.\n\nFollow-up to [64494].\n\nProps dmsnell, westonruter.\nSee #63982.\n\n",
+        "date": "2026-12-23T16:21:18.291566Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-comments-controller.php"
+        ]
+    },
+    {
         "id": 66118,
         "author": "lancewillett",
         "message": "Tests: Clean up temporary PHPUnit files.\n\nTrack temporary files and fixture directories through teardown. Reserve unique basenames for image editor outputs.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16432\n\nProps lucatume.\nSee #66802.\n",
