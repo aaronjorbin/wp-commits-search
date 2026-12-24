@@ -1,5 +1,15 @@
 [
     {
+        "id": 66130,
+        "author": "andrewserong",
+        "message": "Editor: Skip the admin bar offset when top is auto in the position block support.\n\nWhen a block's position sticks to the bottom edge in a viewport state, the block editor sets `top` to `auto` to clear the top edge set by the default state. The admin bar offset wrapped every `top` value in `calc()`, which produced `calc(auto + var(--wp-admin--admin-bar--position-offset, 0px))`. That is invalid CSS, and only resolved to `auto` because the expression contains `var()`. Now `top: auto` is output without the offset.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17087.\n\nProps andrewserong, ramonopoly.\nFixes #67192.\n\n",
+        "date": "2026-12-24T01:28:36.401909Z",
+        "files": [
+            "/trunk/src/wp-includes/block-supports/position.php",
+            "/trunk/tests/phpunit/tests/block-supports/Block_Supports_WpRenderPositionSupport_Test.php"
+        ]
+    },
+    {
         "id": 66129,
         "author": "ramonopoly",
         "message": "Editor: Harden style declarations against curly braces in values.\n\nCSS property values don't use curly braces, but the style engine didn't check for them. Values such as `var(--wp--preset--color--{slug})` or `calc(100% - {gap})` were printed as they came, even though they are not valid CSS. An unclosed brace could also affect the rules printed after it.\n\n`WP_Style_Engine_CSS_Declarations::filter_declaration()` now leaves out any declaration whose value contains `{` or `}`. This includes background image URLs with an unencoded curly brace.\n\nIncludes a unit test.\n\nThis brings in changes from https://github.com/WordPress/gutenberg/pull/89040.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17086.\n\nFollow-up to r54156.\n\nProps ramonopoly, andrewserong.\nFixes #67191.\n\n",
