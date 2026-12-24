@@ -1,5 +1,22 @@
 [
     {
+        "id": 66132,
+        "author": "swissspidy",
+        "message": "Upgrade/Install: Update multiple plugins or themes per AJAX request.\n\nBulk updates on the Plugins and Themes screens sent one AJAX request per item, so they could not use the concurrent downloads added in r66112. The new `update-plugins` and `update-themes` AJAX actions update several items in a single request, and `wp.updates` now sends queued updates in batches of up to `wp.updates.batchSize` items. Batching is skipped when `wp.updates.updatePlugin()` or `wp.updates.updateTheme()` is overridden, and can be turned off by setting `wp.updates.batchSize` to `1`.\n\nAdditionally, `wp.updates.updatePluginError()` no longer throws an error on the Plugins screen.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16950\n\nFollow-up to r66112.\n\nProps swissspidy, mukesh27.\nSee #67114, #67104.",
+        "date": "2026-12-24T11:12:47.982973Z",
+        "files": [
+            "/trunk/src/js/_enqueues/wp/updates.js",
+            "/trunk/src/wp-admin/admin-ajax.php",
+            "/trunk/src/wp-admin/includes/ajax-actions.php",
+            "/trunk/src/wp-includes/load.php",
+            "/trunk/tests/phpunit/includes/testcase-ajax.php",
+            "/trunk/tests/phpunit/tests/ajax/Ajax_WpAjaxUpdatePlugins_Test.php",
+            "/trunk/tests/phpunit/tests/ajax/Ajax_WpAjaxUpdateThemes_Test.php",
+            "/trunk/tests/phpunit/tests/load/Load_IsProtectedAjaxAction_Test.php",
+            "/trunk/tests/qunit/wp-admin/js/updates.js"
+        ]
+    },
+    {
         "id": 66131,
         "author": "jorgefilipecosta",
         "message": "REST API: Avoid a division by zero when a users query has no limit.\n\nWhen code on the site sets `number` to 0 with the `rest_user_query` filter, `WP_User_Query` returns all the matching users, but `WP_REST_Users_Controller::get_items()` then crashed with a division by zero while computing the number of pages. The users are now returned as a single page, and a `number` of -1 no longer gives a negative number of pages. This does not add support for unbounded requests: `?per_page=0` still returns a 400 error.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17110.\nFollow-up to r66128.\n\nProps hbhalodia, mukesh27, jorgefilipecosta.\nFixes #67193.\n",
