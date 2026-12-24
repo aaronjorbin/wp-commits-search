@@ -1,5 +1,15 @@
 [
     {
+        "id": 66131,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Avoid a division by zero when a users query has no limit.\n\nWhen code on the site sets `number` to 0 with the `rest_user_query` filter, `WP_User_Query` returns all the matching users, but `WP_REST_Users_Controller::get_items()` then crashed with a division by zero while computing the number of pages. The users are now returned as a single page, and a `number` of -1 no longer gives a negative number of pages. This does not add support for unbounded requests: `?per_page=0` still returns a 400 error.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17110.\nFollow-up to r66128.\n\nProps hbhalodia, mukesh27, jorgefilipecosta.\nFixes #67193.\n",
+        "date": "2026-12-24T09:09:14.552544Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-users-controller.php"
+        ]
+    },
+    {
         "id": 66130,
         "author": "andrewserong",
         "message": "Editor: Skip the admin bar offset when top is auto in the position block support.\n\nWhen a block's position sticks to the bottom edge in a viewport state, the block editor sets `top` to `auto` to clear the top edge set by the default state. The admin bar offset wrapped every `top` value in `calc()`, which produced `calc(auto + var(--wp-admin--admin-bar--position-offset, 0px))`. That is invalid CSS, and only resolved to `auto` because the expression contains `var()`. Now `top: auto` is output without the offset.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17087.\n\nProps andrewserong, ramonopoly.\nFixes #67192.\n\n",
