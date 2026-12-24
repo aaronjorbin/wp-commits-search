@@ -1,5 +1,37 @@
 [
     {
+        "id": 66128,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Avoid a division by zero when a terms query has no limit.\n\nWhen code on the site sets `number` to 0, e.g. with the `rest_{$taxonomy}_query` filter or the taxonomy `args`, `get_terms()` returns all the terms, but `WP_REST_Terms_Controller::get_items()` then crashed with a division by zero while computing the number of pages. The terms are now returned as a single page. The terms were already being loaded before the crash, so no extra terms are loaded. This does not add support for unbounded requests: `?per_page=0` still returns a 400 error.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16401.\n\nProps jorgefilipecosta, nihar007, mcmwebsol.\nFixes #58461.",
+        "date": "2026-12-24T00:09:54.397738Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-categories-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-tags-controller.php"
+        ]
+    },
+    {
+        "id": 66127,
+        "author": "lancewillett",
+        "message": "Tests: Check Cron counts and sitemap URLs.\n\nVerify the count of removed events in `wp_clear_scheduled_hook()` and the URLs returned when deprecated sitemap stylesheet filters are present.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17062, https://github.com/WordPress/wordpress-develop/pull/17067\n\nFollow-up to r64073 for the sitemap assertions.\n\nProps lakhanparmar.\nSee #66757.\n",
+        "date": "2026-12-23T23:50:59.025020Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/cron.php",
+            "/trunk/tests/phpunit/tests/sitemaps/Sitemaps_WpSitemapsRenderer_Test.php"
+        ]
+    },
+    {
+        "id": 66126,
+        "author": "lancewillett",
+        "message": "Tests: Correct option cache and return-value assertions.\n\nRead the cache entry Core uses for missing options. Check the ID and category-parent list returned alongside the expected notices.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17084, https://github.com/WordPress/wordpress-develop/pull/16843\n\nProps stefanoginella, shanerounce.\nSee #66757.\n",
+        "date": "2026-12-23T23:48:36.533473Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/category/getCategoryParents.php",
+            "/trunk/tests/phpunit/tests/functions/Functions_WpUniqueIdFromValues_Test.php",
+            "/trunk/tests/phpunit/tests/option/Option_WpPrimeOptionCaches_Test.php"
+        ]
+    },
+    {
         "id": 66125,
         "author": "jorgefilipecosta",
         "message": "REST API: Avoid infinite recursion when a post is its own parent.\n\n`WP_REST_Posts_Controller::check_read_permission()` checks the parent of a post with the `inherit` status, which never ends when the post is its own parent. Such a post now skips the parent check and is treated as published, the same as an `inherit` post without a parent and as `get_post_status()` does.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/13924.\n\nProps jorgefilipecosta.\nFixes #67161.",
