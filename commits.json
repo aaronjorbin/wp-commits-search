@@ -1,5 +1,15 @@
 [
     {
+        "id": 66129,
+        "author": "ramonopoly",
+        "message": "Editor: Harden style declarations against curly braces in values.\n\nCSS property values don't use curly braces, but the style engine didn't check for them. Values such as `var(--wp--preset--color--{slug})` or `calc(100% - {gap})` were printed as they came, even though they are not valid CSS. An unclosed brace could also affect the rules printed after it.\n\n`WP_Style_Engine_CSS_Declarations::filter_declaration()` now leaves out any declaration whose value contains `{` or `}`. This includes background image URLs with an unencoded curly brace.\n\nIncludes a unit test.\n\nThis brings in changes from https://github.com/WordPress/gutenberg/pull/89040.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17086.\n\nFollow-up to r54156.\n\nProps ramonopoly, andrewserong.\nFixes #67191.\n\n",
+        "date": "2026-12-24T00:44:37.166602Z",
+        "files": [
+            "/trunk/src/wp-includes/style-engine/class-wp-style-engine-css-declarations.php",
+            "/trunk/tests/phpunit/tests/style-engine/Style_Engine_WpStyleEngineCSSDeclarations_Test.php"
+        ]
+    },
+    {
         "id": 66128,
         "author": "jorgefilipecosta",
         "message": "REST API: Avoid a division by zero when a terms query has no limit.\n\nWhen code on the site sets `number` to 0, e.g. with the `rest_{$taxonomy}_query` filter or the taxonomy `args`, `get_terms()` returns all the terms, but `WP_REST_Terms_Controller::get_items()` then crashed with a division by zero while computing the number of pages. The terms are now returned as a single page. The terms were already being loaded before the crash, so no extra terms are loaded. This does not add support for unbounded requests: `?per_page=0` still returns a 400 error.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16401.\n\nProps jorgefilipecosta, nihar007, mcmwebsol.\nFixes #58461.",
