@@ -1,5 +1,15 @@
 [
     {
+        "id": 66134,
+        "author": "wildworks",
+        "message": "Editor: Treat Unicode spaces as separators in the word count.\n\nThe classic editor's word count now treats non-breaking spaces and other Unicode spaces as word separators, in line with the block editor.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16199\n\nProps sainathpoojary, wildworks.\nFixes #66797.",
+        "date": "2026-12-25T06:18:00.286995Z",
+        "files": [
+            "/trunk/src/js/_enqueues/wp/utils/word-count.js",
+            "/trunk/tests/qunit/wp-admin/js/word-count.js"
+        ]
+    },
+    {
         "id": 66133,
         "author": "SergeyBiryukov",
         "message": "External Libraries: Update the Requests library to version 2.0.22.\n\nApart from the version constant, the only change upstream is the root certificate bundle, which is skipped in this commit because WordPress ships its own bundle in `wp-includes/certificates`. That makes the Core diff a single line: `Requests::VERSION`. There are no security advisories.\n\nReferences:\n* [https://github.com/WordPress/Requests/releases/tag/v2.0.22 Requests 2.0.22 release notes]\n* [https://github.com/WordPress/Requests/compare/v2.0.21...v2.0.22 Full list of changes from Requests 2.0.21 to 2.0.22]\n\nFollow-up to r54997, r55629, r56554, r56835, r57086, r57876, r61769, r65383.\t\t\n\nProps ShaneRounce, adamsilverstein.\nFixes #67226.",
