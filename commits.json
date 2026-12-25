@@ -1,5 +1,14 @@
 [
     {
+        "id": 66133,
+        "author": "SergeyBiryukov",
+        "message": "External Libraries: Update the Requests library to version 2.0.22.\n\nApart from the version constant, the only change upstream is the root certificate bundle, which is skipped in this commit because WordPress ships its own bundle in `wp-includes/certificates`. That makes the Core diff a single line: `Requests::VERSION`. There are no security advisories.\n\nReferences:\n* [https://github.com/WordPress/Requests/releases/tag/v2.0.22 Requests 2.0.22 release notes]\n* [https://github.com/WordPress/Requests/compare/v2.0.21...v2.0.22 Full list of changes from Requests 2.0.21 to 2.0.22]\n\nFollow-up to r54997, r55629, r56554, r56835, r57086, r57876, r61769, r65383.\t\t\n\nProps ShaneRounce, adamsilverstein.\nFixes #67226.",
+        "date": "2026-12-24T23:56:44.516294Z",
+        "files": [
+            "/trunk/src/wp-includes/Requests/src/Requests.php"
+        ]
+    },
+    {
         "id": 66132,
         "author": "swissspidy",
         "message": "Upgrade/Install: Update multiple plugins or themes per AJAX request.\n\nBulk updates on the Plugins and Themes screens sent one AJAX request per item, so they could not use the concurrent downloads added in r66112. The new `update-plugins` and `update-themes` AJAX actions update several items in a single request, and `wp.updates` now sends queued updates in batches of up to `wp.updates.batchSize` items. Batching is skipped when `wp.updates.updatePlugin()` or `wp.updates.updateTheme()` is overridden, and can be turned off by setting `wp.updates.batchSize` to `1`.\n\nAdditionally, `wp.updates.updatePluginError()` no longer throws an error on the Plugins screen.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16950\n\nFollow-up to r66112.\n\nProps swissspidy, mukesh27.\nSee #67114, #67104.",
