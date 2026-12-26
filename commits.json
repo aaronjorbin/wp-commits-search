@@ -1,5 +1,22 @@
 [
     {
+        "id": 66135,
+        "author": "SergeyBiryukov",
+        "message": "External Libraries: Update getID3 to version 1.9.29.\n\nThis update removes support for PHP older than 7.1, improves PHP 8.6 compatibility, and includes several bug fixes and hardening improvements. \n\nReferences:\n* [https://github.com/JamesHeinrich/getID3/releases/tag/v1.9.29 getID3 1.9.29 release notes]\n* [https://github.com/JamesHeinrich/getID3/compare/v1.9.28...v1.9.29 Full list of changes in getID3 1.9.29]\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17136.\n\nFollow-up to r47601, r48278, r52254, r54376, r56975, r61253, r61889, r62087, r63520, r65437.\n\nProps ShaneRounce, adamsilverstein.\nFixes #67225.",
+        "date": "2026-12-25T23:48:42.276140Z",
+        "files": [
+            "/trunk/src/wp-includes/ID3/getid3.lib.php",
+            "/trunk/src/wp-includes/ID3/getid3.php",
+            "/trunk/src/wp-includes/ID3/module.audio-video.asf.php",
+            "/trunk/src/wp-includes/ID3/module.audio-video.flv.php",
+            "/trunk/src/wp-includes/ID3/module.audio-video.quicktime.php",
+            "/trunk/src/wp-includes/ID3/module.audio-video.riff.php",
+            "/trunk/src/wp-includes/ID3/module.audio.mp3.php",
+            "/trunk/src/wp-includes/ID3/module.tag.apetag.php",
+            "/trunk/src/wp-includes/ID3/module.tag.id3v2.php"
+        ]
+    },
+    {
         "id": 66134,
         "author": "wildworks",
         "message": "Editor: Treat Unicode spaces as separators in the word count.\n\nThe classic editor's word count now treats non-breaking spaces and other Unicode spaces as word separators, in line with the block editor.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16199\n\nProps sainathpoojary, wildworks.\nFixes #66797.",
