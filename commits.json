@@ -1,5 +1,15 @@
 [
     {
+        "id": 66137,
+        "author": "SergeyBiryukov",
+        "message": "Site Health: Tidy the wording of the outdated PHP version label.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17107.\n\nProps ShaneRounce, mukesh27, adamsilverstein, SergeyBiryukov.\nFixes #67206.\n",
+        "date": "2026-12-26T23:57:33.361519Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-wp-site-health.php",
+            "/trunk/src/wp-admin/includes/dashboard.php"
+        ]
+    },
+    {
         "id": 66136,
         "author": "westonruter",
         "message": "Build/Test Tools: Update PHPStan to 2.4.1.\n\nThe extensions `phpstan/phpstan-phpunit` and `phpstan/phpstan-strict-rules` are already on their latest versions, so they are unchanged. PHPStan 2.4.1 no longer reports `$output` as possibly undefined in `WP_Site_Health::get_test_php_extensions()`, so its baseline entry, which would otherwise fail as unmatched, is removed. The variable is only read when the status is not good, and the status only changes in the branch that defines it.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17171.\nFollow-up to r66063.\n\nProps mukesh27.\nSee #66739.\n",
