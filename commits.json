@@ -1,5 +1,14 @@
 [
     {
+        "id": 66138,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Cover the invalid user setting fallback in wp_default_editor().\n\n`wp_default_editor()` uses `user_can_richedit()` only when the user's `editor` setting holds a value other than `tinymce`, `html`, or `test`. Otherwise `get_user_setting( 'editor', 'tinymce' )` decides the result, because `wp_get_current_user()` always returns a `WP_User` object.\n\nThis commits expands the previously added tests to make sure the fallback branch is reached.\n\nFollow-up to r65747.\n\nProps mukesh27, lancewillett, anntrauf.\nFixes #66818.",
+        "date": "2026-12-27T10:58:17.820038Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/general/wpDefaultEditor.php"
+        ]
+    },
+    {
         "id": 66137,
         "author": "SergeyBiryukov",
         "message": "Site Health: Tidy the wording of the outdated PHP version label.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17107.\n\nProps ShaneRounce, mukesh27, adamsilverstein, SergeyBiryukov.\nFixes #67206.\n",
