@@ -1,5 +1,48 @@
 [
     {
+        "id": 66142,
+        "author": "swissspidy",
+        "message": "Docs: Correct the PHPStan return type of `wp_parse_url()`.\n\nWhen a single URL component is requested, `wp_parse_url()` returns `false` for severely malformed URLs, just like `parse_url()`. The PHPStan return type now includes `false`, and the `$component` parameter is documented with the `PHP_URL_*` constants instead of their integer values.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17194\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-28T14:08:20.135887Z",
+        "files": [
+            "/trunk/src/wp-includes/http.php"
+        ]
+    },
+    {
+        "id": 66141,
+        "author": "swissspidy",
+        "message": "Docs: Document the shape of plugin data arrays.\n\nAdds PHPStan types describing the plugin header data returned by `get_plugin_data()`, `get_plugins()`, `get_mu_plugins()`, `get_dropins()`, and the plugin dependencies and REST API plugins controller classes. Extra headers added through the `extra_plugin_headers` filter are still allowed, and the plugin name is documented as non-empty where plugins without a name are skipped or fall back to the file name.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17195\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-28T14:07:00.778600Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/plugin.php",
+            "/trunk/src/wp-includes/class-wp-plugin-dependencies.php",
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php",
+            "/trunk/tests/phpstan/baselines/argument.type.neon"
+        ]
+    },
+    {
+        "id": 66140,
+        "author": "swissspidy",
+        "message": "Docs: Correct the types of `include` and `exclude` in `get_posts()`.\n\nBoth arguments are parsed with `wp_parse_id_list()`, so besides an array of post IDs they also accept a single ID or a comma- or space-separated string of IDs, as used by `gallery_shortcode()` and `wp_playlist_shortcode()`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17197\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-28T14:05:47.208285Z",
+        "files": [
+            "/trunk/src/wp-includes/post.php"
+        ]
+    },
+    {
+        "id": 66139,
+        "author": "swissspidy",
+        "message": "Docs: Improve PHPStan types for widget and URL encoding functions.\n\nAdds more precise PHPStan types, ported from the WordPress stubs, to `sanitize_category()`, `urlencode_deep()`, `rawurlencode_deep()`, `urldecode_deep()`, the widget registration functions, and the `WP_Widget` methods. The widget registration functions now expect a `WP_Widget` subclass name or instance, and widget settings are documented as arrays with string keys.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13895\n\nProps swissspidy, westonruter, marian1, johnbillion, mat-lipe.\nSee #66739.",
+        "date": "2026-12-28T14:04:01.523266Z",
+        "files": [
+            "/trunk/src/wp-includes/category.php",
+            "/trunk/src/wp-includes/class-wp-widget-factory.php",
+            "/trunk/src/wp-includes/class-wp-widget.php",
+            "/trunk/src/wp-includes/formatting.php",
+            "/trunk/src/wp-includes/widgets.php"
+        ]
+    },
+    {
         "id": 66138,
         "author": "SergeyBiryukov",
         "message": "Tests: Cover the invalid user setting fallback in wp_default_editor().\n\n`wp_default_editor()` uses `user_can_richedit()` only when the user's `editor` setting holds a value other than `tinymce`, `html`, or `test`. Otherwise `get_user_setting( 'editor', 'tinymce' )` decides the result, because `wp_get_current_user()` always returns a `WP_User` object.\n\nThis commits expands the previously added tests to make sure the fallback branch is reached.\n\nFollow-up to r65747.\n\nProps mukesh27, lancewillett, anntrauf.\nFixes #66818.",
