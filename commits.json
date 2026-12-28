@@ -1,5 +1,40 @@
 [
     {
+        "id": 66145,
+        "author": "swissspidy",
+        "message": "Docs: Document the shape of core, plugin, and translation updates.\n\nAdds PHPStan types describing the update objects returned by `get_core_updates()`, `find_core_update()`, `find_core_auto_update()`, `get_preferred_from_update_core()`, `get_plugin_updates()`, and the translation update functions. The types keep the objects compatible with `stdClass`. The options accepted by `get_core_updates()` are now documented as well.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17196\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-28T14:12:29.941492Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/class-core-upgrader.php",
+            "/trunk/src/wp-admin/includes/class-language-pack-upgrader.php",
+            "/trunk/src/wp-admin/includes/update.php",
+            "/trunk/src/wp-includes/update.php"
+        ]
+    },
+    {
+        "id": 66144,
+        "author": "swissspidy",
+        "message": "Docs: Document the site objects returned by `get_blogs_of_user()`.\n\nThe function and its `pre_get_blogs_of_user` and `get_blogs_of_user` filters now document the properties of each site object, and that the array is keyed by site ID. PHPStan types narrow these properties further while keeping the objects compatible with `stdClass`.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17193\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-28T14:11:19.675377Z",
+        "files": [
+            "/trunk/src/wp-includes/user.php"
+        ]
+    },
+    {
+        "id": 66143,
+        "author": "swissspidy",
+        "message": "Build/Test Tools: Resolve hook docblock references in their scope.\n\nWhen a hook call refers to a docblock documented elsewhere, the PHPStan extension now resolves that docblock in its original namespace, class, and function. Type aliases imported there, such as `Parsed_Block` for the `render_block_data` filter, are therefore resolved correctly. Actions and filters are also matched separately, so a dynamic action and filter with the same name pattern in one file no longer get each other's docblock.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17199\n\nFollow-up to r62939.\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-28T14:10:03.781854Z",
+        "files": [
+            "/trunk/tests/phpstan/HookDocBlock.php",
+            "/trunk/tests/phpstan/Tests/HookParamCountRuleTest.php",
+            "/trunk/tests/phpstan/Tests/data/apply-filters.php",
+            "/trunk/tests/phpstan/Tests/data/hook-param-count.php",
+            "/trunk/tests/phpstan/Tests/data/wordpress/wp-includes/canonical.php",
+            "/trunk/tests/phpstan/Tests/tests.neon"
+        ]
+    },
+    {
         "id": 66142,
         "author": "swissspidy",
         "message": "Docs: Correct the PHPStan return type of `wp_parse_url()`.\n\nWhen a single URL component is requested, `wp_parse_url()` returns `false` for severely malformed URLs, just like `parse_url()`. The PHPStan return type now includes `false`, and the `$component` parameter is documented with the `PHP_URL_*` constants instead of their integer values.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17194\n\nProps swissspidy, westonruter.\nSee #66739.",
