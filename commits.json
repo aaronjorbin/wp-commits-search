@@ -1,5 +1,45 @@
 [
     {
+        "id": 66148,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Read and write manual UTC offsets in the settings abilities.\n\n`core/settings-update` now accepts the manual offsets offered on Settings > General as the `timezone`, such as `UTC+2` or `UTC-5.5`, and stores them the same way the form does. `core/settings-get` returns the offset on sites without a timezone string, instead of an empty `timezone`. Settings > General now selects `UTC+0.5` or `UTC-0.5` on sites with those offsets, where it selected `UTC+0` before.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16385.\nFollow-up to r65861.\n\nProps jorgefilipecosta, priethor.\nFixes #66902.\n",
+        "date": "2026-12-28T20:51:04.731712Z",
+        "files": [
+            "/trunk/src/wp-admin/options-general.php",
+            "/trunk/src/wp-admin/options.php",
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-settings.php",
+            "/trunk/src/wp-includes/functions.php",
+            "/trunk/src/wp-includes/option.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreSettingsGetAbility.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreSettingsUpdateAbility.php",
+            "/trunk/tests/phpunit/tests/functions/Functions_WpTimezoneChoice_Test.php",
+            "/trunk/tests/phpunit/tests/functions/wpGetTimezoneOffsetChoice.php",
+            "/trunk/tests/phpunit/tests/functions/wpGetTimezoneOffsetChoices.php",
+            "/trunk/tests/phpunit/tests/functions/wpParseTimezoneOffsetChoice.php"
+        ]
+    },
+    {
+        "id": 66147,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Let term collections use a LIMIT and page `parent` queries.\n\nRequests for the terms of a hierarchical taxonomy, such as `/wp/v2/categories?per_page=1`, read every term and kept one page in PHP. When empty terms are listed, `WP_REST_Terms_Controller::get_items()` now uses a `LIMIT`, except with `parent`, `child_of` or `pad_counts`, which are still paged in PHP. Pages read with a `LIMIT` order terms with the same name or count by ID, so none is skipped or repeated, and the parents of the listed terms are loaded together instead of with one query each.\n\nFor hierarchical taxonomies registered with `hierarchical` set to `false` in their query `args`, `parent` requests now return one page of children instead of all of them on every page, and padded counts now include the terms outside the current page.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16407.\n\nProps jorgefilipecosta, priethor.\nFixes #66915.\n",
+        "date": "2026-12-28T20:43:28.113466Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-categories-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-tags-controller.php"
+        ]
+    },
+    {
+        "id": 66146,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Apply the query arguments of a taxonomy to the total of a post's terms.\n\nWhen a taxonomy is registered with `args`, the terms endpoint applied them to the terms listed for the `post` parameter but not to `X-WP-Total` and `X-WP-TotalPages`, and they could replace the requested page, so some terms could not be reached. `WP_REST_Terms_Controller::get_items()` now uses the same arguments for the list and the total, and ignores `number`, `offset` and `fields` from the taxonomy's `args`, with or without `post`.\n\nThe terms of a post are now read with `get_terms()`, so these requests no longer run the `wp_get_object_terms_args`, `get_object_terms` and `wp_get_object_terms` filters.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16406.\n\nFollow-up to r59458, r66028.\n\nProps jorgefilipecosta, priethor.\nFixes #66914.\n",
+        "date": "2026-12-28T20:24:26.743218Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php",
+            "/trunk/tests/phpunit/tests/rest-api/rest-tags-controller.php"
+        ]
+    },
+    {
         "id": 66145,
         "author": "swissspidy",
         "message": "Docs: Document the shape of core, plugin, and translation updates.\n\nAdds PHPStan types describing the update objects returned by `get_core_updates()`, `find_core_update()`, `find_core_auto_update()`, `get_preferred_from_update_core()`, `get_plugin_updates()`, and the translation update functions. The types keep the objects compatible with `stdClass`. The options accepted by `get_core_updates()` are now documented as well.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17196\n\nProps swissspidy, westonruter.\nSee #66739.",
