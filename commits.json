@@ -1,5 +1,14 @@
 [
     {
+        "id": 66149,
+        "author": "jorgefilipecosta",
+        "message": "REST API: Describe which file the attachment `filesize` field measures.\n\nThe schema description of the `filesize` field of `/wp/v2/media` now says that the size is normally that of the file in `source_url`, which can differ from the original file named in `filename`, e.g. when an image is scaled, rotated or converted on upload. The returned value is unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16370.\n\nProps jorgefilipecosta, priethor.\nFixes #66892.\n",
+        "date": "2026-12-28T22:48:00.327878Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php"
+        ]
+    },
+    {
         "id": 66148,
         "author": "jorgefilipecosta",
         "message": "Abilities API: Read and write manual UTC offsets in the settings abilities.\n\n`core/settings-update` now accepts the manual offsets offered on Settings > General as the `timezone`, such as `UTC+2` or `UTC-5.5`, and stores them the same way the form does. `core/settings-get` returns the offset on sites without a timezone string, instead of an empty `timezone`. Settings > General now selects `UTC+0.5` or `UTC-0.5` on sites with those offsets, where it selected `UTC+0` before.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16385.\nFollow-up to r65861.\n\nProps jorgefilipecosta, priethor.\nFixes #66902.\n",
