@@ -1,5 +1,48 @@
 [
     {
+        "id": 66156,
+        "author": "swissspidy",
+        "message": "Docs: Correct the parameter types of several hooks.\n\nSeveral hooks are fired in more than one place, and some of those places pass values that their documentation did not allow for, such as an empty string to `disable_captions`, a user ID to `show_post_locked_dialog`, or `false` to `handle_bulk_actions-{$screen}`. The documented parameter types of these hooks now include those values, and references to filters that called them actions are corrected.\n\nAdditionally, `_update_generic_term_count()` now passes the term count to the `update_term_count` action as an integer, as documented.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17200\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-29T09:23:54.809383Z",
+        "files": [
+            "/trunk/src/wp-admin/edit-comments.php",
+            "/trunk/src/wp-admin/edit-tags.php",
+            "/trunk/src/wp-admin/edit.php",
+            "/trunk/src/wp-admin/includes/media.php",
+            "/trunk/src/wp-admin/includes/nav-menu.php",
+            "/trunk/src/wp-admin/includes/post.php",
+            "/trunk/src/wp-admin/includes/update-core.php",
+            "/trunk/src/wp-admin/link-manager.php",
+            "/trunk/src/wp-admin/my-sites.php",
+            "/trunk/src/wp-admin/plugins.php",
+            "/trunk/src/wp-admin/upload.php",
+            "/trunk/src/wp-admin/users.php",
+            "/trunk/src/wp-includes/class-wp-xmlrpc-server.php",
+            "/trunk/src/wp-includes/formatting.php",
+            "/trunk/src/wp-includes/meta.php",
+            "/trunk/src/wp-includes/taxonomy.php",
+            "/trunk/tests/phpstan/baselines/argument.type.neon"
+        ]
+    },
+    {
+        "id": 66155,
+        "author": "swissspidy",
+        "message": "Docs: Document the post counts returned by `wp_count_posts()`.\n\nThe returned object now documents a property for each built-in post status. Each count is a numeric string, or the integer `0` for statuses without posts, and all properties are optional, since the object is empty when the post type does not exist.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17198\n\nProps swissspidy, westonruter.\nSee #66739.",
+        "date": "2026-12-29T09:21:46.647186Z",
+        "files": [
+            "/trunk/src/wp-includes/post.php"
+        ]
+    },
+    {
+        "id": 66154,
+        "author": "swissspidy",
+        "message": "Docs: Fix the PHPStan return type of `get_plugin_updates()`.\n\nSince r66141, `get_plugins()` documents the `Title` of a plugin as a possibly empty string, which conflicts with the non-empty string documented for `get_plugin_updates()` in r66145. The two types now match. The `update` property is also set before the plugin data is turned into an object, so PHPStan knows it is there.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17229\n\nFollow-up to r66141, r66145.\n\nProps swissspidy, westonruter, mukesh27.\nSee #66739.",
+        "date": "2026-12-29T09:18:26.138744Z",
+        "files": [
+            "/trunk/src/wp-admin/includes/update.php"
+        ]
+    },
+    {
         "id": 66153,
         "author": "wildworks",
         "message": "I18N: Keep keyboard shortcuts left-to-right on RTL sites.\n\nDisplay the command palette shortcut in the admin bar and the select-all shortcuts on the Permalinks settings screen in the correct order on right-to-left sites.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/15877\n\nProps shreyasikhar26, wildworks.\nFixes #66645.",
