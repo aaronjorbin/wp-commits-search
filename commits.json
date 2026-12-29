@@ -1,5 +1,15 @@
 [
     {
+        "id": 66157,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Replace placeholder assertions with real checks.\n\nTwo tests ended with `$this->assertTrue( true )`, relying on a notice or an infinite loop to fail them. Each now also checks the outcome:\n\n- `test_non_existent_folders_should_not_cause_errors()`: `wp_privacy_delete_old_export_files()` leaves the missing exports folder uncreated.\n- `test_fonts_dir_filters_do_not_trigger_infinite_loop()`: `wp_get_upload_dir()` still resolves the uploads directory, with no error, when the font and upload directory filters are combined.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17091.\n\nFollow-up to r43292, r57868.\n\nProps ShaneRounce.\nSee #66757.",
+        "date": "2026-12-29T11:07:10.129624Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/fonts/font-library/wpFontsDir.php",
+            "/trunk/tests/phpunit/tests/privacy/wpPrivacyDeleteOldExportFiles.php"
+        ]
+    },
+    {
         "id": 66156,
         "author": "swissspidy",
         "message": "Docs: Correct the parameter types of several hooks.\n\nSeveral hooks are fired in more than one place, and some of those places pass values that their documentation did not allow for, such as an empty string to `disable_captions`, a user ID to `show_post_locked_dialog`, or `false` to `handle_bulk_actions-{$screen}`. The documented parameter types of these hooks now include those values, and references to filters that called them actions are corrected.\n\nAdditionally, `_update_generic_term_count()` now passes the term count to the `update_term_count` action as an integer, as documented.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17200\n\nProps swissspidy, westonruter.\nSee #66739.",
