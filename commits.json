@@ -1,5 +1,14 @@
 [
     {
+        "id": 66158,
+        "author": "wildworks",
+        "message": "Administration: Fix comment count bubbles in high contrast mode.\n\nIn forced colors mode, the comment count in list tables now keeps its speech bubble shape, with a visible outline and a triangular tail.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16762\n\nProps harshalwp, rishabhwp, therssoftware, ugyensupport, wildworks.\nFixes #67046.",
+        "date": "2026-12-29T13:37:01.526837Z",
+        "files": [
+            "/trunk/src/wp-admin/css/list-tables.css"
+        ]
+    },
+    {
         "id": 66157,
         "author": "SergeyBiryukov",
         "message": "Tests: Replace placeholder assertions with real checks.\n\nTwo tests ended with `$this->assertTrue( true )`, relying on a notice or an infinite loop to fail them. Each now also checks the outcome:\n\n- `test_non_existent_folders_should_not_cause_errors()`: `wp_privacy_delete_old_export_files()` leaves the missing exports folder uncreated.\n- `test_fonts_dir_filters_do_not_trigger_infinite_loop()`: `wp_get_upload_dir()` still resolves the uploads directory, with no error, when the font and upload directory filters are combined.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17091.\n\nFollow-up to r43292, r57868.\n\nProps ShaneRounce.\nSee #66757.",
