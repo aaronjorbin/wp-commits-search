@@ -1,5 +1,15 @@
 [
     {
+        "id": 66159,
+        "author": "jorgefilipecosta",
+        "message": "Abilities API: Return the stored file size in `core/media-query`.\n\nThe `filesize` field of `core/media-query` now returns the size stored in the attachment metadata, so a query no longer checks a file for each image that was scaled, rotated or converted on upload. When no size is stored, it is read from the original file. The field description now says that the size is normally that of the file in `source_url`, which can differ from the original file named in `filename`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17230.\nFollow-up to r66054, r66149.\n\nProps jorgefilipecosta, priethor, gziolo.\nSee #66719.\n",
+        "date": "2026-12-29T17:17:36.880862Z",
+        "files": [
+            "/trunk/src/wp-includes/abilities/class-wp-abilities-media.php",
+            "/trunk/tests/phpunit/tests/abilities-api/wpRegisterCoreMediaQueryAbility.php"
+        ]
+    },
+    {
         "id": 66158,
         "author": "wildworks",
         "message": "Administration: Fix comment count bubbles in high contrast mode.\n\nIn forced colors mode, the comment count in list tables now keeps its speech bubble shape, with a visible outline and a triangular tail.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16762\n\nProps harshalwp, rishabhwp, therssoftware, ugyensupport, wildworks.\nFixes #67046.",
