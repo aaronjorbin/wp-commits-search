@@ -1,5 +1,15 @@
 [
     {
+        "id": 66152,
+        "author": "ramonopoly",
+        "message": "Editor: Add the theme.json sanitizer files missed in r66151.\n\nr66151 made `wp-settings.php` load `class-wp-theme-json-sanitizer.php`, but did not include that file, which caused a fatal error on every load. This adds the class and its unit tests.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16280.\n\nFollow-up to r66151.\n\nProps ramonopoly.\nSee #66837.\n\n\n\n",
+        "date": "2026-12-29T02:56:13.755237Z",
+        "files": [
+            "/trunk/src/wp-includes/class-wp-theme-json-sanitizer.php",
+            "/trunk/tests/phpunit/tests/theme/wpThemeJsonSanitizer.php"
+        ]
+    },
+    {
         "id": 66151,
         "author": "ramonopoly",
         "message": "Editor: Move theme.json sanitization into its own class.\n\nMoves the theme.json sanitization code from `WP_Theme_JSON` into a new private class, `WP_Theme_JSON_Sanitizer`. This matches the file layout in Gutenberg, so later sanitization fixes can be ported without being rewritten.\n\n`WP_Theme_JSON` keeps `sanitize()`, `remove_keys_not_in_schema()` and `schema_in_root_and_per_origin()` as protected methods that call the new class. Their signatures and the sanitized output do not change.\n\nThe new class can also record what sanitization removes or replaces, such as unknown keys, unregistered blocks and values of the wrong type. It only does so for code that runs inside `WP_Theme_JSON_Sanitizer::collect()`, which nothing in core calls yet outside the tests.\n\nIncludes unit tests. The existing tests for `sanitize()` move to the new class's test file.\n\nThis brings in changes from https://github.com/WordPress/gutenberg/pull/84666.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16280.\n\nFollow-up to r64309, r64491.\n\nProps ramonopoly, andrewserong, isabel_brison, rcwpdev.\nFixes #66837.\n\n",
