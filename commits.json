@@ -1,5 +1,14 @@
 [
     {
+        "id": 66150,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Use `assertSame()` for the `did_action()` counts in `test_update_custom_type()`.\n\n`Tests_WP_Customize_Setting::test_update_custom_type()` checked `did_action()` counts with `assertTrue( 0 === did_action( ... ) )`. When one failed, PHPUnit only said \"Failed asserting that false is true\". The eight checks now use `assertSame()`, as the rest of the class already does, so a failure shows the expected and actual counts.\n\nThis improves the failure output; it does not add coverage. The tests pass and fail in the same cases as before.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16676.\n\nFollow-up to r34838.\n\nProps ShaneRounce.\nSee #66757.",
+        "date": "2026-12-28T23:53:24.399483Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/customize/Customize_WpCustomizeSetting_Test.php"
+        ]
+    },
+    {
         "id": 66149,
         "author": "jorgefilipecosta",
         "message": "REST API: Describe which file the attachment `filesize` field measures.\n\nThe schema description of the `filesize` field of `/wp/v2/media` now says that the size is normally that of the file in `source_url`, which can differ from the original file named in `filename`, e.g. when an image is scaled, rotated or converted on upload. The returned value is unchanged.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16370.\n\nProps jorgefilipecosta, priethor.\nFixes #66892.\n",
