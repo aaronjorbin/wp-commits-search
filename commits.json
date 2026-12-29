@@ -1,5 +1,15 @@
 [
     {
+        "id": 66153,
+        "author": "wildworks",
+        "message": "I18N: Keep keyboard shortcuts left-to-right on RTL sites.\n\nDisplay the command palette shortcut in the admin bar and the select-all shortcuts on the Permalinks settings screen in the correct order on right-to-left sites.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/15877\n\nProps shreyasikhar26, wildworks.\nFixes #66645.",
+        "date": "2026-12-29T08:22:39.044483Z",
+        "files": [
+            "/trunk/src/wp-admin/options-permalink.php",
+            "/trunk/src/wp-includes/admin-bar.php"
+        ]
+    },
+    {
         "id": 66152,
         "author": "ramonopoly",
         "message": "Editor: Add the theme.json sanitizer files missed in r66151.\n\nr66151 made `wp-settings.php` load `class-wp-theme-json-sanitizer.php`, but did not include that file, which caused a fatal error on every load. This adds the class and its unit tests.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16280.\n\nFollow-up to r66151.\n\nProps ramonopoly.\nSee #66837.\n\n\n\n",
