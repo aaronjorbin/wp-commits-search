@@ -1,5 +1,15 @@
 [
     {
+        "id": 66162,
+        "author": "ramonopoly",
+        "message": "Editor: Prevent fatal errors when resolving patterns with bad attribute types.\n\n`resolve_pattern_blocks()` caused a fatal error, which made REST API requests for templates and block patterns fail, in two cases:\n\n* The `slug` of a Pattern block was an array or object. The block is now left unchanged, as it is when the slug is missing or unknown.\n* A pattern's only top-level block had `metadata` that was a string, a number or `true`. The value is now replaced, so the pattern still resolves.\n\nIncludes unit tests.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17234.\n\nFollow-up to r58303, r61617.\n\nProps ramonopoly, devansh2002, jonsurrell, westonruter.\nFixes #67274.\n\n",
+        "date": "2026-12-29T23:46:42.730677Z",
+        "files": [
+            "/trunk/src/wp-includes/blocks.php",
+            "/trunk/tests/phpunit/tests/blocks/Blocks_ResolvePatternBlocks_Test.php"
+        ]
+    },
+    {
         "id": 66161,
         "author": "swissspidy",
         "message": "Build/Test Tools: Load the phpstan-wordpress extensions in PHPStan.\n\nAdds `szepeviktor/phpstan-wordpress` as a development dependency and loads its dynamic return type extensions and hook rules that apply to core, without the WordPress stubs it bundles. PHPStan now infers more precise return types for functions such as `wp_parse_args()`, `shortcode_atts()`, and `wp_slash()`, checks that hook callbacks accept the number of arguments they are registered with, and checks that the values passed to hooks match their documentation.\n\nThe issues these checks found are fixed, including three callbacks registered with more accepted arguments than they take, and hook docblocks that did not match the values passed to them.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13437\n\nProps swissspidy, westonruter, marian1, szepeviktor.\nSee #66739.",
