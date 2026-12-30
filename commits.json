@@ -1,5 +1,15 @@
 [
     {
+        "id": 66168,
+        "author": "SergeyBiryukov",
+        "message": "General: Format post counts for the locale in `wp_get_archives()`.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17169.\n\nProps alkesh7.\nFixes #67246.",
+        "date": "2026-12-30T21:39:05.433386Z",
+        "files": [
+            "/trunk/src/wp-includes/general-template.php",
+            "/trunk/tests/phpunit/tests/general/wpGetArchives.php"
+        ]
+    },
+    {
         "id": 66167,
         "author": "jonsurrell",
         "message": "HTML API: Reject all control characters in attribute names.\n\nThe HTML standard disallows control characters in attribute names. `WP_HTML_Tag_Processor::set_attribute()` rejected only the C0 controls. It now also rejects DELETE and the C1 controls (U+007F to U+009F).\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16792\n\nFollow-up to r61003.\n\nProps jonsurrell, dmsnell.\nSee #66753.",
