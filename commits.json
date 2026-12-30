@@ -1,5 +1,25 @@
 [
     {
+        "id": 66164,
+        "author": "dmsnell",
+        "message": "HTML API: Respect class name updates when listing attribute names.\n\nWhen certain conflicts arise between `set_attribute( \"class\", ... )` and `add_class()` or `remove_class()`, the HTML API may misreport the presence or absence of the `class` attribute name when calling `get_attribute_names_with_prefix()`.\n\nThis patch resolves this by ensuring that the class-level modifiers are properly applied to any pending enqueued attribute updates before applying them to the source text.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/14496\nDiscussed in: https://core.trac.wordpress.org/ticket/66753\n\nFollow-up to r62960.\n\nProps dmsnell, jonsurrell.\nSee #66753.\n",
+        "date": "2026-12-30T01:02:00.617978Z",
+        "files": [
+            "/trunk/src/wp-includes/html-api/class-wp-html-tag-processor.php",
+            "/trunk/tests/phpunit/tests/html-api/wpHtmlTagProcessor.php"
+        ]
+    },
+    {
+        "id": 66163,
+        "author": "ramonopoly",
+        "message": "Editor: Prevent a fatal error when a typography value is not a string.\n\nOn PHP 8 and later, an array or object as a typography value in a block's `style` attribute, such as `\"fontStyle\":{\"a\":\"b\"}`, caused a fatal error when the block was rendered in PHP. `wp_typography_get_preset_inline_style_value()` passed the value to `str_contains()` without checking that it was a string.\n\nThe function now returns an empty string for a value that is not a string, so the style engine prints nothing for that property. It also has a `string` return type.\n\nIncludes a unit test.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17261.\n\nFollow-up to r54260.\n\nProps ramonopoly, westonruter.\nFixes #67283.\n\n\n",
+        "date": "2026-12-30T00:53:05.370121Z",
+        "files": [
+            "/trunk/src/wp-includes/block-supports/typography.php",
+            "/trunk/tests/phpunit/tests/block-supports/typography.php"
+        ]
+    },
+    {
         "id": 66162,
         "author": "ramonopoly",
         "message": "Editor: Prevent fatal errors when resolving patterns with bad attribute types.\n\n`resolve_pattern_blocks()` caused a fatal error, which made REST API requests for templates and block patterns fail, in two cases:\n\n* The `slug` of a Pattern block was an array or object. The block is now left unchanged, as it is when the slug is missing or unknown.\n* A pattern's only top-level block had `metadata` that was a string, a number or `true`. The value is now replaced, so the pattern still resolves.\n\nIncludes unit tests.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17234.\n\nFollow-up to r58303, r61617.\n\nProps ramonopoly, devansh2002, jonsurrell, westonruter.\nFixes #67274.\n\n",
