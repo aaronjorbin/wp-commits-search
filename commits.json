@@ -1,5 +1,35 @@
 [
     {
+        "id": 66167,
+        "author": "jonsurrell",
+        "message": "HTML API: Reject all control characters in attribute names.\n\nThe HTML standard disallows control characters in attribute names. `WP_HTML_Tag_Processor::set_attribute()` rejected only the C0 controls. It now also rejects DELETE and the C1 controls (U+007F to U+009F).\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16792\n\nFollow-up to r61003.\n\nProps jonsurrell, dmsnell.\nSee #66753.",
+        "date": "2026-12-30T12:46:05.776859Z",
+        "files": [
+            "/trunk/src/wp-includes/html-api/class-wp-html-tag-processor.php",
+            "/trunk/tests/phpunit/tests/html-api/wpHtmlTagProcessor.php"
+        ]
+    },
+    {
+        "id": 66166,
+        "author": "jonsurrell",
+        "message": "HTML API: Preserve ignored newlines after attribute updates.\n\nApplying an attribute update could cause `get_modifiable_text()` to include the leading newline it should ignore in `PRE` and `LISTING` elements.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17220\n\nFollow-up to r58779.\n\nProps jonsurrell, dmsnell.\nSee #66753.\n",
+        "date": "2026-12-30T12:28:54.268026Z",
+        "files": [
+            "/trunk/src/wp-includes/html-api/class-wp-html-tag-processor.php",
+            "/trunk/tests/phpunit/tests/html-api/wpHtmlTagProcessorModifiableText.php"
+        ]
+    },
+    {
+        "id": 66165,
+        "author": "jonsurrell",
+        "message": "Prevent a fatal error when a Template Part tagName is not a string.\n\nSaving a Template Part block whose `tagName` attribute was an array or object caused a fatal error, because the value was used as an array key without checking its type. A `tagName` that is not a string is now replaced with an empty string, as a disallowed tag name already is.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/13709\n\nFollow-up to r58471.\n\nProps jonsurrell, westonruter, ramonopoly.\nFixes #67271.\n",
+        "date": "2026-12-30T12:16:12.937659Z",
+        "files": [
+            "/trunk/src/wp-includes/blocks.php",
+            "/trunk/tests/phpunit/tests/blocks/filterBlockContent.php"
+        ]
+    },
+    {
         "id": 66164,
         "author": "dmsnell",
         "message": "HTML API: Respect class name updates when listing attribute names.\n\nWhen certain conflicts arise between `set_attribute( \"class\", ... )` and `add_class()` or `remove_class()`, the HTML API may misreport the presence or absence of the `class` attribute name when calling `get_attribute_names_with_prefix()`.\n\nThis patch resolves this by ensuring that the class-level modifiers are properly applied to any pending enqueued attribute updates before applying them to the source text.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/14496\nDiscussed in: https://core.trac.wordpress.org/ticket/66753\n\nFollow-up to r62960.\n\nProps dmsnell, jonsurrell.\nSee #66753.\n",
