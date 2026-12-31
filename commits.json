@@ -1,5 +1,14 @@
 [
     {
+        "id": 66170,
+        "author": "wildworks",
+        "message": "Help/About: Improve icon visibility in High Contrast Mode.s\n\nThe icons on the About page now follow the surrounding text color, so they remain clearly visible in High Contrast Mode.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16163\n\nProps dhruvang21, habiburdev, joedolson, mjcejas07, whiteshadow01, wildworks.\nFixes #66780.",
+        "date": "2026-12-31T01:48:33.643500Z",
+        "files": [
+            "/trunk/src/wp-admin/about.php"
+        ]
+    },
+    {
         "id": 66169,
         "author": "ramonopoly",
         "message": "Editor: Add default editor styles for classic themes without editor styles.\n\nIn the post editor, a classic theme with no `theme.json` and no editor styles showed the content in the browser's default serif font. Since r61473, the generated global stylesheet is typed `theme` for every theme. The editor therefore treated these themes as having their own styles and never applied the `defaultEditorStyles` setting.\n\n`get_block_editor_settings()` now adds the default editor styles to the start of the `styles` setting for these themes, also typed `theme`. Global styles come after them, so a font set in global styles still wins. Turning off the \"Use theme styles\" preference still leaves only one copy of the defaults.\n\nThis applies only when editing a post in the post editor. The widgets editor, the site editor and the `/wp-block-editor/v1/settings` endpoint are unchanged.\n\nIncludes unit tests.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16330.\nBackports https://github.com/WordPress/gutenberg/pull/87629.\n\nFollow-up to r61473, r65749.\n\nProps ramonopoly, aaronrobertshaw, abhishekfdd.\nFixes #66874.\n\n",
