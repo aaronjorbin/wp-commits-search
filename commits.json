@@ -1,5 +1,14 @@
 [
     {
+        "id": 66171,
+        "author": "SergeyBiryukov",
+        "message": "Tests: Check that the deprecated `WP_Roles::reinit()` still reloads roles.\n\n`test_wp_roles_reinit_deprecated()` only expected the deprecation notice. `reinit()` still calls `for_site()`, and nothing checked that. The test now empties `$wp_roles->roles` before the call and asserts that the `administrator` role is loaded again.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16662.\n\nFollow-up to r39082, r41625.\n\nProps ShaneRounce.\nSee #66757.",
+        "date": "2026-12-31T19:33:29.165127Z",
+        "files": [
+            "/trunk/tests/phpunit/tests/user/capabilities.php"
+        ]
+    },
+    {
         "id": 66170,
         "author": "wildworks",
         "message": "Help/About: Improve icon visibility in High Contrast Mode.s\n\nThe icons on the About page now follow the surrounding text color, so they remain clearly visible in High Contrast Mode.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/16163\n\nProps dhruvang21, habiburdev, joedolson, mjcejas07, whiteshadow01, wildworks.\nFixes #66780.",
