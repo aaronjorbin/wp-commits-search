@@ -1,5 +1,25 @@
 [
     {
+        "id": 66176,
+        "author": "johnbillion",
+        "message": "Security: Use the Secure attribute when removing cookies over HTTPS.\n\nBrowsers ignore a cookie that uses `SameSite=None` without the `Secure` attribute, and this includes a cookie sent to remove an existing one. On an HTTPS site that uses the `wp_set_cookie_options` filter to set `SameSite` to `None`, the login, post password, comment, and recovery mode cookies therefore stayed in the browser after they should have been removed. The session was still ended on the server when logging out.\n\n`wp_remove_cookie()` now uses `is_ssl()` as the default for the `secure` option. A value passed by the caller is still respected, and the way cookies are set is unchanged.\n\nFollow-up to [65980].\n\nProps aryanjasala, hardikprajapati.\nFixes #37000.\n",
+        "date": "2027-01-01T19:55:34.492579Z",
+        "files": [
+            "/trunk/src/wp-includes/functions.php",
+            "/trunk/tests/phpunit/tests/functions/wpSetCookie.php"
+        ]
+    },
+    {
+        "id": 66175,
+        "author": "johnbillion",
+        "message": "HTTP API: Use the configured scheme for allowed HTTP origins.\n\nFollow-up to [65982].\n\nProps aryanjasala, therssoftware.\nFixes #66391.\n",
+        "date": "2027-01-01T19:06:51.125633Z",
+        "files": [
+            "/trunk/src/wp-includes/http.php",
+            "/trunk/tests/phpunit/tests/http/getAllowedHttpOrigins.php"
+        ]
+    },
+    {
         "id": 66174,
         "author": "SergeyBiryukov",
         "message": "Twenty-Twenty Two: Adjust the copyright note formatting in `readme.txt` for consistency.\n\nThe ensures the year updates are verified by the `test_year_in_readme()` unit test, same as with the other themes.\n\nFollow-up to r52081.\n\nSee #66750.",
