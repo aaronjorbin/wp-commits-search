@@ -1,5 +1,30 @@
 [
     {
+        "id": 66172,
+        "author": "pento",
+        "message": "Happy New Year! \ud83d\udc10\n\nUpdate copyright year to 2027 in `license.txt` and bundled themes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17292\n\nFollow-up to [18201], [23306], [28064], [36855], [36856], [39659], [40241], [42424], [46719], [46720], [47025], [47026], [49915], [52427], [55024], [57235], [59568], [59569], [61421].\n\nProps shailu25.",
+        "date": "2027-01-01T00:10:09.076976Z",
+        "files": [
+            "/trunk/src/license.txt",
+            "/trunk/src/wp-content/themes/ipsum/readme.txt",
+            "/trunk/src/wp-content/themes/twentyeleven/readme.txt",
+            "/trunk/src/wp-content/themes/twentyfifteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentyfourteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentynineteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentyseventeen/readme.txt",
+            "/trunk/src/wp-content/themes/twentysixteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentyten/readme.txt",
+            "/trunk/src/wp-content/themes/twentythirteen/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwelve/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwenty/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentyfive/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentyfour/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentyone/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentythree/readme.txt",
+            "/trunk/src/wp-content/themes/twentytwentytwo/readme.txt"
+        ]
+    },
+    {
         "id": 66171,
         "author": "SergeyBiryukov",
         "message": "Tests: Check that the deprecated `WP_Roles::reinit()` still reloads roles.\n\n`test_wp_roles_reinit_deprecated()` only expected the deprecation notice. `reinit()` still calls `for_site()`, and nothing checked that. The test now empties `$wp_roles->roles` before the call and asserts that the `administrator` role is loaded again.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/16662.\n\nFollow-up to r39082, r41625.\n\nProps ShaneRounce.\nSee #66757.",
