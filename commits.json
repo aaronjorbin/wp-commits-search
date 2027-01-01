@@ -1,5 +1,23 @@
 [
     {
+        "id": 66173,
+        "author": "adamsilverstein",
+        "message": "Comments: Introduce a comment type registration API.\n\nPlugins have long stored their own values in `comment_type`, but unlike post types and taxonomies, core had no way to register them, so each plugin had to handle labels and default visibility itself. Add `register_comment_type()`, related functions and a `WP_Comment_Type` class, modeled on the post type and taxonomy APIs. Registration provides labels and metadata only: it does not restrict what is stored in `comment_type`, and unregistered types keep working as before.\n\nTypes registered with `exclude_by_default` supply the default for the `default_excluded_comment_types` filter, which leaves them out of default queries and counts. The built-in `note` and `reaction` types now use this flag instead of being hard-coded. Built-in types cannot be re-registered or unregistered, and `all`, `comments` and `pings` are reserved because `WP_Comment_Query` treats them as aliases.\n\n`comment_type()` now falls back to a registered type's singular label, so `note` and `reaction` comments print \"Note\" and \"Reaction\" instead of \"Comment\". Output for comments, pings and explicit text arguments is unchanged.\n\nFollow-up to [66105].\n\nProps aaroncampbell, rachelbaker, dshanske, jaswrks, pfefferle, imath, andraganescu, jeremyfelt, desrosj, karmatosed, knutsp, funkatronic, paaljoachim, ov3rfly, mamaduka, s1m0nd, westonruter, noruzzaman.\nSee #35214.\n\n",
+        "date": "2027-01-01T01:11:03.344232Z",
+        "files": [
+            "/trunk/phpstan-strict.neon.dist",
+            "/trunk/src/wp-includes/class-wp-comment-type.php",
+            "/trunk/src/wp-includes/comment-template.php",
+            "/trunk/src/wp-includes/comment.php",
+            "/trunk/src/wp-includes/default-filters.php",
+            "/trunk/src/wp-settings.php",
+            "/trunk/tests/phpunit/includes/abstract-testcase.php",
+            "/trunk/tests/phpunit/tests/comment/Comment_CommentType_Test.php",
+            "/trunk/tests/phpunit/tests/comment/Comment_RegisterCommentType_Test.php",
+            "/trunk/tests/phpunit/tests/comment/Comment_WpCommentType_Test.php"
+        ]
+    },
+    {
         "id": 66172,
         "author": "pento",
         "message": "Happy New Year! \ud83d\udc10\n\nUpdate copyright year to 2027 in `license.txt` and bundled themes.\n\nDeveloped in: https://github.com/WordPress/wordpress-develop/pull/17292\n\nFollow-up to [18201], [23306], [28064], [36855], [36856], [39659], [40241], [42424], [46719], [46720], [47025], [47026], [49915], [52427], [55024], [57235], [59568], [59569], [61421].\n\nProps shailu25.",
