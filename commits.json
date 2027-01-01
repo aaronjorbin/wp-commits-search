@@ -1,5 +1,14 @@
 [
     {
+        "id": 66174,
+        "author": "SergeyBiryukov",
+        "message": "Twenty-Twenty Two: Adjust the copyright note formatting in `readme.txt` for consistency.\n\nThe ensures the year updates are verified by the `test_year_in_readme()` unit test, same as with the other themes.\n\nFollow-up to r52081.\n\nSee #66750.",
+        "date": "2027-01-01T09:12:50.471734Z",
+        "files": [
+            "/trunk/src/wp-content/themes/twentytwentytwo/readme.txt"
+        ]
+    },
+    {
         "id": 66173,
         "author": "adamsilverstein",
         "message": "Comments: Introduce a comment type registration API.\n\nPlugins have long stored their own values in `comment_type`, but unlike post types and taxonomies, core had no way to register them, so each plugin had to handle labels and default visibility itself. Add `register_comment_type()`, related functions and a `WP_Comment_Type` class, modeled on the post type and taxonomy APIs. Registration provides labels and metadata only: it does not restrict what is stored in `comment_type`, and unregistered types keep working as before.\n\nTypes registered with `exclude_by_default` supply the default for the `default_excluded_comment_types` filter, which leaves them out of default queries and counts. The built-in `note` and `reaction` types now use this flag instead of being hard-coded. Built-in types cannot be re-registered or unregistered, and `all`, `comments` and `pings` are reserved because `WP_Comment_Query` treats them as aliases.\n\n`comment_type()` now falls back to a registered type's singular label, so `note` and `reaction` comments print \"Note\" and \"Reaction\" instead of \"Comment\". Output for comments, pings and explicit text arguments is unchanged.\n\nFollow-up to [66105].\n\nProps aaroncampbell, rachelbaker, dshanske, jaswrks, pfefferle, imath, andraganescu, jeremyfelt, desrosj, karmatosed, knutsp, funkatronic, paaljoachim, ov3rfly, mamaduka, s1m0nd, westonruter, noruzzaman.\nSee #35214.\n\n",
