@@ -1,5 +1,23 @@
 [
     {
+        "id": 66179,
+        "author": "karmatosed",
+        "message": "Ipsum: Fixes Password-protected posts keeping seperator without date.\n\nPassword protected content on this theme was shown under post title with date or category using seperator character.\nThe date was not shown until the password was entered but the character was still seen if there was one.\n\nProps onemaggie, 369work, mukesh27.\nFixes #66932.\n",
+        "date": "2027-01-02T13:01:28.306918Z",
+        "files": [
+            "/trunk/src/wp-content/themes/ipsum/style.css"
+        ]
+    },
+    {
+        "id": 66178,
+        "author": "karmatosed",
+        "message": "Ipsum: Fixes small misaligned password protect field.\n\nWhen you set content to be password protected, the field was small, very narrow in height and wrongly algined.\nThis resolves that by adding default styling.\n\nProps umesh.nevase, 369work.\nFixes #67102.\n",
+        "date": "2027-01-02T12:42:04.020206Z",
+        "files": [
+            "/trunk/src/wp-content/themes/ipsum/style.css"
+        ]
+    },
+    {
         "id": 66177,
         "author": "westonruter",
         "message": "Build/Test Tools: Enable PHPStan checks beyond rule level 10.\n\nPHPStan has a number of checks that no rule level turns on, not even level 10. Those suited to core are now enabled for the paths in `phpstan-strict.neon.dist`, including rules from `phpstan-strict-rules`, along with PHPStan's bleeding edge. Most report no errors in these paths and only guard against new ones. Errors from the rest are added to the strict baselines as work to be done, so that new code is held to the checks right away. The checks which do not suit core are listed in the configuration with the reason why each is left off.\n\nFor the whole codebase, every inline `@phpstan-ignore` must now give a reason. An ignore without one is no longer reported in CI as an outdated baseline, since regenerating the baselines cannot fix it.\n\nSince a local `phpstan.neon` at level 10 no longer covers everything in the strict configuration, `composer phpstan` now always runs both analyses.\n\nThe new checks revealed a bug in the Abilities API: an integer key in the arguments for registering an ability or ability category caused a fatal `TypeError`. It is now reported with `_doing_it_wrong()`, like any other unknown property. The other changes to the filesystem, comment, and content ability classes resolve errors from the checks, without an intended change in behavior.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17185.\nFollow-up to r61032, r62637, r65668, r65983.\n\nProps westonruter, swissspidy.\nSee #66739.\n",
