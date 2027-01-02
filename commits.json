@@ -1,5 +1,14 @@
 [
     {
+        "id": 66180,
+        "author": "SergeyBiryukov",
+        "message": "Code Modernization: Use `array_last()` in `rest_preload_api_request()`.\n\nIn `rest_preload_api_request()`, `end( $path )` reads the request method. That line runs only when `2 === count( $path )`, and nothing after it relies on the internal pointer. So `array_last( $path )` is a safe replacement.\n\nWordPress core includes a polyfill for `array_last()` on PHP < 8.5 as of WordPress 6.9, so the change works on every supported PHP version without raising the minimum requirement.\n\nDeveloped in https://github.com/WordPress/wordpress-develop/pull/17302.\n\nFollow-up to r60672.\n\nProps mukesh27.\nFixes #67296.",
+        "date": "2027-01-02T16:20:23.651405Z",
+        "files": [
+            "/trunk/src/wp-includes/rest-api.php"
+        ]
+    },
+    {
         "id": 66179,
         "author": "karmatosed",
         "message": "Ipsum: Fixes Password-protected posts keeping seperator without date.\n\nPassword protected content on this theme was shown under post title with date or category using seperator character.\nThe date was not shown until the password was entered but the character was still seen if there was one.\n\nProps onemaggie, 369work, mukesh27.\nFixes #66932.\n",
